@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="Zugzwang">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/180.png">
-<meta name="zv" content="53">
+<meta name="zv" content="56">
 <style id="updS">#upd{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top,0px));transform:translateX(-50%);width:min(calc(100% - 20px),400px);background:#e8b04a;color:#23140a;border-radius:18px;padding:8px 8px 8px 16px;display:flex;gap:10px;align-items:center;justify-content:space-between;z-index:9;line-height:1.2;box-shadow:0 10px 30px #0008}#upd[hidden]{display:none}#upd button{flex:none;min-height:44px;padding:0 18px;border-radius:13px;font-weight:700;background:#23140a;color:#fff3df}body:has(#puzzle:not([hidden])) #upd{display:none}</style>
 <link rel="icon" href="icons/192.png">
 <style>
@@ -31,6 +31,12 @@ button,input{font:inherit;color:inherit}button{border:0;background:none;min-heig
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 main{max-width:1000px;margin:auto;padding:calc(18px + env(safe-area-inset-top,0px)) 18px calc(116px + env(safe-area-inset-bottom,0px))}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#warm{display:flex;gap:8px;padding:0 12px 9px}#warm[hidden]{display:none}#warm span{flex:1;min-width:0;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 5px;padding:5px 4px 7px;border-radius:12px;background:var(--pan);color:var(--soft)}#warm b{flex:0 0 100%;text-align:center;font-weight:400;font-size:15px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#warm .on{color:var(--ink);box-shadow:inset 0 0 0 2px var(--acc)}#warm .on b{font-weight:700}
+#warm i,.wr i{width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--soft);opacity:.45;position:relative;flex:none}#warm .y,.wr .y{background:var(--acc);box-shadow:none;opacity:1}#warm .now{opacity:1;box-shadow:inset 0 0 0 2.5px var(--acc)}#warm .x,.wr .x{opacity:1;box-shadow:none}#warm .x:before,#warm .x:after,.wr .x:before,.wr .x:after{content:"";position:absolute;left:5px;top:0;width:2.6px;height:12px;border-radius:2px;background:#e0605a;transform:rotate(45deg)}#warm .x:after,.wr .x:after{transform:rotate(-45deg)}
+#warmD{border:0;margin:auto;background:var(--bg);color:var(--ink);border-radius:26px;padding:20px 20px 16px;width:min(calc(100% - 28px),420px);max-height:calc(100dvh - 24px);overflow:auto;text-align:center;box-shadow:0 0 0 1.5px var(--rule),0 24px 60px #000a}#warmD::backdrop{background:#0b0705d0}#warmD .cat{width:112px;height:114px;margin:0 auto 6px;overflow:visible}#warmD h2{font-size:30px;margin:0 0 4px}#warmD .note{margin:0 0 14px;line-height:1.3}#warmD .note b{color:var(--ink)}#warmD .go{width:100%}#warmD .link{background:none;color:var(--soft);min-height:44px;margin-top:6px}#warmD .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}#warmD .two .alt{padding:0 6px}.big3{margin:0 0 12px;font-size:19px}.big3 b{font:400 30px Title,"Century Gothic",Futura,sans-serif;color:var(--acc)}
+.wc{list-style:none;margin:0 0 16px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.wc li{background:var(--pan);border-radius:14px;padding:10px 4px;line-height:1.2;display:grid;align-content:center;gap:3px}.wc small,.steps small{color:var(--soft);font-size:15px}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-items:end;margin:0 0 14px}.steps span{display:grid;line-height:1.25}.steps u{display:block;background:linear-gradient(#efb956,#c98a34);border-radius:8px 8px 3px 3px;margin:0 10px 7px}
+.wr{list-style:none;margin:0 0 14px;padding:4px 14px;background:var(--pan);border-radius:16px}.wr li{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px}.wr li+li{border-top:1px solid var(--rule)}.wr b{text-align:left;font-weight:400;line-height:1.15}.wr span{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px 13px}.wr em{display:flex;gap:4px}
+.menu [data-go=warm]{grid-column:1/-1;grid-auto-flow:column;gap:16px;min-height:56px;align-items:center;justify-content:center}
 </style>
 </head>
 <body>
@@ -135,13 +141,14 @@ main{max-width:1000px;margin:auto;padding:calc(18px + env(safe-area-inset-top,0p
 .acts{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));width:min(calc(100% - 28px),460px);display:flex;gap:10px;align-items:center;z-index:6}.acts button{flex:1 1 0;min-height:50px;font-size:19px;padding:4px 10px;border-radius:14px}.acts .go{flex-grow:1.35;font-size:20px}.acts .alt{background:var(--pan);color:var(--ink);border:1.5px solid var(--rule)}.acts .alt small{font-size:15.5px;color:var(--soft);margin-left:5px}
 .fill{position:relative;overflow:hidden}.fill i{position:absolute;inset:0;background:#fff6;transform:scaleX(0);transform-origin:0 50%;animation:fill var(--t) linear forwards;pointer-events:none}.fill span{position:relative;pointer-events:none}@keyframes fill{to{transform:none}}
 #time{flex:3 1 0;height:12px;background:var(--pan);border-radius:12px;overflow:hidden;box-shadow:inset 0 1px 3px #0006}#time i{display:block;height:100%;border-radius:12px;background:linear-gradient(#f3c871,#d99a30)}.frame{margin:0 auto;width:100%}
-@media(min-width:760px){#puzzle{display:grid;grid-template-columns:minmax(0,min(640px,calc(100vh - 110px))) minmax(280px,380px);grid-template-rows:auto 1fr;gap:0 30px;justify-content:center;align-items:start;padding:14px 24px}.bar,#duel{grid-column:1/-1}#card{flex-wrap:wrap;padding:0;background:none}.acts{position:static;transform:none;width:100%;order:3}.coach{width:120px}.frame{border-radius:10px;overflow:hidden}}
+@media(min-width:760px){#warm{grid-column:1/-1}#puzzle{display:grid;grid-template-columns:minmax(0,min(640px,calc(100vh - 110px))) minmax(280px,380px);grid-template-rows:auto 1fr;gap:0 30px;justify-content:center;align-items:start;padding:14px 24px}.bar,#duel{grid-column:1/-1}#card{flex-wrap:wrap;padding:0;background:none}.acts{position:static;transform:none;width:100%;order:3}.coach{width:120px}.frame{border-radius:10px;overflow:hidden}}
 #nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));width:min(calc(100% - 28px),460px);background:var(--pan);border-radius:26px;display:flex;z-index:8;box-shadow:0 0 0 1px var(--bg),0 8px 24px #0005}#nav button{flex:1;min-height:60px;display:grid;justify-items:center;align-content:center;gap:1px;font:400 15px/1.2 Title,"Century Gothic",Futura,sans-serif;color:var(--soft)}#nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}#nav [aria-current]{color:var(--acc)}
 #toast{pointer-events:none;position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top,0px));transform:translateX(-50%);background:#e8b04a;color:#23140a;border-radius:18px;padding:9px 20px 9px 12px;display:flex;align-items:center;gap:10px;z-index:10;width:max-content;max-width:calc(100vw - 32px);line-height:1.25}#toast svg{width:50px;height:auto;flex:none}#toast>span:only-child{padding-left:8px}
 </style>
-<section id="puzzle" hidden aria-label="Puzzle"><div class="bar"><button id="leave">Leave</button><span id="info" class="s"></span></div><div id="duel" hidden></div><div class="frame"><div id="board"></div><div id="ask" hidden></div></div><div id="card" aria-live="polite"></div></section>
+<section id="puzzle" hidden aria-label="Puzzle"><div class="bar"><button id="leave">Leave</button><span id="info" class="s"></span></div><div id="duel" hidden></div><div id="warm" hidden></div><div class="frame"><div id="board"></div><div id="ask" hidden></div></div><div id="card" aria-live="polite"></div></section>
 <nav id="nav" aria-label="Main"><button data-v="home"><svg viewBox="0 0 24 24"><path d="M12 2v5M9.500 4.500h5M7 18Q3 13 6 10Q9 8 12 11Q15 8 18 10Q21 13 17 18ZM6 22h12"/></svg>Solve</button><button data-v="friends"><svg viewBox="0 0 24 24"><circle cx="8.5" cy="8" r="3.6"/><path d="M2 20q0-6.500 6.500-6.500T15 20M15.500 4.800a3.400 3.400 0 0 1 0 6.400M17.500 13.900Q22 14.800 22 20"/></svg>Friends</button><button data-v="trophies"><svg viewBox="0 0 24 24"><path d="M7 3h10v6a5 5 0 0 1-10 0ZM7 5H3q0 5 4 5M17 5h4q0 5-4 5M12 14v5M8 21h8"/></svg>Trophies</button><button data-v="stats"><svg viewBox="0 0 24 24"><path d="M3 20h18M4 15l5-5 4 3 7-8"/></svg>Stats</button><button data-v="setup"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.500"/><circle cx="8" cy="17" r="2.500"/></svg>Set-up</button></nav>
 <dialog id="ladder" aria-labelledby="ladH"><div class="ladT"><h2 id="ladH">The ranks</h2><button data-shut>Close</button></div><p class="note">Your rank follows your puzzle rating.</p><ol id="ladL"></ol></dialog>
+<dialog id="warmD" aria-labelledby="warmH"></dialog>
 <dialog id="band" aria-labelledby="bandH"></dialog>
 <dialog id="vs" aria-labelledby="vsH"></dialog>
 <div id="call" role="alert" hidden></div>
@@ -380,13 +387,14 @@ const FACE = {
   smug: { smirk: 1, lidV: .36, look: [.26, .04] },
   grumpy: { mo: -6, lidV: .36, tilt: .5, over: (K, c) => K.both(s => K.p(`M${100 + s * 14} ${K.cy - 9}L${100 + s * 42} ${K.cy - 21}`, 'none', `stroke="${c}" stroke-width="5" stroke-linecap="round"`)) },
   wink: { wink: 1, mo: 7 },
+  drowsy: { lidV: .56, mo: 1, look: [0, .16] }, awake: { lidV: 0, mo: 6, look: [0, -.04] },
   blep: { tongue: 1, mo: 5, pup: .72 }
 };
 const FACES = [['love', 'Smitten'], ['grumpy', 'Enough!'], ['sleep', 'Fast asleep'], ['wink', 'Wink'], ['smug', 'Too easy'], ['cool', 'Cool cat'], ['star', 'Starstruck'], ['pawn', 'Chess on the brain'], ['blep', 'Blep'], ['dizzy', 'Dizzy']];
 const COACHCAT = (k, m) => { const o = PALS[k], hat = hatNow(), F = FACE[m] || {}, line = k === 3 ? '#eab751' : '#22100f'; const art = catArt(k, { ...o, look: { think: [.2, -.2], sad: [0, .1] }[m] || [0, 0], shut: m === 'happy', shutc: k === 3 ? '#eab751' : 0, pup: m === 'wow' ? .48 : 0, gasp: m === 'wow', mo: { happy: 7, sad: -5, think: 0 }[m] ?? (k === 4 ? 5 : 1.5), lidV: m === 'wow' ? 0 : m === 'think' ? Math.max(.2, [0, 0, 0, .2, .14, .3][k]) : undefined, lid: o.lid || (k === 2 ? '#8a5644' : k === 1 ? '#dcc6a2' : o.fur), mouth: k === 3 ? '#d0716a' : o.mouth, acc: k === 5 && hat ? '' : o.acc, box: k === 1 || k === 2 ? dye(1) : 0, ...F, eye: F.eye && ((K, x, y, s) => F.eye(K, x, y, s, line)),
   cloth: K => { if (k === 1 || k === 2) return; const w = [36, 0, 0, 40, 44, 56][k], y = K.cy + 38; K.p(`M${100 - w} ${y}Q100 ${y + 26} ${100 + w} ${y}L${100 + w} ${y + 13}Q100 ${y + 39} ${100 - w} ${y + 13}Z`, dye(1)); if (Z.tie && owns('t', 'bow')) return; if (k !== 4) K.el(100, y + 26, 6, 6, '#f8d684'); },
   sharp: 1, neck: K => { if (Z.tie && owns('t', 'bow')) { const y = K.cy + [54, 50, 53, 54, 45, 55][k]; K.p('M0 0C-8 -11 -18 -14 -24 -12C-28 -4 -28 4 -24 12C-18 14 -8 11 0 0C8 -11 18 -14 24 -12C28 -4 28 4 24 12C18 14 8 11 0 0Z', '#f0bb5c', `transform="translate(100 ${y}) scale(${k === 4 ? .6 : k === 1 || k === 2 ? .72 : .8})"`); K.el(100, y, 5, 6, '#b06a20'); } },
-  over: K => { F.over?.(K, k === 3 ? '#8a6460' : '#22100f'); if (m === 'sad') K.both(s => K.p(`M${100 + s * 16} ${K.cy - 21}L${100 + s * 40} ${K.cy - 13}`, 'none', `stroke="${k === 3 ? '#8a6460' : '#22100f'}" stroke-width="4.5" stroke-linecap="round"`)); hatOn(K, k === 5 ? -2 : 0); } }); return m === 'sleep' ? art.replace('class="cat"', 'class="cat nap"') : art; };
+  over: K => { F.over?.(K, k === 3 ? '#8a6460' : '#22100f'); if (m === 'sad') K.both(s => K.p(`M${100 + s * 16} ${K.cy - 21}L${100 + s * 40} ${K.cy - 13}`, 'none', `stroke="${k === 3 ? '#8a6460' : '#22100f'}" stroke-width="4.5" stroke-linecap="round"`)); hatOn(K, k === 5 ? -2 : 0); } }); return m === 'sleep' || m === 'drowsy' ? art.replace('class="cat"', 'class="cat nap"') : art; };
 const COACH = m => COACHCAT(coachNow(), m);
 let toasts = 0;
 function toast(html) { const t = $('toast'), id = ++toasts; t.innerHTML = html; t.hidden = false; if (!still()) t.animate([{ transform: 'translate(-50%,-14px)', opacity: 0 }, { transform: 'translate(-50%,0)', opacity: 1 }], { duration: 350, easing: 'ease-out' }); setTimeout(() => { if (id === toasts) t.hidden = true; }, 3800); }
@@ -403,7 +411,7 @@ function home() {
   const k = rankOf(Z.r), nx = RANKS[k + 1], lo = k ? RANKS[k][1] : 400, n = due().length, all = Object.keys(Z.miss).length;
   $('rank').innerHTML = `<h1 class="logo">${LOGO}</h1><div class="rt"><span class="s n">${Z.r}</span><small>rating</small></div><button id="rankB" aria-haspopup="dialog" aria-label="Rank ${k + 1} of ${RANKS.length}, ${RANKS[k][0]}. See all ranks">${CATS[k]()}<span class="mid"><span class="ro"><b>${RANKS[k][0]}</b><small>Rank ${k + 1} of ${RANKS.length}</small></span><span class="track"><i style="width:${nx ? Math.max(3, (Z.r - lo) / (nx[1] - lo) * 100) : 100}%"></i></span><small>${nx ? `${nx[1] - Z.r} points to ${nx[0]}` : 'You made it to the top'}</small></span>${nx ? `<span class="nx">${CATS[k + 1]()}</span>` : ''}</button>`;
   const icon = n => `<svg viewBox="0 0 100 100" aria-hidden="true">${ART[n].replaceAll('class="F"', 'fill="currentColor"').replaceAll('class="L"', 'fill="none" stroke="var(--p)" stroke-width="4" stroke-linecap="round"')}</svg>`;
-  $('solveB').innerHTML = word('SOLVE PUZZLES', inlay(meNow())); $('modes').innerHTML = [['surv', 'Survival', Z.surv ? `best ${Z.surv}` : 'one miss ends it', 6, 'SURVIVAL'], ['rush', 'Rush', Z.rush ? `best ${Z.rush}` : '3 minutes', 4, 'RUSH'], ['rev', 'Review', n ? `${n} due` : all ? `${all} waiting` : 'nothing missed', 2, 'REvIEW'], ['pick', 'Themes', 'pick your mix', 3, 'ThEMES']].map(([g, t, d, p, w]) => `<button data-go="${g}" aria-label="${t}, ${d}">${word(w, inlay(p))}<small${g === 'rev' && n ? ' class="due"' : ''}>${d}</small></button>`).join('');
+  $('solveB').innerHTML = word('SOLVE PUZZLES', inlay(meNow())); $('modes').innerHTML = [['warm', 'Warm up', Z.x.wu === today() ? 'done today' : 'easy to hard', 1, 'WARM UP'], ['surv', 'Survival', Z.surv ? `best ${Z.surv}` : 'one miss ends it', 6, 'SURVIVAL'], ['rush', 'Rush', Z.rush ? `best ${Z.rush}` : '3 minutes', 4, 'RUSH'], ['rev', 'Review', n ? `${n} due` : all ? `${all} waiting` : 'nothing missed', 2, 'REvIEW'], ['pick', 'Themes', 'pick your mix', 3, 'ThEMES']].map(([g, t, d, p, w]) => `<button data-go="${g}" aria-label="${t}, ${d}">${word(w, inlay(p))}<small${g === 'rev' && n ? ' class="due"' : ''}>${d}</small></button>`).join('');
   bandText(); fitRiver(); meet(); award(); path(k); if (news.length) opening.then(() => setTimeout(() => view === 'home' && !$('win').open && !document.querySelector('#gate[open]') && after(() => home()), 900));
   $('themes').innerHTML = Object.entries(THEMES).map(([k, [t]]) => { const h = Z.th[k]; return `<button data-pick="${k}" aria-pressed="${Z.pick.includes(k)}"><span class="bx"></span><span>${t}<small>${h ? `${h[0]} of ${h[1]} right` : 'new'}</small></span></button>`; }).join(''); mix();
 }
@@ -424,6 +432,42 @@ $('band').addEventListener('input', e => { if (e.target.id !== 'bLo' && e.target
 $('band').addEventListener('click', e => { const k = e.target.closest('[data-band]')?.dataset.band; if (!k) { if (e.target === $('band')) $('band').close(); return; } if (k === 'done') return $('band').close(); knock(230, .25); if (k === 'off') draft = null; else if (k === 'on') draft ||= [+$('bLo').value, +$('bHi').value]; else draft = [...kinds3()[k][1]]; paintBand(); });
 $('band').addEventListener('close', () => { Z.band = draft ? [...draft] : [0, 0]; keep(); bandText(); });
 $('bandB').onclick = $('bandS').onclick = openBand;
+// ---- Warm up: three categories, three puzzles each, three rounds that get harder. Your rating is never touched.
+let WU = null; // { round, c, n, cats, lv, res, used, lo, hi }
+const WMATE = '123', catName = k => k === WMATE ? 'Checkmate' : THEMES[k][0], isMate = k => /^[123bm]/.test(k), fits = (k, p) => [...k].some(t => p.t.includes(t));
+const warmAt = (lv, w = WU) => lv < 3 ? w.lo + (w.hi - w.lo) * lv / 2 : Math.min(2250, w.hi + 100 * (lv - 2));
+function warmCats(w) { // your three weakest that have enough puzzles at every level; at most one kind of mate
+  const enough = k => [0, 1, 2].every(l => PZ.filter(p => fits(k, p) && Math.abs(p.r - warmAt(l, w)) <= 130).length >= 8), weak = Object.keys(THEMES).filter(k => Z.th[k]?.[1] >= 5 && enough(k)).map(k => [k, (Z.th[k][0] + 1.5) / (Z.th[k][1] + 3)]).sort((a, b) => a[1] - b[1]), out = [];
+  if (weak.length >= 3) for (const [k] of weak) if (out.length < 3 && !(isMate(k) && out.some(isMate))) out.push(k);
+  for (const k of ['f', 'p', WMATE, 'h']) if (out.length < 3 && !out.includes(k) && !(isMate(k) && out.some(isMate))) out.push(k); return out.sort((a, b) => isMate(a) - isMate(b));
+}
+function warmPick() { // near the target, new to you if possible
+  const k = WU.cats[WU.c], goal = warmAt(WU.lv[WU.c]) + (WU.n - 1) * 30; let fall = null;
+  for (let r = 60; r < 2000; r += 40) { const near = PZ.filter(p => Math.abs(p.r - goal) <= r && fits(k, p) && !WU.used.has(p.id)), fresh = near.filter(p => !Z.seen.includes(p.id)); if (fresh.length > 2) return fresh[Math.random() * fresh.length | 0]; if (near.length > 2) { fall ||= near; if (r > 130) break; } } return fall ? fall[Math.random() * fall.length | 0] : choose(goal, k, WU.used);
+}
+const dots = (a, now = -1) => [0, 1, 2].map(i => `<i class="${a?.[i] === 1 ? 'y' : a?.[i] === 0 ? 'x' : i === now ? 'now' : ''}"></i>`).join(''), wcat = m => COACHCAT(coachNow(), m), WMOOD = ['drowsy', 'idle', 'awake'], near10 = v => Math.round(v / 10) * 10;
+function warmUp() {
+  const lo = Math.max(650, Z.r - 400), w = { round: 0, c: 0, n: 0, lv: [0, 0, 0], res: [[[], [], []]], used: new Set(), lo, hi: Math.min(2250, Math.max(lo + 120, Z.r - 20)) }; w.cats = warmCats(w); WU = w; const known = w.cats.some(k => Z.th[k]?.[1] >= 5) && w.cats.filter(k => Z.th[k]?.[1] >= 5).length === 3;
+  $('warmD').innerHTML = `${wcat('drowsy')}<h2 id="warmH">Warm up</h2><p class="note">${known ? 'Your three weakest categories, starting easy.' : 'Three good categories to start with. Once you have solved more, I pick your weakest ones.'}</p><ul class="wc">${w.cats.map(k => `<li><b>${catName(k)}</b><small>${known ? `${Math.round(Z.th[k][0] / Z.th[k][1] * 100)}% right` : '3 each round'}</small></li>`).join('')}</ul><div class="steps">${[0, 1, 2].map(i => `<span><u style="height:${16 + i * 13}px"></u><b>Round ${i + 1}</b><small>about ${near10(warmAt(i))}</small></span>`).join('')}</div><p class="note">27 puzzles. Your rating does not change.</p><button class="go" data-w="go">Start</button><button class="link" data-w="shut">Not now</button>`; if (!$('warmD').open) $('warmD').showModal();
+}
+function warmNext() {
+  if (!WU) return go('home'); if (WU.res[WU.round][WU.c][WU.n] !== undefined && ++WU.n > 2) { WU.n = 0; if (++WU.c > 2) { WU.c = 0; return warmBreak(); } }
+  begin(warmPick(), { mode: 'warm', th: WU.cats[WU.c], run: null });
+}
+const right = r => r.flat().filter(Boolean).length;
+function warmBreak() {
+  const R = WU.res, last = WU.round >= 2, now = R[WU.round], held = []; if (last) { Z.x.wu = today(); keep(); }
+  now.forEach((a, i) => { if (a.filter(Boolean).length > 1) WU.lv[i]++; else held.push(catName(WU.cats[i])); }); WU.round++; R.push([[], [], []]); const goals = WU.lv.map(l => warmAt(l)), top = near10(Math.max(...goals));
+  const rows = `<ul class="wr">${WU.cats.map((k, i) => `<li><b>${catName(k)}</b><span>${R.slice(0, -1).map(r => `<em>${dots(r[i])}</em>`).join('')}</span></li>`).join('')}</ul>`, all = R.slice(0, -1), sum = WU.cats.map((k, i) => [k, all.reduce((s, r) => s + right([r[i]]), 0)]), best = [...sum].sort((a, b) => b[1] - a[1])[0], low = [...sum].sort((a, b) => a[1] - b[1])[0], n = all.length * 9, stay = held.length ? ` ${held.length > 2 ? 'Everything stays' : `${held.join(' and ')} ${held.length > 1 ? 'stay' : 'stays'}`} at the same level.` : '';
+  $('warmD').innerHTML = last ? `${wcat('happy')}<h2 id="warmH">All warmed up!</h2><p class="big3"><b>${all.reduce((s, r) => s + right(r), 0)}</b> of ${n} right first try</p>${rows}<p class="note">${low[1] === n / 3 ? 'You did not miss a single one.' : best[1] === low[1] ? 'Nice and even across all three.' : `Best today: <b>${catName(best[0])}</b>. Needs work: <b>${catName(low[0])}</b>.`}</p><button class="go" data-w="solve">Solve puzzles</button><div class="two"><button class="alt" data-w="go">One more round</button><button class="alt" data-w="done">Done</button></div>`
+    : `${wcat(WMOOD[Math.min(2, WU.round)])}<h2 id="warmH">Round ${WU.round} done</h2><p class="big3"><b>${right(now)}</b> of 9 right first try</p>${rows}<p class="note">${held.length > 2 ? 'Same level again, no rush.' : `Now a bit harder, around ${top}.${stay}`}</p><button class="go" data-w="go">Start round ${WU.round + 1}</button><button class="link" data-w="done">Stop here</button>`;
+  $('warmD').showModal(); sound.win();
+}
+$('warmD').onclick = e => { const a = e.target.closest('[data-w]')?.dataset.w; if (!a) return; $('warmD').close(); knock(230, .25); if (a === 'go') warmNext(); if (a === 'shut') WU = null; if (a === 'done') { WU = null; after(() => go('home')); } if (a === 'solve') { WU = null; after(() => { go('home'); start('free'); }); } };
+$('warmD').addEventListener('cancel', e => { e.preventDefault(); $('warmD').querySelector('[data-w=shut],[data-w=done]').click(); });
+function warmBar(q) { // three little groups of dots above the board
+  const el = $('warm'), on = q?.mode === 'warm' && WU; el.hidden = !on; if (!on) return; const h = WU.cats.map((k, i) => `<span class="${i === WU.c ? 'on' : ''}"><b>${catName(k)}</b>${dots(WU.res[WU.round][i], i === WU.c ? WU.n : -1)}</span>`).join(''); if (el._h !== h) { el.innerHTML = h; el._h = h; } $('info').textContent = WU.round < 3 ? `Round ${WU.round + 1} of 3` : `Round ${WU.round + 1}`;
+}
 function mix() { const n = Z.pick.length; $('mix').hidden = !n; $('mix').innerHTML = n ? `<button class="go" id="mixGo">${n > 1 ? `Practise ${n} themes` : `Practise ${THEMES[Z.pick][0].toLowerCase()}`}</button><button class="alt" id="mixNo">Clear</button>` : ''; }
 $('themes').onclick = e => { const b = e.target.closest('[data-pick]'); if (!b) return; const k = b.dataset.pick, on = !Z.pick.includes(k); Z.pick = on ? Z.pick + k : Z.pick.replace(k, ''); b.setAttribute('aria-pressed', on); keep(); mix(); };
 $('mix').onclick = e => { if (e.target.id === 'mixGo' && Z.pick) start('theme', Z.pick); if (e.target.id === 'mixNo') { Z.pick = ''; keep(); home(); } };
@@ -534,7 +578,7 @@ function pond() {
 }
 $('swim').onclick = e => { const b = e.target.closest('[data-swim]'); if (!b) return; const k = b.dataset.swim; Z.pond = Z.pond.includes(k) ? Z.pond.filter(x => x !== k) : [...Z.pond, k].slice(-5); keep(); pond(); knock(); };
 function fitRiver() { // the river takes whatever room is really left above the bottom bar
-  const p = $('path'); if (innerWidth >= 800 || scrollY > 4 || !$('wear').hidden) return; const spare = $('nav').getBoundingClientRect().top - 10 - $('modes').getBoundingClientRect().bottom; if ($('nav').hidden || !$('modes').offsetHeight) return; p.style.height = `${Math.round(Math.min(444, Math.max(innerHeight < 720 ? 172 : 226, p.offsetHeight + spare)))}px`;
+  const p = $('path'); if (innerWidth >= 800 || scrollY > 4 || !$('wear').hidden) return; const spare = $('nav').getBoundingClientRect().top - 10 - $('modes').getBoundingClientRect().bottom; if ($('nav').hidden || !$('modes').offsetHeight) return; p.style.height = `${Math.round(Math.min(444, Math.max(innerHeight < 720 ? 128 : 176, p.offsetHeight + spare)))}px`;
 }
 const meNow = () => Z.me || rankOf(Z.r) + 1; // 0 means your piece follows your rank
 function wear() { // the picker under the river
@@ -645,7 +689,7 @@ function secret(q, face) { // decided once per puzzle, so the face does not flic
   baseFace = face; clearTimeout(napT);
   if (!q.run) {
     if (q.state === 'done') { if (q.sec === undefined) { const good = !q.auto && !q.miss, fast = q.go && Date.now() - q.go < 6000; if (good) slips = 0;
-      q.sec = !good ? '' : Z.run >= 10 && Z.run % 10 === 0 ? 'star' : q.p.r >= (q.r0 ?? Z.r) + 250 ? 'cool' : fast ? 'smug' : q.mate && Math.random() < .25 ? 'pawn' : Math.random() < .08 ? 'blep' : ''; if (q.sec) found(q.sec); } baseFace = q.sec || face; }
+      q.sec = !good || q.mode === 'warm' ? '' : Z.run >= 10 && Z.run % 10 === 0 ? 'star' : q.p.r >= (q.r0 ?? Z.r) + 250 ? 'cool' : fast ? 'smug' : q.mate && Math.random() < .25 ? 'pawn' : Math.random() < .08 ? 'blep' : ''; if (q.sec) found(q.sec); } baseFace = q.sec || face; }
     else if (q.state === 'wrong') { if (!q.slip) { q.slip = 1; if (++slips >= 3) { slips = 0; q.diz = 1; found('dizzy'); } } if (q.diz) baseFace = 'dizzy'; }
     else if (face === 'idle') { q.wk ??= Math.random() < .07 ? 1 : 2; if (q.wk === 1) { baseFace = 'wink'; if (q.state === 'go') found('wink'); } }
     if (q.state === 'go' && !q.auto) napT = setTimeout(() => { if (Q === q && view === 'puzzle' && !document.hidden) { napping = true; found('sleep'); reface(); } }, 60000);
@@ -657,7 +701,7 @@ const VOICE = {
   king: { start: ['I saw the answer already. Your turn.', 'Every piece is a promise. Which one is a lie?', 'They think they are safe. Adorable.', 'Look at every check. I certainly did.', 'One of their pieces is badly overworked. Find it.', 'Do not rush. Winning is a slow pleasure.', 'What would they hate the most? Play that.', 'Capture, check, threat. In whatever order hurts.'], back: ['A small setback. Part of the plan, naturally.', 'Even I lost once. We do not speak of it.', 'Forget it. This one is ours.'], mid: ['Just as I planned. Continue.', 'They had no choice. Now, finish it.', 'Delightful. And next?'], won: ['Just as I planned.', 'Predictable. For us.', 'Magnificent.', 'All according to plan.', 'I expected nothing less.'], mate: ['Checkmate, of course.', 'The king is out of ideas.', 'And the curtain falls.'], end: ['Eventually, yes.', 'The long way round. Still a win.'], run: ['Faster. They are sweating.', 'Next victim!', 'Elegant.', 'Do not slow down now.'] },
   capt: { start: ['Eyes on the horizon, sailor. What do you see?', 'Check the wind first: checks, captures, threats.', 'Somebody left a crate unguarded. Find it.', 'Their king is a long way from harbour.', 'Steady. A good move comes to those who look.', 'Which of their crew is doing two jobs?', 'Mind what that last move left open.', 'Count your sailors before you board.'], back: ['Just a wave. Back on deck.', 'Every sailor falls in once. Up you come.', 'New waters, fresh start.'], mid: ['Aye, that is it. Hold the course.', 'Good wind. Bring her in.', 'Steady as she goes. What next?'], won: ['Aye, well done!', 'Smooth sailing!', 'Land ahoy!', 'That is my sailor!', 'Right on course!'], mate: ['Checkmate, sailor!', 'Their king is sunk!', 'Anchors down, that is mate!'], end: ['We made it to shore!', 'Rough seas, but we got there.'], run: ['Full speed!', 'Next wave!', 'Row, row!', 'Keep her moving!'] } };
 // The head bop. Every swing gets its own size and length, with a small rest now and then, so it never looks like a loop.
-const BOP = '.coach .cat,.duo .cat,.champ .cat,#call .cat,#rankB>.cat:first-child,.gift .cat', about = (v, by) => v * (1 + (Math.random() + Math.random() - 1) * by);
+const BOP = '.coach .cat,#warmD .cat,.duo .cat,.champ .cat,#call .cat,#rankB>.cat:first-child,.gift .cat', about = (v, by) => v * (1 + (Math.random() + Math.random() - 1) * by);
 function bop(svg) {
   const box = svg.parentNode, heads = [...svg.querySelectorAll('.hd')], pose = (a, y) => `translate(${(a * .14).toFixed(2)}px,${y.toFixed(2)}px) rotate(${a.toFixed(2)}deg)`, nap = svg.classList.contains('nap'); let a = box._ang || 0, side = box._side || (Math.random() < .5 ? 1 : -1), lean = 0; svg._bop = true;
   const set = v => heads.forEach(h => { h.style.transform = v; }); set(pose(a, 0));
@@ -729,10 +773,12 @@ function choose(goal, th, used) { // a random unseen puzzle near the target, wid
 async function start(mode, th = '') {
   if (!PZ) { await load(); if (!PZ) return; }
   if (mode === 'rev' && !due().length) return toast('<span>Nothing to review yet. Missed puzzles come back the next day.</span>');
+  if (mode === 'warm') return warmUp();
   const run = mode === 'rush' || mode === 'surv' ? { hits: 0, miss: 0, used: new Set(), end: Date.now() + 180000 } : null; next({ mode, th, run });
   if (mode === 'rush') clock = setInterval(() => { if (Date.now() >= run.end) finish(); else tick(); }, 250);
 }
 function next({ mode, th, run }) {
+  if (mode === 'warm') return warmNext();
   let p; if (mode === 'rev') { const d = due(), k = d.find(x => x !== Q?.p.id) || d[0]; p = PZ.find(x => x.id === k); if (!p) { delete Z.miss[k]; return go('home'); } }
   else if (run?.duel) p = nextDuel(run.duel); else p = run ? choose((mode === 'rush' ? 700 + run.hits * 55 : 650 + run.hits * 45), '', run.used) : Z.band[1] && chooseIn(Z.band, th, new Set(Z.seen)) || choose(Z.r - 20, th, new Set(Z.seen));
   begin(p, { mode, th, run });
@@ -760,6 +806,7 @@ function score(ok) { // only the first try counts
     for (const t of q.p.t) { const h = Z.th[t] ||= [0, 0]; h[0] += +ok; h[1]++; }
     if (rankOf(Z.r) > was) { q.rank = RANKS[rankOf(Z.r)][0]; sound.cup(); toast(`<span><b>New rank</b><br>${q.rank}</span>`.replace(/^<span[^>]*>/, CATS[rankOf(Z.r)]() + '<span>')); }
   }
+  if (q.mode === 'warm' && WU) { WU.res[WU.round][WU.c][WU.n] = +ok; if (WU.round > 1) for (const t of q.p.t) { const h = Z.th[t] ||= [0, 0]; h[0] += +ok; h[1]++; } }
   if (!Z.seen.includes(id)) Z.seen.push(id); award(note(ok));
 }
 async function guess(m, dropped) {
@@ -870,7 +917,7 @@ let mood = '', nextT = 0;
 function card() {
   const q = Q, p = q.p, c = $('card'), col = q.me ? 'Black' : 'White', foe = q.me ? 'White' : 'Black', tip = THEMES[[...p.t].find(k => q.th.includes(k)) || p.t[0]], once = (k, f) => (q.talk ||= {})[k] ??= f(); let face = 'idle', title = '', body = '', meta = `Puzzle ${p.r}`, btn = '';
   const b = (a, t, k = 'alt', x = '') => `<button data-c="${a}" class="${k}"${x}>${t}</button>`; clearTimeout(nextT);
-  const show = () => { if (!c.firstChild) c.innerHTML = '<div class="coach"></div><div class="bub"><div class="say"></div></div><div class="acts"></div>'; const [C, B, A] = c.children; face = secret(q, face); if (mood !== face + coachNow() || !C.firstChild) { mood = face + coachNow(); C.innerHTML = COACH(face); if (!still()) C.animate([{ transform: 'translateY(7px) scale(.96)' }, { transform: 'translateY(-4px) scale(1.02)', offset: .55 }, { transform: 'none' }], { duration: 340, easing: 'ease-out' }); }
+  const show = () => { if (!c.firstChild) c.innerHTML = '<div class="coach"></div><div class="bub"><div class="say"></div></div><div class="acts"></div>'; const [C, B, A] = c.children; warmBar(q); if (q.mode === 'warm' && face === 'idle' && WU) face = WMOOD[Math.min(2, WU.round)]; face = secret(q, face); if (mood !== face + coachNow() || !C.firstChild) { mood = face + coachNow(); C.innerHTML = COACH(face); if (!still()) C.animate([{ transform: 'translateY(7px) scale(.96)' }, { transform: 'translateY(-4px) scale(1.02)', offset: .55 }, { transform: 'none' }], { duration: 340, easing: 'ease-out' }); }
     const h = `<h3>${title}</h3>${body}<small>${meta}</small>`; if (B.firstChild._h !== h) { B.firstChild.innerHTML = h; B.firstChild._h = h; B.firstChild.scrollTop = 0; } if (A._h !== btn) { A.innerHTML = btn; A._h = btn; } fitCard(); };
   if (q.run) {
     if (q.run.duel) { face = q.state === 'wrong' ? 'sad' : q.state === 'done' ? 'happy' : q.run.hits && q.i < 2 ? 'happy' : 'idle'; title = q.state === 'over' ? 'That is the battle' : q.state === 'wrong' ? q.late ? 'Too slow!' : 'Missed. Next one!' : `${col} to play`; body = `<p>${once('r', () => q.run.hits + q.run.miss ? line('run') : q.mode && BATTLES[q.run.duel.m][1])}</p>`; btn = b('quit', 'Give up'); return show(); } const t = q.run, name = q.mode === 'rush' ? 'Rush' : 'Survival'; $('info').textContent = q.mode === 'rush' ? '' : `${t.hits} solved`;
@@ -879,13 +926,13 @@ function card() {
     show(); return tick();
   }
   $('info').innerHTML = `${Z.r}${q.state === 'done' && q.delta !== null ? `<i class="${q.delta < 0 ? 'down' : 'up'}">${q.delta < 0 ? '−' : '+'}${Math.abs(q.delta)}</i>` : ''}`;
-  if (q.mode === 'rev') meta += ' · Review'; else if (q.th) meta += ` · ${q.th.length > 1 ? `Mix of ${q.th.length}` : tip[0]}`;
+  if (q.mode === 'rev') meta += ' · Review'; else if (q.mode === 'warm') meta += ` · ${catName(q.th)}`; else if (q.th) meta += ` · ${q.th.length > 1 ? `Mix of ${q.th.length}` : tip[0]}`;
   if (q.state === 'done') {
     const m = Z.miss[p.id], more = q.mode !== 'rev' || due().length, clean = !q.auto && !q.miss, hot = clean && Z.run >= 3 && (q.mode === 'free' || q.mode === 'theme'); face = q.auto ? 'think' : hot || q.mate && clean ? 'wow' : 'happy';
     title = once('w', () => q.auto ? 'That was the idea' : q.miss ? line('end') : q.mate ? line('mate') : line('won')); if (hot) title += ` ${Z.run} in a row.`;
     body = q.mate ? `<p>${q.mate.t}</p>` : `<p>${gain()} ${tip[1]}</p>`; if (m) body += `<p>We will try it again ${inDays(m.due - today())}.</p>`; meta = `Puzzle ${p.r} · ${[...p.t].map(t => THEMES[t][0]).join(', ')}`;
     const auto = more && Z.auto && !q.stay; if (q.stay || !Z.auto) meta += `<br>${q.did.join(', ')} · <a href="https://lichess.org/training/${p.id}" target="_blank" rel="noopener">See it on Lichess</a>`;
-    if (auto) { q.wait ||= Math.min(9000, Math.max(2600, 1300 + (title + body).replace(/<[^>]*>/g, '').length * 36 + (q.mate ? 900 : 0))); q.t0 ||= Date.now(); const left = Math.max(300, q.wait - (Date.now() - q.t0)); btn = b('stay', 'Stay here') + b('next', '<i></i><span>Next puzzle</span>', 'go fill', ` style="--t:${q.wait}ms"`); nextT = setTimeout(() => { if (Q !== q || view !== 'puzzle' || q.stay) return; if (document.hidden) { q.stay = true; card(); } else after(() => next(q)); }, left); }
+    if (auto) { q.wait ||= q.mode === 'warm' && clean ? 1700 : Math.min(9000, Math.max(2600, 1300 + (title + body).replace(/<[^>]*>/g, '').length * 36 + (q.mate ? 900 : 0))); q.t0 ||= Date.now(); const left = Math.max(300, q.wait - (Date.now() - q.t0)); btn = b('stay', 'Stay here') + b('next', '<i></i><span>Next puzzle</span>', 'go fill', ` style="--t:${q.wait}ms"`); nextT = setTimeout(() => { if (Q !== q || view !== 'puzzle' || q.stay) return; if (document.hidden) { q.stay = true; card(); } else after(() => next(q)); }, left); }
     else btn = more ? b('next', 'Next puzzle', 'go') : b('home', 'All reviewed', 'go');
   } else if (q.state === 'wrong') { face = 'sad'; title = `Not ${q.bad}`; body = `<p>${q.why}</p><p>${tip[1]}</p>`; btn = b('sol', 'Show solution') + b('retry', 'Try again', 'go'); }
   else { const mid = q.i > 1; face = q.auto ? 'think' : q.hints ? 'think' : mid ? 'happy' : 'idle'; title = q.auto ? 'Watch closely' : mid ? once('m' + (q.i >> 1), () => line('mid')) : `${col} to play`;
