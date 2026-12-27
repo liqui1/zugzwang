@@ -58,6 +58,10 @@ main{max-width:1000px;margin:auto;padding:calc(18px + env(safe-area-inset-top,0p
 #card{--bl:#f0d9b0;--bd:#5f3a25;--edge:#5f3a25}[data-look=day] #card{--bl:#f3dfb8;--bd:#8f1d1d;--edge:#8f1d1d}
 #themes{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:0 14px;margin-top:8px}#themes button{display:grid;grid-template-columns:23px 1fr;gap:0 10px;align-items:center;text-align:left;min-height:50px;line-height:1.15}#themes small{display:block;color:var(--soft);font-size:14px}
 .bx{width:23px;height:23px;border:1.6px solid var(--ink);border-radius:6px;position:relative}[aria-pressed=true]>.bx::after{content:"";position:absolute;left:6px;top:-7px;width:8px;height:20px;border:solid var(--acc);border-width:0 3.5px 3.5px 0;transform:rotate(38deg)}
+#bandB{display:flex;width:100%;justify-content:center;align-items:center;gap:9px;min-height:44px;margin-top:9px;background:none;color:var(--soft);font-size:17px}#bandB b{color:var(--ink)}#bandB i{font-style:normal;font-weight:700;color:var(--acc)}#bandB+.menu{margin-top:2px}
+#band{border:0;margin:auto;background:var(--bg);color:var(--ink);border-radius:26px;padding:24px 20px 20px;width:min(calc(100% - 28px),420px);max-height:calc(100dvh - 40px);overflow:auto;text-align:center;box-shadow:0 0 0 1.5px var(--rule),0 24px 60px #000a}#band::backdrop{background:#0b0705d0}#band h2{font-size:30px;margin:0 0 4px}.seg2{display:flex;background:var(--pan);border-radius:16px;padding:4px;margin-top:16px}.seg2 button{flex:1;border-radius:12px;font:400 19px/1.2 Title,"Century Gothic",Futura,sans-serif;color:var(--soft);min-height:48px}.seg2 [aria-pressed=true]{background:var(--go);color:var(--goi)}.own2{transition:opacity .2s}.own2.dim{opacity:.4}.big2{font:400 40px/1.1 Title,"Century Gothic",Futura,sans-serif;color:var(--acc);margin:20px 0 8px}.big2 small{font-size:22px;color:var(--soft)}
+.sl{position:relative;height:46px;margin:0 2px}.sl::before,.sl i{content:"";position:absolute;top:19px;height:8px;border-radius:8px;left:0;right:0;background:var(--pan)}.sl i{background:var(--acc)}.sl input{position:absolute;left:-15px;width:calc(100% + 30px);top:0;height:46px;margin:0;background:none;-webkit-appearance:none;appearance:none;pointer-events:none}.sl input::-webkit-slider-runnable-track{height:46px;background:none}.sl input::-moz-range-track{background:none}.sl input::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:auto;width:30px;height:46px;border:0;background:radial-gradient(circle at 50% 50%,#fff3e0 0 12px,#8a5a34 12.500px 14px,#0000 14.500px);cursor:grab}.sl input::-moz-range-thumb{pointer-events:auto;width:30px;height:46px;border:0;border-radius:0;background:radial-gradient(circle at 50% 50%,#fff3e0 0 12px,#8a5a34 12.500px 14px,#0000 14.500px)}.sl input:focus-visible{outline:none}.sl input:focus-visible::-webkit-slider-thumb{background:radial-gradient(circle at 50% 50%,#fff3e0 0 12px,var(--acc) 12.500px 15px,#0000 15.500px)}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.quick button{background:var(--pan);border-radius:13px;min-height:46px;font-size:17px;border:2px solid #0000}.quick [aria-pressed=true]{border-color:var(--acc)}.cnt{color:var(--soft);min-height:2.9em;margin-top:14px;font-size:17px}#band .go{width:100%;margin-top:6px}
 .mix{display:flex;gap:8px;position:sticky;bottom:calc(84px + env(safe-area-inset-bottom,0px));padding:10px 0;z-index:2}.mix{padding-bottom:18px}.mix .alt{border-radius:14px;box-shadow:0 0 0 6px var(--bg)}.mix{background:var(--bg)}
 @media(min-width:800px){#home>.cols{display:grid;grid-template-columns:1fr 1fr;gap:36px}#path{margin:-44px 0 -30px;-webkit-mask-image:linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000);mask-image:linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000)}#pickT{margin-top:0!important}}
 </style>
@@ -65,7 +69,7 @@ main{max-width:1000px;margin:auto;padding:calc(18px + env(safe-area-inset-top,0p
 <div id="load" role="status" hidden><span><i></i></span><p id="loadT">Setting up the board</p></div>
 <main>
 <section id="home"><div class="top" id="rank"></div><div id="path"><div id="flat"></div><canvas id="deep" hidden aria-hidden="true"></canvas><p id="count"></p><button id="wearB" aria-expanded="false" aria-controls="wear">Your piece</button></div><div id="wear" hidden><div class="hd2"><b>Piece</b><span id="meNote"></span></div><div id="meRow"></div><div class="hd2"><b>Colour</b></div><div id="hueRow"></div></div>
-<div class="cols" id="play"><div><button class="solve" data-go="free" aria-label="Solve puzzles" id="solveB"></button><div class="menu" id="modes"></div></div>
+<div class="cols" id="play"><div><button class="solve" data-go="free" aria-label="Solve puzzles" id="solveB"></button><button id="bandB" aria-haspopup="dialog"></button><div class="menu" id="modes"></div></div>
 <div><h2 id="pickT" style="margin-top:20px;scroll-margin-top:16px">Tick your themes</h2><div id="themes"></div><div class="mix" id="mix"></div>
 <p class="note" style="margin-top:8px">Real positions from the public-domain <a href="https://lichess.org/training" target="_blank" rel="noopener">Lichess</a> puzzle database. Its ratings usually run higher than chess.com.</p></div></div>
 </section>
@@ -100,7 +104,7 @@ main{max-width:1000px;margin:auto;padding:calc(18px + env(safe-area-inset-top,0p
 <section id="setup" hidden>
 <div><h2>Pieces</h2><div id="sets"></div></div>
 <div id="closet"><h2>Your coach</h2><p class="note">Win trophies to unlock more.</p><h3>Who</h3><div class="pick" id="whoRow"></div><h3>Hat</h3><div class="pick" id="hatRow"></div><h3>Colour</h3><div class="pick" id="dyeRow"></div></div>
-<div><h2>Look and feel</h2><div class="ln"><span>Design</span><div class="seg" id="look"><button data-l="night">Night</button><button data-l="day">Day</button><button data-l="auto">Phone</button></div></div><div class="ln"><span>Your piece on the river</span><div class="seg"><button id="wearGo">Change</button></div></div><div class="ln"><span>Sound</span><div class="seg"><button id="snd"></button></div></div><div class="ln"><span>Next puzzle by itself</span><div class="seg"><button id="auto"></button></div></div><div class="ln"><span>Movement</span><div class="seg"><button id="mov"></button></div></div></div>
+<div><h2>Look and feel</h2><div class="ln"><span>Design</span><div class="seg" id="look"><button data-l="night">Night</button><button data-l="day">Day</button><button data-l="auto">Phone</button></div></div><div class="ln"><span>Your piece on the river</span><div class="seg"><button id="wearGo">Change</button></div></div><div class="ln"><span>Sound</span><div class="seg"><button id="snd"></button></div></div><div class="ln"><span>Puzzle rating</span><div class="seg"><button id="bandS" aria-haspopup="dialog"></button></div></div><div class="ln"><span>Next puzzle by itself</span><div class="seg"><button id="auto"></button></div></div><div class="ln"><span>Movement</span><div class="seg"><button id="mov"></button></div></div></div>
 <div><h2>Your rating</h2><p class="note">Set it yourself if puzzles feel far too easy or hard. Any number from 400 to 2300.</p><div class="row"><input id="rate" type="number" min="400" max="2300" inputmode="numeric" aria-label="Puzzle rating"><button class="alt" id="setRate">Set rating</button></div></div>
 <div><h2>Backup</h2><p class="note">Progress stays in this browser only. Copy a backup code to keep it safe or move it to another device.</p><div class="row"><input id="code" aria-label="Backup code" placeholder="Paste a backup code" autocomplete="off" spellcheck="false"><button class="alt" id="save">Copy backup</button><button class="alt" id="restore">Restore</button></div><p id="msg" role="status" style="color:var(--acc);min-height:1.5em;margin-top:8px"></p></div>
 <div><h2>Credits</h2><p class="note" style="margin-top:6px">Thank you to the artists who share their pieces. Most sets are for non-commercial use only.</p><div id="cred"></div><p class="note" style="margin-top:10px">Puzzles are from Lichess (CC0). Lettering is Josefin Sans and Alegreya Sans (Open Font License). 3D by three.js (MIT).</p></div>
@@ -136,6 +140,7 @@ main{max-width:1000px;margin:auto;padding:calc(18px + env(safe-area-inset-top,0p
 <section id="puzzle" hidden aria-label="Puzzle"><div class="bar"><button id="leave">Leave</button><span id="info" class="s"></span></div><div id="duel" hidden></div><div class="frame"><div id="board"></div><div id="ask" hidden></div></div><div id="card" aria-live="polite"></div></section>
 <nav id="nav" aria-label="Main"><button data-v="home"><svg viewBox="0 0 24 24"><path d="M12 2v5M9.500 4.500h5M7 18Q3 13 6 10Q9 8 12 11Q15 8 18 10Q21 13 17 18ZM6 22h12"/></svg>Solve</button><button data-v="friends"><svg viewBox="0 0 24 24"><circle cx="8.5" cy="8" r="3.6"/><path d="M2 20q0-6.500 6.500-6.500T15 20M15.500 4.800a3.400 3.400 0 0 1 0 6.400M17.500 13.900Q22 14.800 22 20"/></svg>Friends</button><button data-v="trophies"><svg viewBox="0 0 24 24"><path d="M7 3h10v6a5 5 0 0 1-10 0ZM7 5H3q0 5 4 5M17 5h4q0 5-4 5M12 14v5M8 21h8"/></svg>Trophies</button><button data-v="stats"><svg viewBox="0 0 24 24"><path d="M3 20h18M4 15l5-5 4 3 7-8"/></svg>Stats</button><button data-v="setup"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.500"/><circle cx="8" cy="17" r="2.500"/></svg>Set-up</button></nav>
 <dialog id="ladder" aria-labelledby="ladH"><div class="ladT"><h2 id="ladH">The ranks</h2><button data-shut>Close</button></div><p class="note">Your rank follows your puzzle rating.</p><ol id="ladL"></ol></dialog>
+<dialog id="band" aria-labelledby="bandH"></dialog>
 <dialog id="vs" aria-labelledby="vsH"></dialog>
 <div id="call" role="alert" hidden></div>
 <dialog id="win" aria-labelledby="winH"></dialog>
@@ -164,7 +169,7 @@ function loadSet(k) {
 
 // ---- Saved progress
 const KEY = 'zugzwang', GAPS = [1, 3, 7];
-const FRESH = { r: 1100, n: 0, ok: 0, run: 0, top: 0, peak: 1100, mates: 0, revs: 0, rush: 0, surv: 0, snd: 1, mov: 1, auto: 1, pick: '', pcs: 'staunty', look: 'night', me: 0, hue: 'ivory', met: [], pond: [], rare: {}, who: 'prof', hat: '', dye: 'red', x: {}, won: {}, nick: '', duel: [0, 0, 0], vs: {}, seen: [], miss: {}, th: {}, h: [], got: {} };
+const FRESH = { r: 1100, n: 0, ok: 0, run: 0, top: 0, peak: 1100, mates: 0, revs: 0, rush: 0, surv: 0, snd: 1, mov: 1, auto: 1, pick: '', pcs: 'staunty', look: 'night', me: 0, hue: 'ivory', met: [], pond: [], rare: {}, who: 'prof', hat: '', dye: 'red', x: {}, won: {}, band: [0, 0], nick: '', duel: [0, 0, 0], vs: {}, seen: [], miss: {}, th: {}, h: [], got: {} };
 // Accept only the shapes we expect, since a backup code can be typed by hand.
 function clean(o) {
   const z = structuredClone(FRESH), num = v => Number.isFinite(+v) ? Math.round(+v) : 0; if (!o || typeof o !== 'object') return z;
@@ -174,6 +179,7 @@ function clean(o) {
   if (o.pcs in SETS) z.pcs = o.pcs; if (['night', 'day', 'auto'].includes(o.look)) z.look = o.look; z.me = Math.min(6, Math.max(0, num(o.me))); if (Object.hasOwn(HUES, o.hue)) z.hue = o.hue; for (const k of ['met', 'pond']) if (Array.isArray(o[k])) z[k] = [...new Set(o[k])].filter(x => /^[a-z]{2,8}$/.test(x)); for (const [k, v] of Object.entries(o.rare || {})) if (/^[a-z]{2,8}$/.test(k)) z.rare[k] = num(v);
   if (Array.isArray(o.seen)) z.seen = o.seen.filter(x => /^\w{5}$/.test(x)); if (Array.isArray(o.h)) z.h = o.h.map(num).slice(-400);
   for (const [k, v] of Object.entries(o.miss || {})) if (/^\w{5}$/.test(k)) z.miss[k] = { s: num(v?.s), due: num(v?.due), n: num(v?.n) };
+  if (Array.isArray(o.band)) { const [a, b] = o.band.map(num); if (a >= 600 && b <= 2300 && b - a >= 100) z.band = [a, b]; }
   if (typeof o.nick === 'string') z.nick = o.nick.trim().slice(0, 14); if (Array.isArray(o.duel)) z.duel = [0, 1, 2].map(i => num(o.duel[i])); for (const [k, v] of Object.entries(o.vs || {})) if (/^[\w-]{1,80}$/.test(k)) z.vs[k] = [num(v?.[0]), num(v?.[1])];
   if (Object.hasOwn(COACHES, o.who)) z.who = o.who; if (Object.hasOwn(HATNAME, o.hat)) z.hat = o.hat; if (Object.hasOwn(DYES, o.dye)) z.dye = o.dye; for (const k of ['x', 'won']) for (const [a, v] of Object.entries(o[k] || {})) if (/^\w{1,8}$/.test(a)) z[k][a] = num(v);
   for (const [k, v] of Object.entries(o.th || {})) if (/^\w$/.test(k)) z.th[k] = [num(v?.[0]), num(v?.[1])];
@@ -382,9 +388,26 @@ function home() {
   $('rank').innerHTML = `<h1 class="logo">${LOGO}</h1><div class="rt"><span class="s n">${Z.r}</span><small>rating</small></div><button id="rankB" aria-haspopup="dialog" aria-label="Rank ${k + 1} of ${RANKS.length}, ${RANKS[k][0]}. See all ranks">${CATS[k]()}<span class="mid"><span class="ro"><b>${RANKS[k][0]}</b><small>Rank ${k + 1} of ${RANKS.length}</small></span><span class="track"><i style="width:${nx ? Math.max(3, (Z.r - lo) / (nx[1] - lo) * 100) : 100}%"></i></span><small>${nx ? `${nx[1] - Z.r} points to ${nx[0]}` : 'You made it to the top'}</small></span>${nx ? `<span class="nx">${CATS[k + 1]()}</span>` : ''}</button>`;
   const icon = n => `<svg viewBox="0 0 100 100" aria-hidden="true">${ART[n].replaceAll('class="F"', 'fill="currentColor"').replaceAll('class="L"', 'fill="none" stroke="var(--p)" stroke-width="4" stroke-linecap="round"')}</svg>`;
   $('solveB').innerHTML = word('SOLVE PUZZLES', inlay(meNow())); $('modes').innerHTML = [['surv', 'Survival', Z.surv ? `best ${Z.surv}` : 'one miss ends it', 6, 'SURVIVAL'], ['rush', 'Rush', Z.rush ? `best ${Z.rush}` : '3 minutes', 4, 'RUSH'], ['rev', 'Review', n ? `${n} due` : all ? `${all} waiting` : 'nothing missed', 2, 'REvIEW'], ['pick', 'Themes', 'pick your mix', 3, 'ThEMES']].map(([g, t, d, p, w]) => `<button data-go="${g}" aria-label="${t}, ${d}">${word(w, inlay(p))}<small${g === 'rev' && n ? ' class="due"' : ''}>${d}</small></button>`).join('');
-  fitRiver(); meet(); award(); path(k); if (news.length) opening.then(() => setTimeout(() => view === 'home' && !$('win').open && !document.querySelector('#gate[open]') && after(() => home()), 900));
+  bandText(); fitRiver(); meet(); award(); path(k); if (news.length) opening.then(() => setTimeout(() => view === 'home' && !$('win').open && !document.querySelector('#gate[open]') && after(() => home()), 900));
   $('themes').innerHTML = Object.entries(THEMES).map(([k, [t]]) => { const h = Z.th[k]; return `<button data-pick="${k}" aria-pressed="${Z.pick.includes(k)}"><span class="bx"></span><span>${t}<small>${h ? `${h[0]} of ${h[1]} right` : 'new'}</small></span></button>`; }).join(''); mix();
 }
+// ---- Which puzzles you get: around your rating, or a range you set yourself
+const LO = 600, HI = 2300, GAP = 100, near50 = v => Math.round(v / 50) * 50, bandNow = () => Z.band[1] ? Z.band : null;
+function bandText() { const b = bandNow(), t = b ? `<b>${b[0]} to ${b[1]}</b>` : '<b>Around your rating</b>'; $('bandB').innerHTML = `<span>Puzzles: ${t}</span><i>Change</i>`; $('bandS').textContent = b ? `${b[0]} to ${b[1]}` : 'Around yours'; }
+let draft = null; // [low, high], or null for around your rating
+function openBand() { draft = bandNow() && [...Z.band]; paintBand(true); $('band').showModal(); if (!PZ) load().then(() => $('band').open && paintBand()); }
+const kinds3 = () => { const at = d => { let a = near50(Z.r + d[0]), b = near50(Z.r + d[1]); a = Math.max(LO, Math.min(a, HI - 200)); b = Math.min(HI, Math.max(b, a + 150)); return [a, b]; }; return { easy: ['Easier', at([-450, -150])], same: ['My level', at([-100, 100])], hard: ['Harder', at([150, 450])], all: ['Everything', [LO, HI]] }; };
+function paintBand(fresh) {
+  const on = !!draft, [a, b] = draft || [near50(Math.max(LO, Z.r - 150)), near50(Math.min(HI, Z.r + 150))], K = kinds3();
+  if (fresh) $('band').innerHTML = `<h2 id="bandH">Puzzle rating</h2><p class="note">For Solve puzzles and Themes. Survival, Rush and battles pick their own.</p><div class="seg2"><button data-band="off">Around mine</button><button data-band="on">My own range</button></div><div class="own2"><p class="big2"></p><div class="sl"><i></i><input type="range" id="bLo" min="${LO}" max="${HI}" step="50" aria-label="Lowest rating"><input type="range" id="bHi" min="${LO}" max="${HI}" step="50" aria-label="Highest rating"></div><div class="quick">${Object.entries(K).map(([k, [n]]) => `<button data-band="${k}">${n}</button>`).join('')}</div></div><p class="cnt" role="status"></p><button class="go" data-band="done">Done</button>`;
+  const q = s => $('band').querySelector(s), f = v => (v - LO) / (HI - LO) * 100; q('[data-band=off]').setAttribute('aria-pressed', !on); q('[data-band=on]').setAttribute('aria-pressed', on); q('.own2').classList.toggle('dim', !on);
+  q('.big2').innerHTML = `${a} <small>to</small> ${b}`; $('bLo').value = a; $('bHi').value = b; q('.sl i').style.cssText = `left:${f(a)}%;right:${100 - f(b)}%`; for (const k in K) q(`[data-band=${k}]`).setAttribute('aria-pressed', on && K[k][1][0] === a && K[k][1][1] === b);
+  const n = PZ && PZ.filter(p => p.r >= a && p.r <= b).length, off = b < Z.r - 250 ? 'These will be easy for you, so your rating moves slowly.' : a > Z.r + 250 ? 'These will be tough. A miss costs you very little.' : ''; q('.cnt').textContent = !on ? `You are at ${Z.r}, and the puzzles follow you up and down.` : n ? `${n.toLocaleString('en')} puzzles. ${off}` : '';
+}
+$('band').addEventListener('input', e => { if (e.target.id !== 'bLo' && e.target.id !== 'bHi') return; let a = +$('bLo').value, b = +$('bHi').value; if (e.target.id === 'bLo') { a = Math.min(a, HI - GAP); b = Math.max(b, a + GAP); } else { b = Math.max(b, LO + GAP); a = Math.min(a, b - GAP); } draft = [a, b]; paintBand(); });
+$('band').addEventListener('click', e => { const k = e.target.closest('[data-band]')?.dataset.band; if (!k) { if (e.target === $('band')) $('band').close(); return; } if (k === 'done') return $('band').close(); knock(230, .25); if (k === 'off') draft = null; else if (k === 'on') draft ||= [+$('bLo').value, +$('bHi').value]; else draft = [...kinds3()[k][1]]; paintBand(); });
+$('band').addEventListener('close', () => { Z.band = draft ? [...draft] : [0, 0]; keep(); bandText(); });
+$('bandB').onclick = $('bandS').onclick = openBand;
 function mix() { const n = Z.pick.length; $('mix').hidden = !n; $('mix').innerHTML = n ? `<button class="go" id="mixGo">${n > 1 ? `Practise ${n} themes` : `Practise ${THEMES[Z.pick][0].toLowerCase()}`}</button><button class="alt" id="mixNo">Clear</button>` : ''; }
 $('themes').onclick = e => { const b = e.target.closest('[data-pick]'); if (!b) return; const k = b.dataset.pick, on = !Z.pick.includes(k); Z.pick = on ? Z.pick + k : Z.pick.replace(k, ''); b.setAttribute('aria-pressed', on); keep(); mix(); };
 $('mix').onclick = e => { if (e.target.id === 'mixGo' && Z.pick) start('theme', Z.pick); if (e.target.id === 'mixNo') { Z.pick = ''; keep(); home(); } };
@@ -519,7 +542,7 @@ function pond() {
 }
 $('swim').onclick = e => { const b = e.target.closest('[data-swim]'); if (!b) return; const k = b.dataset.swim; Z.pond = Z.pond.includes(k) ? Z.pond.filter(x => x !== k) : [...Z.pond, k].slice(-5); keep(); pond(); knock(); };
 function fitRiver() { // the river takes whatever room is really left above the bottom bar
-  const p = $('path'); if (innerWidth >= 800 || scrollY > 4 || !$('wear').hidden) return; const spare = $('nav').getBoundingClientRect().top - 10 - $('modes').getBoundingClientRect().bottom; if ($('nav').hidden || !$('modes').offsetHeight) return; p.style.height = `${Math.round(Math.min(444, Math.max(226, p.offsetHeight + spare)))}px`;
+  const p = $('path'); if (innerWidth >= 800 || scrollY > 4 || !$('wear').hidden) return; const spare = $('nav').getBoundingClientRect().top - 10 - $('modes').getBoundingClientRect().bottom; if ($('nav').hidden || !$('modes').offsetHeight) return; p.style.height = `${Math.round(Math.min(444, Math.max(innerHeight < 720 ? 172 : 226, p.offsetHeight + spare)))}px`;
 }
 const meNow = () => Z.me || rankOf(Z.r) + 1; // 0 means your piece follows your rank
 function wear() { // the picker under the river
@@ -668,6 +691,10 @@ async function why(q, moves, s) { // compare the position before and after the w
 
 // ---- Choosing and running puzzles
 let Q = null, clock = 0;
+function chooseIn([lo, hi], th, used) { // your own range: anything in it can come up, new puzzles first
+  const fit = PZ.filter(p => p.r >= lo && p.r <= hi && (!th || [...th].some(k => p.t.includes(k)))); if (!fit.length) return null; let pool = fit.filter(p => !used.has(p.id)); if (!pool.length) pool = fit; const goal = lo + Math.random() * (hi - lo);
+  for (let w = 40; ; w += 40) { const c = pool.filter(p => Math.abs(p.r - goal) <= w); if (c.length > 2 || c.length === pool.length || w > 3000) return c[Math.random() * c.length | 0]; }
+}
 function choose(goal, th, used) { // a random unseen puzzle near the target, widening the range until there are a few
   const fit = PZ.filter(p => !th || [...th].some(k => p.t.includes(k))); let pool = fit.filter(p => !used.has(p.id)); if (!pool.length) pool = fit;
   for (let w = 60; ; w += 60) { const c = pool.filter(p => Math.abs(p.r - goal) <= w); if (c.length > 4 || c.length === pool.length || w > 3000) return c[Math.random() * c.length | 0]; }
@@ -680,7 +707,7 @@ async function start(mode, th = '') {
 }
 function next({ mode, th, run }) {
   let p; if (mode === 'rev') { const d = due(), k = d.find(x => x !== Q?.p.id) || d[0]; p = PZ.find(x => x.id === k); if (!p) { delete Z.miss[k]; return go('home'); } }
-  else if (run?.duel) p = nextDuel(run.duel); else p = run ? choose((mode === 'rush' ? 700 + run.hits * 55 : 650 + run.hits * 45), '', run.used) : choose(Z.r - 20, th, new Set(Z.seen));
+  else if (run?.duel) p = nextDuel(run.duel); else p = run ? choose((mode === 'rush' ? 700 + run.hits * 55 : 650 + run.hits * 45), '', run.used) : Z.band[1] && chooseIn(Z.band, th, new Set(Z.seen)) || choose(Z.r - 20, th, new Set(Z.seen));
   begin(p, { mode, th, run });
 }
 function begin(p, o) {
