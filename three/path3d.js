@@ -16,7 +16,6 @@ const grain = (base, dark, light, n = 260) => canvas(512, 512, (g, w, h) => {
   for (let i = 0; i < n; i++) { const y = rnd() * h, a = 3 + rnd() * 12, p = rnd() * 6, k = .004 + rnd() * .01; g.strokeStyle = rnd() < .6 ? dark : light; g.globalAlpha = .05 + rnd() * .2; g.lineWidth = .6 + rnd() * rnd() * 7; g.beginPath(); for (let x = -8; x <= w + 8; x += 16) g.lineTo(x, y + Math.sin(x * k + p) * a); g.stroke(); }
   g.globalAlpha = .35; for (let i = 0; i < 900; i++) { g.fillStyle = rnd() < .7 ? dark : light; g.fillRect(rnd() * w, rnd() * h, 6 + rnd() * 26, .8); } });
 const label = (t, col) => canvas(256, 256, g => { g.fillStyle = col; g.font = '700 118px Block, "Century Gothic", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(t, 128, 140); });
-const tick = canvas(256, 256, g => { g.strokeStyle = '#4a1d0e'; g.lineWidth = 36; g.lineCap = g.lineJoin = 'round'; g.beginPath(); g.moveTo(66, 134); g.lineTo(112, 178); g.lineTo(192, 84); g.stroke(); });
 
 export function makePath(cv, o = {}) {
   const R = new T.WebGLRenderer({ canvas: cv, antialias: true, preserveDrawingBuffer: !!o.keep }); R.shadowMap.enabled = true; R.shadowMap.type = T.PCFShadowMap; R.shadowMap.autoUpdate = false; R.toneMapping = T.ACESFilmicToneMapping; 
@@ -213,7 +212,7 @@ void main(){ vec2 p=w.xz, s=slope(p); vec2 uv=gl_FragCoord.xy/res; vec3 m=textur
     M.me.color.set(hue); M.me.metalness = metal ? .75 : 0; M.me.roughness = metal ? .28 : .3; M.me.envMapIntensity = metal ? 3 : hue === '#141110' ? 2.4 : 1.05;
     base = stone(n)[1]; const at = i => { const [x, z] = stone(i); return [x, z - base]; }, [cx] = at(n), near10 = [];
     for (let i = Math.max(0, n - 13); i <= n + 26; i++) { const [x, z] = at(i), big = (i + 1) % 10 === 0, done = i < n; rock(i, x, z, big, done, i - n); if (i > n - 7 && i < n + 9) near10.push([x, z]);
-      if (big || done) { const d = new T.Mesh(big && !done ? new T.PlaneGeometry(.7, .7).rotateX(-pi / 2) : top, new T.MeshStandardMaterial({ map: done ? tick : label(i + 1, '#2a1503'), transparent: true, depthWrite: false, roughness: .8, polygonOffset: true, polygonOffsetFactor: -2 })); d.material.userData.own = !done; d.position.set(x, TOP + .003, z); d.receiveShadow = true; world.add(d); } }
+      if (big) { const d = new T.Mesh(new T.PlaneGeometry(.7, .7).rotateX(-pi / 2), new T.MeshStandardMaterial({ map: label(i + 1, '#2a1503'), transparent: true, depthWrite: false, roughness: .8, polygonOffset: true, polygonOffsetFactor: -2 })); d.material.userData.own = true; d.position.set(x, TOP + .003, z); d.receiveShadow = true; world.add(d); } }
     // a lantern beside every third solved stone
     const lit = U.L.value; lit.forEach(l => l.set(0, 0, 0)); let k = 0;
     for (let i = n - 1; i >= Math.max(0, n - MAX); i--) { if (i % 3) continue; const [x, z] = at(i), a = bend(i), s = i % 2 ? 1 : -1, r = .82 + chance(i + 50) * .14, g = lantern(), lx = x + Math.cos(a) * s * r, lz = z + Math.sin(a) * s * r; g.position.set(lx, 0, lz); g.rotation.y = chance(i + 9) * 1.2; world.add(g); lit[k].set(lx, lz, 1); float.push([g, i, .02, lit[k]]); if (k < 3) near[k].position.set(lx, .55, lz); if (i === n - 1) fresh = g; k++; }
