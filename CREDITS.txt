@@ -14,3 +14,5 @@ GPL v2: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
 Puzzles: Lichess puzzle database, CC0 (public domain), https://database.lichess.org
 Fonts: Josefin Sans and Alegreya Sans, SIL Open Font License 1.1, https://openfontlicense.org
 3D: three.js r170, MIT, https://threejs.org (licence in three/LICENSE.txt)
+
+Accounts on the website version use supabase-js (MIT), https://github.com/supabase/supabase-js
