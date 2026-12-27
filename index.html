@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="Zugzwang">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/180.png">
-<meta name="zv" content="57">
+<meta name="zv" content="58">
 <style id="updS">#upd{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top,0px));transform:translateX(-50%);width:min(calc(100% - 20px),400px);background:#e8b04a;color:#23140a;border-radius:18px;padding:8px 8px 8px 16px;display:flex;gap:10px;align-items:center;justify-content:space-between;z-index:9;line-height:1.2;box-shadow:0 10px 30px #0008}#upd[hidden]{display:none}#upd button{flex:none;min-height:44px;padding:0 18px;border-radius:13px;font-weight:700;background:#23140a;color:#fff3df}body:has(#puzzle:not([hidden])) #upd{display:none}</style>
 <link rel="icon" href="icons/192.png">
 <style>
@@ -752,7 +752,7 @@ const DECKS = (() => {
     leather: ['Leather', 'Two leathers, sewn together', '#7c4526', '#f0d3a6', () => make(19, '#5a3018', (d, R) => { let s = ''; for (let i = 0; i < 26; i++) s += `<circle cx="${f1(R() * 96 + 2)}" cy="${f1(R() * 96 + 2)}" r="${f1(.8 + R() * 1.6)}"/>`; return box(d ? '#9c5e3a' : '#dbb07c', .8, 7) + `<g fill="${d ? '#74401f' : '#b98852'}" opacity=".45">${s}</g><rect x="7" y="7" width="86" height="86" rx="5" fill="none" stroke="${d ? '#e6bd85' : '#9a6334'}" stroke-width="2.200" stroke-dasharray="8 5.500" stroke-opacity=".8"/>`; })],
     candy: ['Candy', 'Soft rounded tiles in pink and cream', '#b5566e', '#fff3ee', () => make(4, '#fbe3dc', d => box(d ? '#e79aa9' : '#fff6ef', 2.5, 16) + (d ? `<path d="M18 13H60" stroke="#fff" stroke-opacity=".5" stroke-width="5" stroke-linecap="round"/>` : ''))]
   };
-  const TINT = { cherry: ['Cherry', '#f2d9cb', '#a8555a'], forest: ['Forest', '#e3e3c4', '#6d8a5c'], ocean: ['Ocean', '#d6e3ea', '#5c87a3'], plum: ['Plum', '#e8dcea', '#88689a'], honey: ['Honey', '#f8e7b8', '#cf9a3e'], rose: ['Rose', '#fae4e2', '#d18a95'], slate: ['Slate', '#dcdcd8', '#7f858c'], teal: ['Teal', '#dcebe2', '#4f9089'], coffee: ['Coffee', '#ddc3a0', '#7a5038'] };
+  const TINT = { cherry: ['Cherry', '#f2d9cb', '#a8555a'], forest: ['Forest', '#e3e3c4', '#6d8a5c'], ocean: ['Ocean', '#d6e3ea', '#5c87a3'], plum: ['Plum', '#e8dcea', '#88689a'], honey: ['Honey', '#f8e7b8', '#cf9a3e'], rose: ['Rose', '#fae4e2', '#d18a95'], slate: ['Slate', '#dcdcd8', '#7f858c'], teal: ['Teal', '#dcebe2', '#4f9089'], coffee: ['Coffee', '#ddc3a0', '#7a5038'], mint: ['Mint', '#e6f3e4', '#8dbb9b'], sky: ['Sky', '#e8f3fa', '#8ab4d2'], lavender: ['Lavender', '#f0ebf8', '#a698ce'], peach: ['Peach', '#fdebdc', '#e2a07c'], berry: ['Berry', '#f3dbe3', '#a34d74'], brick: ['Brick', '#efd6c2', '#b5694b'], moss: ['Moss', '#e8e4c0', '#8e8c4e'], denim: ['Denim', '#d8dce8', '#626f98'], graphite: ['Graphite', '#d6d4d0', '#85827e'] };
   for (const k in TINT) { const [n, l, d] = TINT[k]; B[k] = [n, 'Plain', d, l, () => make(1, '', e => box(e ? d : l))]; }
   // colours for the last move, the picked square and the check mark, tuned to each board
   const H = { oxblood: '#f2b53fb8', marble: '#f0c24cc0', paper: '#f0bd4eb8', night: '#f3c95cc0', gold: '#f2c14ab8', leather: '#f7cf5abc', candy: '#f7cd5cc4', honey: '#93b456d0' };
