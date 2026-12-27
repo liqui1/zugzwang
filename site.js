@@ -13,7 +13,7 @@
   S.start = () => starting ||= (async () => {
     let s = null; try { s = (await sb.auth.getSession()).data.session; } catch {}
     if (!s) { S.status = hasToken() && !navigator.onLine ? 'away' : 'out'; draw(); greet(); return null; }
-    uid = s.user.id; S.email = s.user.email || ''; try { S.code = must(await sb.rpc('my_code')); S.status = 'in'; } catch (e) { S.status = navigator.onLine && !/fetch|network|load failed/i.test(String(e?.message)) ? 'broken' : 'away'; } draw(); return S.status === 'in' ? uid : null;
+    uid = s.user.id; S.email = s.user.email || ''; try { S.code = must(await sb.rpc('my_code')); S.status = 'in'; try { await sb.realtime?.setAuth?.(); } catch {} } catch (e) { S.status = navigator.onLine && !/fetch|network|load failed/i.test(String(e?.message)) ? 'broken' : 'away'; } draw(); return S.status === 'in' ? uid : null;
   })();
   S.use = async k => { const id = await S.start(); if (!id) return null; return { user: { id: async () => id }, db, room }[k] || null; };
   addEventListener('online', () => { if (S.status === 'away') { starting = null; S.app?.connect(); } });
@@ -29,17 +29,48 @@
       : { set: async data => { must(await sb.from('saves').upsert({ user_id: uid, data, updated_at: new Date().toISOString() })); }, onSnapshot: (cb, err) => { let on = true; sb.from('saves').select('data').eq('user_id', uid).maybeSingle().then(r => { if (!on) return; r.error ? err?.(r.error) : cb(snap('progress', r.data?.data)); }, e => on && err?.(e)); return () => { on = false; }; } },
     collection: () => ({ limit: () => ({ onSnapshot: (cb, err) => { subs.push(cb); refresh().catch(e => err?.(e)); return () => { subs = subs.filter(f => f !== cb); }; } }) }) };
 
-  // ---- Live: you speak on your own channel and listen on your friends' channels
-  const tabId = Math.random().toString(36).slice(2, 12), chans = {}, peerFs = [], connFs = []; let state = {}, live = false, sending = false, more = false, last = [];
-  const channel = id => sb.channel(`live:${id}`, { config: { private: true, presence: { key: id === uid ? tabId : `ear-${tabId}` } } });
+  // ---- Live: you speak on your own channel and listen on your friends' channels.
+  // Who is online goes through presence, which Supabase limits to 5 updates per 30 seconds and then closes the channel.
+  // Everything fast (challenges, scores) is broadcast instead, and repeated every second while a battle is on, so a lost message never matters.
+  const tabId = Math.random().toString(36).slice(2, 12), chans = {}, heard = {}, beatOf = {}, tries = {}, peerFs = [], connFs = []; let state = {}, live = false, seq = Date.now(), tail = 0, told = '', tellT = 0, calls = [], crowd = '';
+  const FRESH = 5000, hot = () => state.b != null || state.inv != null || state.ok != null;
+  const channel = id => sb.channel(`live:${id}`, { config: { private: true, broadcast: { self: false, ack: false }, presence: { key: id === uid ? tabId : `ear-${tabId}` } } });
+  function setLive(on) { if (on !== live) { live = on; connFs.forEach(f => f(on)); } }
   function listen() {
-    if (!room.open) return; const want = new Set([uid, ...friends]);
-    for (const id of Object.keys(chans)) if (!want.has(id)) { sb.removeChannel(chans[id]); delete chans[id]; gather(); }
-    for (const id of want) if (!chans[id]) { const c = chans[id] = channel(id).on('presence', { event: 'sync' }, () => gather()); c.subscribe(st => { if (id !== uid) return; const on = st === 'SUBSCRIBED'; if (on !== live) { live = on; connFs.forEach(f => f(on)); } if (on) send(); }); }
+    if (!room.open || !uid) return; const want = new Set([uid, ...friends]);
+    for (const id of Object.keys(chans)) if (!want.has(id)) { const c = chans[id]; delete chans[id]; Promise.resolve(sb.removeChannel(c)).catch(() => {}); gather(); }
+    for (const id of want) if (!chans[id]) open(id);
   }
-  function gather() { const out = []; for (const id of Object.keys(chans)) for (const [key, metas] of Object.entries(chans[id].presenceState())) { const m = metas.at(-1); if (!m?.s || key.startsWith('ear-')) continue; const p = { ...m.s }; if (p.who2) p.who2 = { ...p.who2, id }; out.push({ peer: key, by: id, isMe: id === uid, sameTab: key === tabId, kind: 'viewer', guest: false, presence: p }); } if (!out.some(p => p.sameTab)) out.push({ peer: tabId, by: uid, isMe: true, sameTab: true, kind: 'viewer', guest: false, presence: state }); const beats = out.map(p => p.by + (p.presence.beat || '')).join(); if (last.beats && last.beats !== beats) soon(); last = out; last.beats = beats; peerFs.forEach(f => f({ peers: out })); }
-  async function send() { if (sending) { more = true; return; } sending = true; do { more = false; try { if (live) await chans[uid].track({ s: state }); } catch {} } while (more); sending = false; }
-  const tap = p => { state = { ...state }; for (const k in p) p[k] === null ? delete state[k] : state[k] = p[k]; return send(); };
+  function open(id) {
+    const c = chans[id] = channel(id); c.up = false; c.born = Date.now();
+    c.on('presence', { event: 'sync' }, () => chans[id] === c && gather()).on('broadcast', { event: 's' }, m => chans[id] === c && hear(id, m?.payload));
+    c.subscribe(st => { if (chans[id] !== c) return; c.up = st === 'SUBSCRIBED'; if (c.up) tries[id] = 0; else mend(id, c); if (id !== uid) return; setLive(c.up); if (c.up) { told = ''; shout(); tail = 3; present(); } });
+  }
+  // a channel that closed or will not open is thrown away and opened again, waiting a little longer each time
+  function mend(id, c, now) {
+    if (c.mending) return; c.mending = true; const n = tries[id] = (tries[id] || 0) + 1;
+    setTimeout(async () => { c.mending = false; if (chans[id] !== c || c.up) return; delete chans[id]; try { await Promise.race([sb.removeChannel(c), new Promise(r => setTimeout(r, 1500))]); } catch {} if (!chans[id]) listen(); }, now ? 0 : Math.min(20000, 700 * 1.7 ** n));
+  }
+  function wake() { if (!room.open || !uid) return; const lost = sb.realtime?.isConnected && !sb.realtime.isConnected(); for (const [id, c] of Object.entries(chans)) if (lost && Date.now() - c.born > 4000 || !c.up && Date.now() - c.born > 6000) { c.up = false; if (id === uid) setLive(false); mend(id, c, true); } }
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) setTimeout(wake, 300); }); addEventListener('online', () => setTimeout(wake, 300));
+  function hear(id, m) {
+    if (!m || typeof m.k !== 'string' || m.k === tabId || typeof m.s !== 'object' || !m.s) return; const o = heard[m.k]; if (o && (o.id !== id || !(m.n > o.n))) return;
+    heard[m.k] = { id, s: m.s, n: Number(m.n) || 0, t: Date.now() }; if (m.s.beat && beatOf[id] !== m.s.beat) { beatOf[id] = m.s.beat; soon(); } gather();
+  }
+  function gather() {
+    const now = Date.now(), out = [], seen = new Set();
+    const add = (key, id, pres) => { if (seen.has(key)) return; seen.add(key); const h = heard[key], ok = h && h.id === id && now - h.t < FRESH; if (!ok && (!pres || h?.s.b)) return; const p = ok ? { ...pres, ...h.s } : { ...pres }; if (p.who2) p.who2 = { ...p.who2, id }; out.push({ peer: key, by: id, isMe: id === uid, sameTab: false, kind: 'viewer', guest: false, presence: p }); };
+    out.push({ peer: tabId, by: uid, isMe: true, sameTab: true, kind: 'viewer', guest: false, presence: state });
+    for (const id of Object.keys(chans)) { for (const [key, metas] of Object.entries(chans[id].presenceState())) { const m = metas.at(-1); if (m?.s && key !== tabId && !key.startsWith('ear-')) add(key, id, m.s); } for (const key in heard) if (heard[key].id === id) add(key, id, null); }
+    const c = out.map(p => p.peer).join(); if (crowd && c !== crowd) soon(); crowd = c; peerFs.forEach(f => f({ peers: out }));
+  }
+  function shout() { const c = chans[uid]; if (!live || !c?.up) return; try { Promise.resolve(c.send({ type: 'broadcast', event: 's', payload: { k: tabId, s: state, n: ++seq } })).catch(() => {}); } catch {} }
+  function present() { // at most 4 in 32 seconds, always ending on the newest
+    const c = chans[uid], s = { who2: state.who2 }, j = JSON.stringify(s); if (!live || !c?.up || !state.who2 || j === told) return; const now = Date.now(); calls = calls.filter(t => now - t < 32000); clearTimeout(tellT);
+    if (calls.length >= 4) { tellT = setTimeout(present, 32050 - (now - calls[0])); return; } calls.push(now); told = j; Promise.resolve(c.track({ s })).then(r => { if (r && r !== 'ok') { told = ''; clearTimeout(tellT); tellT = setTimeout(present, 9000); } }, () => { told = ''; });
+  }
+  setInterval(() => { if (!room.open || !uid) return; if (hot() || tail > 0) { tail--; shout(); } let old = false; const now = Date.now(); for (const k in heard) { const age = now - heard[k].t; if (age > 45000) { delete heard[k]; old = true; } else if (age > FRESH && !heard[k].off) heard[k].off = old = true; } if (old) gather(); }, 1000);
+  async function tap(p) { state = { ...state }; for (const k in p) p[k] === null ? delete state[k] : state[k] = p[k]; tail = 3; shout(); present(); }
   const room = { open: false, presence: async p => tap(p), onPeers: f => { peerFs.push(f); room.open = true; listen(); }, onConnection: f => { connFs.push(f); if (live) f(true); } };
 
   // ---- What the Friends page shows around the game's own lists
