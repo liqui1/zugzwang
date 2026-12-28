@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="Zugzwang">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/180.png">
-<meta name="zv" content="70">
+<meta name="zv" content="71">
 <style id="updS">#upd{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top,0px));transform:translateX(-50%);width:min(calc(100% - 20px),400px);background:#e8b04a;color:#23140a;border-radius:18px;padding:8px 8px 8px 16px;display:flex;gap:10px;align-items:center;justify-content:space-between;z-index:9;line-height:1.2;box-shadow:0 10px 30px #0008}#upd[hidden]{display:none}#upd button{flex:none;min-height:44px;padding:0 18px;border-radius:13px;font-weight:700;background:#23140a;color:#fff3df}body:has(#puzzle:not([hidden])) #upd{display:none}</style>
 <link rel="icon" href="icons/192.png">
 <style>
@@ -177,7 +177,9 @@ const NAMES = [, 'pawn', 'knight', 'bishop', 'rook', 'queen', 'king'];
 
 // ---- Piece sets by independent artists: [name, artist, licence, link]
 const NC = ['CC BY-NC-SA 4.0', 'https://creativecommons.org/licenses/by-nc-sa/4.0/'], GPL = ['GPL v2+', 'https://www.gnu.org/licenses/old-licenses/gpl-2.0.html'];
-const SETS = { staunty: ['Staunty', 'sadsnake1', ...NC], tatiana: ['Tatiana', 'sadsnake1', ...NC], monarchy: ['Monarchy', 'slither77', ...NC], cooke: ['Cooke', 'fejfar', ...NC], gioco: ['Gioco', 'sadsnake1', ...NC], maestro: ['Maestro', 'sadsnake1', ...NC],
+const CB = ['Colin M.L. Burnett, changed for Zugzwang', ...GPL];
+const SETS = { cbwarm: ['Warm ink', ...CB], cbfine: ['Fine line', ...CB], cbhats: ['New hats', ...CB], cbfeet: ['Flat feet', ...CB], cbdress: ['Full dress', ...CB], cbshade: ['Half shadow', ...CB],
+  staunty: ['Staunty', 'sadsnake1', ...NC], tatiana: ['Tatiana', 'sadsnake1', ...NC], monarchy: ['Monarchy', 'slither77', ...NC], cooke: ['Cooke', 'fejfar', ...NC], gioco: ['Gioco', 'sadsnake1', ...NC], maestro: ['Maestro', 'sadsnake1', ...NC],
   merida: ['Merida', 'Armando Hernandez Marroquin', ...GPL], cardinal: ['Cardinal', 'sadsnake1', ...NC], dubrovny: ['Dubrovny', 'sadsnake1', ...NC], celtic: ['Celtic', 'Maurizio Monge', 'MIT', 'https://github.com/maurimo/chess-art'], cburnett: ['Cburnett', 'Colin M.L. Burnett', ...GPL], caliente: ['Caliente', 'avi', ...NC] };
 // Colours for your piece on the path: [name, colour, metal]
 const HUES = { ivory: ['White', '#f4ead8', 0], ebony: ['Black', '#141110', 0] };
