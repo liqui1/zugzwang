@@ -4,7 +4,7 @@
   const URL_ = 'https://nknkxliamxftzgtopubh.supabase.co', KEY = 'sb_publishable_QEN4BPKUEUkyWELnAGeqLw_DQD8evkN'; // both are made to be public
   if (!window.supabase) return;
   const sb = window.supabase.createClient(URL_, KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } }), $ = i => document.getElementById(i);
-  const S = window.ZUG_NET = { status: 'wait', email: '', code: '', app: null }; let uid = null, friends = [], cards = {}, subs = [], starting = null;
+  const S = window.ZUG_NET = { status: 'wait', email: '', code: '', app: null }; let uid = null, friends = [], guests = new Set(), cards = {}, subs = [], starting = null;
   const esc = t => String(t ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`), hasToken = () => { try { return Object.keys(localStorage).some(k => /^sb-.*-auth-token$/.test(k)); } catch { return false; } };
   const words = e => { const m = String(e?.message || e || ''); return /invalid login/i.test(m) ? 'That email and password do not match. Forgot it? Ask whoever runs this site to reset it.' : /already registered|already exists/i.test(m) ? 'There is already an account with that email. Try logging in.' : /not confirmed/i.test(m) ? 'This email is not confirmed yet. Open the link in the email from Supabase, then log in.' : /password/i.test(m) && /least|weak|short/i.test(m) ? 'Pick a password with at least 8 characters.' : /rate|too many|seconds/i.test(m) ? 'Too many tries. Wait a minute and try again.' : /fetch|network|load failed/i.test(m) ? 'No connection. Check your internet and try again.' : m || 'Something went wrong. Try again.'; };
   const must = r => { if (r.error) throw r.error; return r.data; };
@@ -37,7 +37,7 @@
   const channel = id => sb.channel(`live:${id}`, { config: { private: true, broadcast: { self: false, ack: false }, presence: { key: id === uid ? tabId : `ear-${tabId}` } } });
   function setLive(on) { if (on !== live) { live = on; connFs.forEach(f => f(on)); } }
   function listen() {
-    if (!room.open || !uid) return; const want = new Set([uid, ...friends]);
+    if (!room.open || !uid) return; const want = new Set([uid, ...friends, ...guests]);
     for (const id of Object.keys(chans)) if (!want.has(id)) { const c = chans[id]; delete chans[id]; Promise.resolve(sb.removeChannel(c)).catch(() => {}); gather(); }
     for (const id of want) if (!chans[id]) open(id);
   }
@@ -59,7 +59,7 @@
   }
   function gather() {
     const now = Date.now(), out = [], seen = new Set();
-    const add = (key, id, pres) => { if (seen.has(key)) return; seen.add(key); const h = heard[key], ok = h && h.id === id && now - h.t < FRESH; if (!ok && (!pres || h?.s.b)) return; const p = ok ? { ...pres, ...h.s } : { ...pres }; if (p.who2) p.who2 = { ...p.who2, id }; out.push({ peer: key, by: id, isMe: id === uid, sameTab: false, kind: 'viewer', guest: false, presence: p }); };
+    const add = (key, id, pres) => { if (seen.has(key)) return; seen.add(key); const h = heard[key], ok = h && h.id === id && now - h.t < FRESH; if (!ok && (!pres || h?.s.b)) return; const p = ok ? { ...pres, ...h.s } : { ...pres }; if (p.who2) p.who2 = { ...p.who2, id }; out.push({ peer: key, by: id, isMe: id === uid, sameTab: false, kind: 'viewer', guest: false, stranger: id !== uid && !friends.includes(id), presence: p }); };
     out.push({ peer: tabId, by: uid, isMe: true, sameTab: true, kind: 'viewer', guest: false, presence: state });
     for (const id of Object.keys(chans)) { for (const [key, metas] of Object.entries(chans[id].presenceState())) { const m = metas.at(-1); if (m?.s && key !== tabId && !key.startsWith('ear-')) add(key, id, m.s); } for (const key in heard) if (heard[key].id === id) add(key, id, null); }
     const c = out.map(p => p.peer).join(); if (crowd && c !== crowd) soon(); crowd = c; peerFs.forEach(f => f({ peers: out }));
@@ -72,6 +72,9 @@
   setInterval(() => { if (!room.open || !uid) return; if (hot() || tail > 0) { tail--; shout(); } let old = false; const now = Date.now(); for (const k in heard) { const age = now - heard[k].t; if (age > 45000) { delete heard[k]; old = true; } else if (age > FRESH && !heard[k].off) heard[k].off = old = true; } if (old) gather(); }, 1000);
   async function tap(p) { state = { ...state }; for (const k in p) p[k] === null ? delete state[k] : state[k] = p[k]; tail = 3; shout(); present(); }
   const room = { open: false, presence: async p => tap(p), onPeers: f => { peerFs.push(f); room.open = true; listen(); }, onConnection: f => { connFs.push(f); if (live) f(true); } };
+
+  // ---- Random opponents: the database pairs two people up, and then they may hear each other for a while
+  S.match = { find: async (kind, tc, rating) => must(await sb.rpc('find_match', { p_kind: kind, p_tc: tc || '', p_rating: Math.round(rating) })), stop: () => Promise.resolve(sb.rpc('stop_match')).catch(() => {}), meet: id => { guests.add(id); listen(); }, leave: id => { if (guests.delete(id)) listen(); } };
 
   // ---- What the Friends page shows around the game's own lists
   let mode = 'up', busy = false;
