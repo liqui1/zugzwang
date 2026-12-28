@@ -1,7 +1,7 @@
 {
- "name": "Zugzwang",
- "short_name": "Zugzwang",
- "description": "Chess puzzles that adapt to you.",
+ "name": "En Pawssant",
+ "short_name": "En Pawssant",
+ "description": "Chess puzzles with cats, at your level.",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
@@ -19,7 +19,7 @@
    "type": "image/png"
   },
   {
-   "src": "icons/512.png",
+   "src": "icons/mask.png",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "maskable"

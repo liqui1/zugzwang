@@ -1,4 +1,4 @@
-Zugzwang uses work that other people have shared.
+En Pawssant uses work that other people have shared.
 
 Chess pieces (unmodified drawings unless noted, packed as JSON), from https://github.com/lichess-org/lila
   Staunty, Tatiana, Gioco, Maestro, Cardinal, Dubrovny   sadsnake1             CC BY-NC-SA 4.0
@@ -8,7 +8,7 @@ Chess pieces (unmodified drawings unless noted, packed as JSON), from https://gi
   Merida                                                 Armando Hernandez Marroquin   GPL v2 or later
   Cburnett                                               Colin M.L. Burnett    GPL v2 or later
   Warm ink, Fine line, New hats, Flat feet,
-  Full dress, Half shadow                                Colin M.L. Burnett's set, changed for Zugzwang (December 2026), GPL v2 or later
+  Full dress, Half shadow                                Colin M.L. Burnett's set, changed for En Pawssant (December 2026), GPL v2 or later
   Celtic                                                 Maurizio Monge        MIT, https://github.com/maurimo/chess-art
 CC BY-NC-SA 4.0: https://creativecommons.org/licenses/by-nc-sa/4.0/  (non-commercial use only)
 GPL v2: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
