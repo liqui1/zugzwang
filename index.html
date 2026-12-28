@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="En Pawssant">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/180.png">
-<meta name="zv" content="88">
+<meta name="zv" content="91">
 <style id="updS">#upd{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top,0px));transform:translateX(-50%);width:min(calc(100% - 20px),400px);background:#e8b04a;color:#23140a;border-radius:18px;padding:8px 8px 8px 16px;display:flex;gap:10px;align-items:center;justify-content:space-between;z-index:9;line-height:1.2;box-shadow:0 10px 30px #0008}#upd[hidden]{display:none}#upd button{flex:none;min-height:44px;padding:0 18px;border-radius:13px;font-weight:700;background:#23140a;color:#fff3df}body:has(#puzzle:not([hidden])) #upd{display:none}</style>
 <link rel="icon" href="icons/192.png">
 <style>
@@ -676,8 +676,9 @@ const WORLDS = [ // id, name, what it is like, what to look for
   ['yarn', 'Yarn garden', 'Everything here is made of wool.', 'somebody sitting on the yarn'], ['sky', 'Sky pond', 'Balloons and clouds, high above it all.', 'a cat napping on a cloud'], ['opal', 'Opal', 'Soft colours and cotton candy trees.', 'stars that grow on stems'], ['king', 'The king\'s pond', 'Black water, tall pieces and candlelight.', 'the cat who wears the crown'],
   ['void', 'The void', 'No beginning, no end, and somebody smiling in the dark.', 'a cat in a space helmet'] ];
 const startOf = k => k ? 50 + (k - 1) * 100 : 0, farW = (n = Z.ok) => n < 50 ? 0 : Math.min(WORLDS.length - 1, Math.floor((n - 50) / 100) + 1), worldNow = () => Z.x.w ? Math.min(Z.x.w - 1, farW()) : farW(), shot9 = k => `background-image:url(worlds/${WORLDS[k][0]}.webp)`;
+const VOIDS = ['void', 'void2', 'void3', 'void4', 'void5'], shade9 = (n = Z.ok) => Math.max(0, Math.floor((n - startOf(WORLDS.length - 1)) / 100)) % VOIDS.length; // the void comes back in new colours every 100 puzzles
 function whereNow() { // what the river needs to know: which world, and where its gates stand
-  const k = worldNow(), home9 = k === farW(); return { world: WORLDS[k][0], start: home9 ? startOf(k) : 0, end: home9 && k < WORLDS.length - 1 ? startOf(k + 1) : 0, next: home9 ? WORLDS[k + 1]?.[0] : '' };
+  const k = worldNow(), home9 = k === farW(); return { world: WORLDS[k][0] === 'void' ? VOIDS[shade9()] : WORLDS[k][0], start: home9 ? startOf(k) : 0, end: home9 && k < WORLDS.length - 1 ? startOf(k + 1) : 0, next: home9 ? WORLDS[k + 1]?.[0] : '' };
 }
 function chip9() { const n = Z.ok; return `<b>${WORLDS[worldNow()][1]}</b><span>${n ? `${n} solved` : 'Your journey starts here'}</span>`; }
 let oldPic = null; function crossing(c) { // the old world melts into the new one
@@ -685,7 +686,7 @@ let oldPic = null; function crossing(c) { // the old world melts into the new on
 }
 function mapOpen() {
   const r = farW(), now = worldNow(), left = r < WORLDS.length - 1 ? startOf(r + 1) - Z.ok : 0;
-  $('worldsD').innerHTML = `<div class="ladT"><h2 id="worldsH">Your journey</h2><button data-shut>Close</button></div><p class="note">${left ? `${left} more ${left === 1 ? 'puzzle' : 'puzzles'} to the next world. ` : 'You have seen every world, and the void never ends. '}${r ? 'Tap a world to go there.' : ''}</p><div class="wmap">${WORLDS.map(([, name], k) => k <= r ? `<button data-w9="${k}" aria-pressed="${k === now}"><i style="${shot9(k)}"></i><b>${name}</b><small>${k === now ? 'You are here' : k === r ? 'Go on from here' : 'Visit'}</small></button>` : `<div class="shut9"><i${k === r + 1 ? ` class="soon" style="${shot9(k)}"` : ''}>${k === r + 1 ? '' : '<em>?</em>'}</i><b>${k === r + 1 ? 'Up next' : 'Hidden'}</b><small>At ${startOf(k).toLocaleString('en')} puzzles</small></div>`).join('')}</div>`; if (!$('worldsD').open) $('worldsD').showModal(); $('worldsD').scrollTop = 0; document.activeElement?.blur();
+  $('worldsD').innerHTML = `<div class="ladT"><h2 id="worldsH">Your journey</h2><button data-shut>Close</button></div><p class="note">${left ? `${left} more ${left === 1 ? 'puzzle' : 'puzzles'} to the next world. ` : `The void never ends, but its colours change in ${100 - (Z.ok - startOf(r)) % 100}. `}${r ? 'Tap a world to go there.' : ''}</p><div class="wmap">${WORLDS.map(([, name], k) => k <= r ? `<button data-w9="${k}" aria-pressed="${k === now}"><i style="${shot9(k)}"></i><b>${name}</b><small>${k === now ? 'You are here' : k === r ? 'Go on from here' : 'Visit'}</small></button>` : `<div class="shut9"><i${k === r + 1 ? ` class="soon" style="${shot9(k)}"` : ''}>${k === r + 1 ? '' : '<em>?</em>'}</i><b>${k === r + 1 ? 'Up next' : 'Hidden'}</b><small>At ${startOf(k).toLocaleString('en')} puzzles</small></div>`).join('')}</div>`; if (!$('worldsD').open) $('worldsD').showModal(); $('worldsD').scrollTop = 0; document.activeElement?.blur();
 }
 $('worldsD').onclick = e => { const D = $('worldsD'); if (e.target === D || e.target.closest('[data-shut]')) return D.close(); const b = e.target.closest('[data-w9]'); if (!b) return; const k = +b.dataset.w9; Z.x.w = k === farW() ? 0 : k + 1; keep(); knock(230, .25); D.close(); if (view !== 'home') go('home'); else path(rankOf(Z.r)); };
 $('count').onclick = mapOpen; $('mapB').onclick = mapOpen;
@@ -699,7 +700,7 @@ function newWorld() { // shown once for each world, as soon as nothing else is o
   opening.then(() => { let calm = 0; clearInterval(newWorld.id); newWorld.id = setInterval(() => { if (Z.x.wm > farW()) return clearInterval(newWorld.id); if (view !== 'home' || document.hidden || news.length || document.querySelector('dialog[open],#gate[open]')) { calm = 0; return; } if (++calm < 5) return; clearInterval(newWorld.id); const k = farW(), [, name, like, look] = WORLDS[k], D = $('worldD'); Z.x.wm = k + 1; keep(); sound.cup();
     D.innerHTML = `<i class="big9" style="${shot9(k)}"></i><div class="in9"><small>${first ? 'The river has changed' : 'New world'}</small><h2 id="worldH">${name}</h2><p>${like} Look out for ${look}.</p>${first ? `<p class="note">Your ${Z.ok} solved puzzles took you to world ${k + 1} of ${WORLDS.length}. Tap the river to see more of it.</p>` : k === 1 ? '<p class="note">Tap the river to see more of it.</p>' : ''}<button class="go" data-ok9>${first ? 'Take a look' : 'Let\'s go'}</button><button class="link" data-map9>See the map</button></div>`; D.showModal(); document.activeElement?.blur(); if (!still()) D.animate([{ transform: 'translateY(16px) scale(.96)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 340, easing: 'cubic-bezier(.2,.8,.3,1)' }); }, 400); });
 }
-function tell9() { const k = farW(); if (k > farW(Z.ok - 1) && !(Z.x.wm > k)) { sound.cup(); toast(`<span><b>New world!</b><br>${WORLDS[k][1]} is waiting on your river.</span>`); } if (k > farW(Z.ok - 1)) Z.x.w = 0; }
+function tell9() { const k = farW(); if (k > farW(Z.ok - 1) && !(Z.x.wm > k)) { sound.cup(); toast(`<span><b>New world!</b><br>${WORLDS[k][1]} is waiting on your river.</span>`); } if (k > farW(Z.ok - 1)) Z.x.w = 0; else if (k === WORLDS.length - 1 && shade9() !== shade9(Z.ok - 1)) { sound.cup(); toast('<span><b>The void shifts</b><br>It has new colours now.</span>'); } }
 $('worldD').onclick = e => { const D = $('worldD'); if (e.target.closest('[data-map9]')) { D.close(); return mapOpen(); } if (e.target === D || e.target.closest('[data-ok9]')) D.close(); };
 // ---- The pond: ranks and trophies bring swimmers, and now and then a rare koi visits
 const best = () => Z.n ? Z.peak : 0, tier = (k, t = 1) => (Z.got[k] || 0) >= t;
