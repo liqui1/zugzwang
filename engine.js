@@ -1,6 +1,7 @@
 // Oxblood: a small chess engine in plain JavaScript.
 // Engine() returns the rules (move generation, notation) and the search.
 // The page runs one copy for the rules and a second copy in a Web Worker to think.
+// wake(text) adds the strong brain: a faster core in WebAssembly with a small neural network, trained on Oxblood's own games.
 function Engine() {
   'use strict';
   // ---- Board: 0x88 layout, a8 = 0, h1 = 119. White pieces 1-6, black 9-14 (piece | 8).
@@ -409,6 +410,7 @@ function Engine() {
       }
       return done(r[0], r[1], o.depth, [san(r[0])]);
     }
+    if (brain && !o.old && !(o.depth < 12)) { try { return deep(o, t0, onInfo); } catch { brain = null; } } // easier levels stay on the small engine
     deadline = t0 + (o.ms || 1000); rootMove = 0;
     let res = null, score = 0;
     try {
@@ -431,6 +433,28 @@ function Engine() {
     if (!res) res = done(rootMove || moves[0], score, 1, []);
     res.nodes = nodes; res.ms = performance.now() - t0;
     return res;
+  }
+
+  // ---- The strong brain. It gets the start position and the moves, and answers in the same shape as think().
+  let brain = null, rootFen = '', tell = null;
+  function wake(text) { // text: the WebAssembly code and the network, both in base64, with a space between
+    try {
+      const raw = text.trim().split(' ').map(t => Uint8Array.from(atob(t), c => c.charCodeAt(0))), x = new WebAssembly.Instance(new WebAssembly.Module(raw[0]), { env: { now: () => performance.now(), info: (d, s, n, l) => tell && tell(d, s, n, l) } }).exports;
+      if (raw[1].length !== x.netsize()) return false;
+      new Uint8Array(x.memory.buffer).set(raw[1], x.netptr()); x.setup(1); brain = x; return true;
+    } catch { return false; }
+  }
+  function deep(o, t0, onInfo) {
+    const x = brain, mv = []; for (let i = 0; i < sp; i++) mv.push(uci(st[i].m));
+    const text = rootFen + '\0' + mv.join(' ') + '\0', at = x.buffer(), mem = new Uint8Array(x.memory.buffer); if (text.length > 60000) throw 0;
+    for (let i = 0; i < text.length; i++) mem[at + i] = text.charCodeAt(i);
+    if (!x.position(rootFen.length + 1)) throw 0;
+    const word = m => { const f = m & 63, t = m >> 6 & 63, k = m >> 12; return 'abcdefgh'[f & 7] + (1 + (f >> 3)) + 'abcdefgh'[t & 7] + (1 + (t >> 3)) + (k & 8 ? 'nbrq'[k & 3] : ''); };
+    const fix = s => s > 30500 ? s - 31000 + MATE : s < -30500 ? s + 31000 - MATE : s;
+    const pack = (d, s, n, l, first) => { const ln = []; let k = 0, move = 0; for (let i = 0; i < Math.min(l, 6); i++) { const m = parse(i || !first ? word(x.pvmove(i)) : word(first)); if (!m) break; if (!i) move = m; ln.push(san(m)); make(m); k++; if (first && word(first) !== word(x.pvmove(0))) break; } while (k--) unmake(); const v = fix(s); return { move, score: (side ? -v : v) || 0, depth: d, nodes: n, ms: performance.now() - t0, line: ln }; };
+    let last = null; tell = (d, s, n, l) => { last = [d, s, n, l]; if (onInfo) onInfo(pack(d, s, n, l)); };
+    const m = x.go(o.ms || 0, o.ms ? 0 : o.depth || 0, o.nodes || 0); tell = null; if (!m || !last) throw 0;
+    const r = pack(last[0], last[1], x.nodes(), last[3], m); if (!r.move) throw 0; return r;
   }
 
   // ---- Openings: a handful of main lines so games do not all start alike
@@ -466,7 +490,7 @@ g1f3 d7d5 g2g3 g8f6 f1g2 e7e6 e1g1 f8e7 d2d4`;
         const k = lo + ',' + hi, v = bookMap.get(k) || []; if (!v.includes(m)) v.push(m); bookMap.set(k, v); make(m);
       }
     }
-    load(keep); past.forEach((u, i) => Object.assign(st[i], u)); sp = past.length;
+    const root9 = rootFen; load(keep); past.forEach((u, i) => Object.assign(st[i], u)); sp = past.length; rootFen = root9;
     return bookMap;
   }
 
@@ -491,7 +515,7 @@ g1f3 d7d5 g2g3 g8f6 f1g2 e7e6 e1g1 f8e7 d2d4`;
       const s = un(e), d = side ? -16 : 16;
       if (!board[s] && board[s + d] === (P | (side ^ 1) << 3) && [1, -1].some(x => !(s + d + x & 0x88) && board[s + d + x] === (P | side << 3))) { ep = s; lo ^= ZL[ze(s & 7)]; hi ^= ZH[ze(s & 7)]; }
     }
-    half = +h || 0; full = +n || 1;
+    half = +h || 0; full = +n || 1; rootFen = f.trim();
     if (attacked(king[side ^ 1], side)) bad('The side that just moved is still in check.');
   }
   function fen() {
@@ -526,6 +550,6 @@ g1f3 d7d5 g2g3 g8f6 f1g2 e7e6 e1g1 f8e7 d2d4`;
   // Set up a start position and play a list of moves such as "e2e4".
   function setup(f, moves) { load(f || START); for (const u of moves || []) { const m = parse(u); if (!m) throw new Error('Illegal move ' + u); make(m); } }
   load(START);
-  return { START, MATE, load, fen, setup, legal, make, unmake, parse, uci, san, sq, un, from, to, promo, flag, inCheck, result, perft, think, evaluate, board, king, key: () => [lo, hi, mg, eg, phase], get side() { return side; } };
+  return { START, MATE, load, fen, setup, legal, make, unmake, parse, uci, san, sq, un, from, to, promo, flag, inCheck, result, perft, think, wake, evaluate, board, king, key: () => [lo, hi, mg, eg, phase], get side() { return side; } };
 }
 if (typeof module !== 'undefined') module.exports = Engine;
