@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="En Pawssant">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/180.png">
-<meta name="zv" content="115">
+<meta name="zv" content="117">
 <style id="updS">#upd{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top,0px));transform:translateX(-50%);width:min(calc(100% - 20px),400px);background:#e8b04a;color:#23140a;border-radius:18px;padding:8px 8px 8px 16px;display:flex;gap:10px;align-items:center;justify-content:space-between;z-index:9;line-height:1.2;box-shadow:0 10px 30px #0008}#upd[hidden]{display:none}#upd button{flex:none;min-height:44px;padding:0 18px;border-radius:13px;font-weight:700;background:#23140a;color:#fff3df}body:has(#puzzle:not([hidden])) #upd{display:none}</style>
 <link rel="icon" href="icons/192.png">
 <style>
@@ -2218,6 +2218,105 @@ Qh4 {Threaten mate on h1.} f3
 g3 {Take away the last escape square.} d4
 Qh1# {Hooked.}` }] }
 ];
+// What if they play something else? For each line: where it happens (moves already played), the other move with your answer, and what to remember.
+const WHAT9 = {
+  'italian.slow': [[7, 'Qe7 {Black guards e5 early with the queen.} d4 {Take the centre anyway. The bishop on c5 is hit.} Bb6 {Black should not take, or you get a perfect centre.} O-O {Finish getting safe. You have more space.}', 'You got d4 in for free, so you are clearly better.']],
+  'italian.centre': [[9, 'Bb6 {Black backs off instead of taking.} dxe5 {Win a pawn, and the knight is attacked.} Nxe4 {Black grabs one back.} Qd5 {Double trouble: you hit the knight and threaten mate on f7.}', 'Black can\'t save everything. You win a piece.'], [13, 'Nxe4 {Black grabs a pawn instead of swapping bishops.} Bxb4 {Take the bishop.} Nxb4 {} Bxf7+ {A little hammer blow. Drag the king out.} Kxf7 {} Qb3+ {Check, and the knight on b4 falls next.}', 'Material is level again, but the black king has lost its castle.']],
+  'italian.two-knights': [[9, 'Nxd5 {The most natural move, and the mistake.} Nxf7 {The Fried Liver! Give a knight to drag the king out.} Kxf7 {} Qf3+ {Check, and you hit d5 a second time.}', 'Bring everything at the king. There is a full lesson on this in Tricks.']],
+  'italian.h6': [[7, 'Bc5 {Black develops instead.} c3 {Prepare d4.} Nf6 {} d4 {A full centre with gain of time. Black\'s ...h6 did nothing to stop it.}', 'You are a whole move ahead of the normal Italian.']],
+  'italian.be7': [[7, 'd5 {Black strikes in the middle too early.} exd5 {Take.} Nxd5 {} O-O {Castle, and e5 suddenly looks weak. Re1 comes next.}', 'The e5 pawn needs help and your king is already safe.']],
+  'italian.nxe4': [[9, 'Bc5 {Black protects the pawn instead of taking yours.} e5 {Now push. The knight is hit.} d5 {The best reply, hitting back.} exf6 {Take the knight. Black takes your bishop, and it gets wild.}', 'A sharp position where you have the attack.'], [15, 'dxc3 {Black takes the knight. That is the wrong capture.} Qxd5 {The d-file is open, so you simply take the queen.}', 'That is why the d-pawn could not take. You are winning.']],
+  'vienna.takes': [[5, 'd6 {Black defends e5 calmly.} Nf3 {Develop and keep the pressure. The f4 pawn stays strong.}', 'You have the freer game. Bc4 or d4 comes next.'], [7, 'Qe7 {Black pins your e-pawn to save the knight.} Qe2 {Break the pin. Now the knight really is attacked.} Ng8 {Back home after all.} Nf3 {Develop, and Black\'s queen is in the way of everything.}', 'You are far ahead. Take f4 back when you like.']],
+  'vienna.gambit': [[7, 'd4 {Black attacks your knight instead of taking e4.} exf6 {Let it go and take a knight yourself.} dxc3 {} bxc3 {Take back calmly. Your f6 pawn is a thorn.}', 'You are a pawn up with open lines.']],
+  'vienna.nc6': [[7, 'Qf6 {Black guards g7 and looks at f2.} Nd5 {Ignore it! You hit the queen and c7 at once.} Qxf2+ {} Kd1 {Your king is fine here, and Black has too much hanging.}', 'c7 and g7 are both falling. You are better.']],
+  'vienna.monster': [[7, 'Ng5 {Black guards f7 the other way.} d4 {Attack the knight with your bishop and open the centre.} Ne6 {} dxe5 {Take the pawn. You have space and the lead.}', 'A calmer game than the main line, and a good one for you.']],
+  'scotch.nf6': [[9, 'dxc6 {Black takes with the other pawn.} Qxd8+ {Swap queens, so the king can\'t castle.} Kxd8 {} f3 {Hold e4 firmly.}', 'A comfortable endgame. You have an extra pawn on the kingside where it counts.']],
+  'scotch.bc5': [[9, 'Nf6 {A natural move, and a blunder.} Nxc6 {Take! It uncovers your bishop on e3.} bxc6 {} Bxc5 {The bishop on c5 was hanging all along.}', 'A free piece. This happens a lot online.']],
+  'scotch.qh4': [[11, 'Nf6 {Black develops instead of taking on e4.} O-O {Castle. The pawn is still bait.} Bxc3 {} Nf5 {A surprise: the queen on h4 is attacked, and g7 too.}', 'You get the piece back with a big attack.']],
+  'scotch.gambit': [[7, 'Bc5 {Black protects the pawn.} c3 {Offer another one to open lines.} dxc3 {} Bxf7+ {Take with check.}', 'After the king takes, Qd5+ wins the bishop on c5 back. You are better.']],
+  'ruy.closed': [[9, 'Nxe4 {The Open Ruy Lopez. Black takes the pawn.} d4 {Don\'t rush to win it back. Open the centre first.} b5 {} Bb3 {Step back. The bishop looks at d5 and f7.}', 'You will get the pawn back on e5, with active pieces.']],
+  'ruy.berlin': [[7, 'Ne7 {A sneaky trap. If you take on e5, ...c6 and ...Qa5+ win a piece.} Bc4 {Don\'t bite. Aim at f7 instead.} c6 {} Nc3 {Just develop. The knight on e7 is in Black\'s way.}', 'Trap avoided, and your pieces stand better.']],
+  'ruy.exchange': [[9, 'Bg4 {Black pins your knight.} h3 {Ask the question.} h5 {A dare: if you take, the h-file opens at your king.} d3 {Don\'t take! Just calmly guard e4.}', 'Finish developing first. You can take on g4 later, when it is safe.']],
+  'ruy.tarrasch': [[13, 'exd4 {The right move. Black saw the trap.} Nxd4 {Take back. You have more space.}', 'No free pawn this time, but you still have the nicer position.']],
+  'kingg.g5': [[7, 'Nc6 {Black develops instead of pushing on.} g3 {Break up the pawn chain right away.}', 'You open lines before Black is ready. Expect a messy, fun game.']],
+  'kingg.d5': [[7, 'Qxd5 {Black takes with the queen.} Nc3 {Gain time on it.} Qe6+ {} Be2 {Block and get ready to castle. The queen will have to move again.}', 'You are ahead in development. f4 will fall later.']],
+  'kingg.declined': [[5, 'Nc6 {Black leaves e5 to its fate.} fxe5 {Take it.} Nxe5 {} Nc3 {Don\'t swap yet. ...Qh4+ would come after Nxe5. Develop first.}', 'A level game. d4 is coming with gain of time.']],
+  'kingg.falkbeer': [[5, 'exf4 {Black takes your pawn instead of pushing.} Nf3 {Stop ...Qh4+ as always.}', 'You are back in a normal King\'s Gambit. Bc4 or c4 comes next.']],
+  'answers.sicilian': [[3, 'e5 {Black stops d4.} Nf3 {Attack e5.} Nc6 {} Bc4 {Now d5 is a hole that Black can never cover with a pawn.}', 'Castle and play d3. Your bishop is a monster.']],
+  'answers.sicilian-d5': [[7, 'cxd4 {Black swaps at once.} cxd4 {Now c3 is free, so Nc3 will hit the queen.} Nc6 {} Nf3 {Guard d4 and develop.}', 'Nc3 comes next with gain of time.']],
+  'answers.french': [[11, 'cxd4 {Black swaps in the centre.} cxd4 {Take back.} Nge7 {The knight heads for f5.} Nc3 {Develop. b4 is still there when you want it.}', 'You have more space and an easy plan.']],
+  'answers.caro': [[7, 'Bh5 {Black keeps the pin.} exd5 {Now it is worth opening up.} cxd5 {} Bb5+ {Check!} Nc6 {} g4 {Chase the bishop. Ne5 comes next with real threats.}', 'This is why ...Bh5 is risky. You have a strong attack.']],
+  'answers.scandi': [[3, 'Nf6 {Black wants to take back with the knight.} d4 {Don\'t cling to the pawn. Take the centre.} Nxd5 {} Nf3 {Develop. c4 will kick the knight later.}', 'You have more space for free.']],
+  'answers.pirc': [[9, 'Ng4 {Black hunts your bishop.} Bg5 {Step away with a threat. Later h3 or f3 sends the knight home.}', 'Black wasted time, and you still have your attacking bishop.']],
+  'answers.petrov': [[5, 'Nxe4 {Black copies you. A famous mistake.} Qe2 {Attack the knight.} Nf6 {The knight runs, and that loses.} Nc6+ {Discovered check! And the knight hits the queen.}', 'You win the queen. Always watch for this one.']],
+  'answers.philidor': [[5, 'Bg4 {Black pins your knight. The great Morphy punished this at the opera.} dxe5 {Take.} Bxf3 {} Qxf3 {Take back with the queen.} dxe5 {} Bc4 {Threaten mate on f7.}', 'You are far ahead, with two bishops and an attack.']],
+  'kia.french': [[5, 'dxe4 {Black swaps in the centre.} dxe4 {Take back. Your knight on d2 keeps the queens on.}', 'Simple and good for you. Ngf3 and Bc4 come next.']],
+  'kia.bg4': [[9, 'Bxf3 {Black gives up the bishop.} Bxf3 {Take back. You have the bishop pair.}', 'Your bishops will get stronger as the game opens.']],
+  'kia.sicilian': [[5, 'd5 {Black takes the centre.} Nbd2 {Guard e4 and keep the queens on.}', 'Carry on as usual: g3, Bg2, castle.']],
+  'kia.mirror': [[9, 'd5 {Black takes more centre.} Nbd2 {Prepare e4 anyway.}', 'The same plan works. Push e4 next.']],
+  'kia.caro': [[7, 'dxe4 {Black opens the centre.} dxe4 {Take back. Now e5 is weak.}', 'Bc4 or Nc4 comes next, looking at e5 and f7.']],
+  'london.main': [[7, 'cxd4 {Black swaps.} exd4 {Take towards the centre. The e-file opens for your rook.}', 'A great version for you. Bd3 and Nf3 come next.']],
+  'london.qb6': [[11, 'Qxb3 {Black swaps queens.} axb3 {Your rook gets an open file. The doubled pawns are strong.}', 'A pleasant endgame with b4 and b5 to come.']],
+  'london.kid-setup': [[5, 'Nh5 {Black goes after your bishop.} Be5 {Cheeky. You hit the rook on h8 through g7.} f6 {} Bg3 {Now step back. Black\'s kingside is full of holes.}', 'Black pushed f6 and lost time. Take on h5 if you get the chance.']],
+  'london.mirror': [[7, 'dxc4 {Black takes.} Bxc4 {Take back with development.}', 'You have the centre and quick development. Qb3 comes next.']],
+  'london.bd6': [[7, 'Bxg3 {Black swaps bishops.} hxg3 {Take this way. Your h-file is open.}', 'Your rook on h1 looks straight at h7.']],
+  'london.b2': [[7, 'cxd4 {Black swaps before grabbing.} exd4 {Take back.} Qxb2 {Now it is even worse to take.} Nb5 {Threaten Nc7+ and shut the queen in.}', 'You are much better. Rb1 traps or chases the queen.']],
+  'queens.exchange': [[7, 'Nxd5 {Black takes with the knight.} e4 {A full centre with gain of time.} Nxc3 {} bxc3 {Take towards the centre.}', 'You own the middle of the board.']],
+  'queens.accepted': [[5, 'e5 {Black hits back at once.} Bxc4 {Take your pawn.} exd4 {} exd4 {Take back. Your d-pawn is alone, but your pieces are free.}', 'Nf3 and O-O come next. You have easy play.']],
+  'queens.greedy': [[7, 'a6 {Black tries to hold b5 with the other pawn.} axb5 {Take.} axb5 {And it can\'t take back, because...} Rxa8 {The rook on a8 was not protected.}', 'You win a whole rook.']],
+  'queens.slav': [[7, 'Bf5 {Black develops the bishop too early.} cxd5 {Open the c-file.} cxd5 {} Qb3 {Hit b7, which the bishop just left.}', 'Black has trouble guarding b7 and d5 together.']],
+  'scandi.main': [[6, 'b4 {A gambit. White wants to chase your queen.} Qxb4 {Take it. You are fine.}', 'You are a pawn up. Bring the queen home when it gets hit, then develop.']],
+  'scandi.push': [[4, 'Bd3 {White wants to swap your bishop.} Bxd3 {Take. White\'s d2 pawn is in the way of the queen.} cxd3 {White\'s pawns are a mess now.} e6 {A perfect setup without any bad piece.}', 'You are already better. Those doubled d-pawns are easy targets.']],
+  'scandi.d4': [[6, 'Nc3 {White chases the queen and forgets something.} Qxd4 {The pawn on d4 was hanging.}', 'A free pawn. Get your queen back home safely after this.']],
+  'scandi.nf3': [[8, 'Nc3 {White chases your queen.} Qd7 {Here this square is better than a5. You are ready to castle long.}', 'Castle next, and your rook looks down the d-file.']],
+  'scandi.nc3': [[4, 'Bc4 {White gives a pawn to aim at f7.} Nf6 {Develop and guard the pawn on e4.}', 'You are simply a pawn up.']],
+  'scandi.castle': [[14, 'g4 {White chases the bishop.} Bg6 {Step back. White\'s king just lost its shelter.}', 'Play ...e6 and ...Nbd7. Those loose pawns are targets.']],
+  'caro.advance': [[6, 'h4 {White wants to trap your bishop with g4 and h5.} h5 {Stop it at once. Remember this move.}', 'Your bishop stays safe. Carry on with ...e6 and ...c5.']],
+  'caro.classical': [[8, 'Nc5 {White attacks b7.} b6 {Kick the knight.}', 'It has to go back, and you have won time.']],
+  'caro.exchange': [[8, 'Nf3 {White allows the pin.} Bg4 {Take the chance. Your bishop gets out before ...e6.}', 'You solved your only problem already.']],
+  'caro.panov': [[8, 'c5 {White pushes past.} e5 {Hit the centre right away. d4 can\'t hold.} dxe5 {} Ne4 {Your knight is great here, and c5 is hanging.}', 'You get the pawn back with active pieces.']],
+  'caro.fantasy': [[8, 'exd5 {White swaps.} exd5 {Take back. Your c8 bishop is free now.}', 'An easy game. White\'s f3 pawn looks silly.']],
+  'caro.two-knights': [[6, 'exd5 {White swaps.} cxd5 {Take towards the centre.} d4 {} e6 {Solid, with your bishop already outside.}', 'A better version of the Exchange for you.']],
+  'french.advance': [[10, 'Bd3 {A trap. White offers the d4 pawn.} cxd4 {Swap first.} cxd4 {} Bd7 {Wait! If you take on d4 now, Bb5+ wins your queen. This move stops that.}', 'Now you really do threaten to take on d4.']],
+  'french.exchange': [[6, 'c4 {White puts pressure on d5.} Nf6 {Guard it and develop.}', 'White\'s d-pawn will be alone. You have a nice target.']],
+  'french.classical': [[6, 'e5 {White gains space.} Nfd7 {Drop back.} f4 {} c5 {Hit d4, as always in the French.}', 'The same plan as every French. ...Nc6 comes next.']],
+  'french.tarrasch': [[6, 'Ngf3 {White keeps the tension.} cxd4 {Swap.} Nxd4 {} Nf6 {Hit e4.}', 'You are comfortable. White has no advantage.']],
+  'dragon.yugoslav': [[18, 'Kb1 {White sidesteps first.} Nxd4 {Swap a knight.} e5 {A tricky move in between.} Nf5 {Step to a great square.}', 'You hold everything, and the position is balanced.']],
+  'dragon.bc4': [[20, 'h4 {White starts the attack.} b5 {Answer with your own. Hit the bishop and don\'t look back.}', 'It is a race, and you are in it.']],
+  'dragon.be2': [[16, 'f4 {White plays for the attack too soon.} Qb6 {Pile up on d4 and look at b2.}', 'There are nasty tricks on the g1 to b6 line. White has to be careful.']],
+  'dragon.alapin': [[8, 'Qxd4 {White takes back with the queen.} e6 {Guard the knight. ...Nc6 will hit the queen next.}', 'You gain time and stand fine.']],
+  'dragon.morra': [[6, 'Bc4 {White gives a second pawn.} cxb2 {Take that too.} Bxb2 {} e6 {Shut the c4 bishop out.}', 'You are two pawns up. Develop carefully and you win.']],
+  'kid.classical': [[12, 'd5 {White closes the centre early.} a5 {Stop b4, so your knight can sit on c5.}', '...Na6 and ...Nc5 come next, then ...f5.']],
+  'kid.exchange': [[16, 'Bg5 {White pins your knight.} Re8 {Step out of the pin and guard e5.}', 'Level and easy. ...c6 and ...Nbd7 finish your setup.']],
+  'kid.samisch': [[12, 'dxe5 {White takes.} dxe5 {Take back.} Qxd8 {} Rxd8 {Your rook has the open file.}', 'White\'s f3 pawn only leaves holes now. You are fine.']],
+  'kid.fianchetto': [[12, 'Qc2 {White guards e4 first.} e5 {Play it anyway.}', 'Same plan: open the diagonal and press on e4.']],
+  'kid.four-pawns': [[12, 'dxc5 {White takes the pawn.} Qa5 {Don\'t take back yet. You hit c3 and c5 together.}', 'You get it back, and White\'s big centre is gone.']],
+  'kid.london': [[4, 'Nc3 {White wants e4.} d5 {Not this time. Stop it at once.}', 'A small change of plan. Then ...Bg7 and ...O-O as usual.']],
+  'qgd.main': [[12, 'Bxf6 {White swaps.} Bxf6 {Take back. You have two bishops.}', '...c5 or ...b6 next. A very easy game.']],
+  'qgd.exchange': [[8, 'Bf4 {White skips the pin.} c6 {Hold d5 as usual.}', 'You can swap this bishop with ...Bd6.']],
+  'qgd.london': [[6, 'dxc5 {White grabs a pawn.} e6 {Just open your bishop. You win it back.} b4 {White hangs on.} a5 {Hit the chain. It falls apart.}', 'You get the pawn back with the better position.']],
+  'qgd.catalan': [[14, 'a4 {White stops ...b5.} Bd7 {Head for c6, a lovely square against the g2 bishop.}', '...Bc6 next, and White\'s best bishop has a rival.']],
+  'dutch.stonewall': [[10, 'Bf4 {White swaps your good bishop.} Bxf4 {Take.} gxf4 {} O-O {White\'s king has a bent shelter.}', '...Nc6 or ...Nbd7 next, and look at the king.']],
+  'dutch.leningrad': [[14, 'Re1 {White prepares e4.} Qf7 {Hit c4 and get ready for ...Ne4.}', 'A little uncomfortable, but your kingside play is real.']],
+  'dutch.nc3': [[4, 'e4 {White gives a pawn at once.} fxe4 {Take it.}', 'You reached the Staunton Gambit. ...d5 or ...g6 comes next.']],
+  'dutch.staunton': [[6, 'f3 {White offers a second pawn.} d5 {Don\'t be greedy. Hold the centre instead.}', 'If White takes on e4, you take back with a good game.']],
+  'traps.fried-liver': [[9, 'Na5 {The right move. Black saw it coming.} Bb5+ {Save the bishop with check.} c6 {} dxc6 {Take a second pawn for now.}', 'No Fried Liver, but a normal game. The Italian lesson "Two Knights with Ng5" goes on from here.']],
+  'traps.legal': [[7, 'Nc6 {Now e5 is covered, and the trick would lose your queen.} h3 {So don\'t try it. Ask the bishop to decide instead.}', 'A good position without tricks. Always check whether a knight guards e5.'], [9, 'dxe5 {Black doesn\'t bite and takes the knight.} Qxg4 {Then you take the bishop.}', 'No mate, but you are a pawn up. That is why this trap is safe.']],
+  'traps.evans': [[7, 'Bb6 {Black says no thanks.} a4 {Threaten to trap the bishop with a5.} a6 {} Nc3 {Develop. Nd5 is coming.}', 'You gained space for free.']],
+  'traps.caro-mate': [[9, 'Ndf6 {Black spots the mate.} Nxf6+ {Swap.} Nxf6 {} Nf3 {Develop. Your queen moves again later.}', 'A normal, level game. It costs you almost nothing to try.']],
+  'traps.englund': [[5, 'd6 {Black offers the pawn for good.} exd6 {Take it.} Bxd6 {} Nc3 {Develop. Black has no real attack.}', 'A healthy extra pawn.']],
+  'traps.elephant': [[10, 'e3 {White smells it and plays quietly.} Be7 {Break the pin and castle.}', 'Just a normal Queen\'s Gambit. The trap cost you nothing.']],
+  'traps.stafford': [[10, 'Be2 {White knows the gambit. This is the good reply.} Ng4 {Keep making threats against f2.}', 'Honestly, you are worse here. Look for tricks and hope for a mistake.']],
+  'traps.shilling': [[6, 'Nxd4 {White just takes.} exd4 {Take back.}', 'You are a bit worse, with a weak pawn on d4. This is why it is risky.']],
+  'traps.halosar': [[11, 'Qg4 {The right retreat. Black offers a queen swap.} Qf2 {Say no, and keep the pieces on for an attack.}', 'You are two pawns down for quick play. Risky, so save it for blitz.']],
+  'traps.damiano': [[5, 'Qe7 {Smarter. Black does not take the knight.} Nf3 {Go back.} Qxe4+ {} Be2 {Block and develop. The queen will be chased around.}', 'You are far ahead, and Black\'s kingside is weak.']],
+  'traps.beat-stafford': [[11, 'Ng4 {Black attacks f2 at once.} Bxg4 {Take it.} Qh4 {Two threats: mate on f2 and your bishop.} Qf3 {One move answers both.}', 'The attack is over, and you are winning.']],
+  'traps.lasker': [[6, 'Nf3 {White knows it. The right move.} Nc6 {Guard your d4 pawn.}', 'You are a pawn down, but d4 annoys White for a long time.'], [10, 'fxe3 {White takes the pawn, not the bishop.} Qh4+ {Check, and it hurts.} g3 {} Qe4 {Fork the rook on h1 and the e-pawns.}', 'You win material back and stand well.']],
+  'traps.noahs-ark': [[14, 'Bd5 {White sees the net and runs.} Rb8 {Step out of the attack.}', 'You are level. Your d4 pawn is still there, and White has to win it back.']],
+  'traps.siberian': [[16, 'Rd1 {White sees the threat and guards d4.} Bc5 {Attack f2 instead.}', 'You still have threats, but White is a little better if careful.']],
+  'traps.budapest': [[14, 'Nxe5 {White swaps instead of taking the bishop.} Nxe5 {Take back.}', 'You have your pawn back and good pieces. The trap was free.']],
+  'traps.scholar': [[8, 'g4 {White wants to push your knight away and mate.} Nd4 {Hit the queen and c2 together.}', 'White\'s attack just collapsed. You are winning.']],
+  'traps.fishing-pole': [[10, 'd3 {White leaves the bait alone.} Bc5 {Bring more pieces and keep hoping.}', 'You are worse now. That is the price of this trap.']] };
 // ---- The Learn tab. Openings are learned line by line: first your coach walks you through, then you play it from memory, and later it comes back for review.
 Object.assign(GLY, { N: [26, 'M0 96V34L26 92V30'], C: [23, 'M22 46C19 24.300 0 24.300 0 63C0 101.700 20 101.700 23 79'] });
 const SHOW9 = { italian: ['Quick and natural', 'r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R'], vienna: ['A quiet start, a loud attack', 'rnbqkb1r/pppp1ppp/5n2/4p3/4PP2/2N5/PPPP2PP/R1BQKBNR'], scotch: ['Open the centre at once', 'r1bqkbnr/pppp1ppp/2n5/8/3NP3/8/PPP2PPP/RNBQKB1R'], ruy: ['The classic, for life', 'r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R'], kingg: ['Wild and romantic', 'rnbqkbnr/pppp1ppp/8/8/4Pp2/5N2/PPPP2PP/RNBQKB1R'], answers: ['Sicilian, French and five more', 'rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR'], kia: ['One setup for everything', 'rnbq1rk1/ppp1bppp/4pn2/3p4/4P3/3P1NP1/PPPN1PBP/R1BQ1RK1'], london: ['Easy and solid', 'rnbqkb1r/ppp2ppp/4pn2/3p4/3P1B2/4PN2/PPP2PPP/RN1QKB1R'], queens: ['Win the centre', 'rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR'], scandi: ['Right in the middle, move one', 'rnb1kbnr/ppp1pppp/8/q7/8/2N5/PPPP1PPP/R1BQKBNR'], caro: ['Rock solid', 'rnbqkbnr/pp2pppp/2p5/3p4/3PP3/8/PPP2PPP/RNBQKBNR'], french: ['Stubborn, then it bites', 'rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/8/PPP2PPP/RNBQKBNR'], dragon: ['Both sides attack', 'rnbqk2r/pp2ppbp/3p1np1/8/3NP3/2N1B3/PPP2PPP/R2QKB1R'], kid: ['Go for the king', 'rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R'], qgd: ['Calm and classical', 'rnbqk2r/ppp1bppp/4pn2/3p2B1/2PP4/2N5/PP2PPPP/R2QKBNR'], dutch: ['Grab e4, play to win', 'rnbqkb1r/ppp3pp/4pn2/3p1p2/3P4/5NP1/PPP1PPBP/RNBQK2R'] };
@@ -2256,7 +2355,7 @@ function openLines(id) {
   const D = $('openD'), L = linesOf(id), o = L[0].o, go1 = L.find(x => !known9(x)); D.innerHTML = `<div class="ladT"><h2 id="openH">${o.name}</h2><button data-shut>Close</button></div><p class="note">${o.about}</p>${groups9(L).map(([t, moves, G]) => `<h3>${t}</h3>${moves ? `<p class="same9">${moves}</p>` : ''}<div class="lines9${G.length > 1 ? ' tree9' : ''}">${G.map(([x, at]) => lineRow(x, null, at, x === go1)).join('')}</div>`).join('')}`;
   if (!D.open) D.showModal(); D.scrollTop = 0; document.activeElement?.blur();
 }
-const steps9 = x => x.steps ||= (() => { R.setup(null, []); return [...x.l.m.matchAll(/([^\s{}]+)(?:\s*\{([^}]*)\})?/g)].map(t => { const m = R.legal().find(q => R.san(q) === t[1]), u = R.uci(m); R.make(m); return { s: t[1], u, why: t[2] || '' }; }); })(), turns9 = x => { const n = [...x.l.m.replace(/\{[^}]*\}/g, '').matchAll(/\S+/g)].length; return Math.ceil((n - x.side) / 2); };
+const moves9 = (text, before = []) => { R.setup(null, before); return [...text.matchAll(/([^\s{}]+)(?:\s*\{([^}]*)\})?/g)].map(t => { const m = R.legal().find(q => R.san(q) === t[1]), u = R.uci(m); R.make(m); return { s: t[1], u, why: t[2] || '' }; }); }, steps9 = x => x.steps ||= moves9(x.l.m), turns9 = x => { const n = [...x.l.m.replace(/\{[^}]*\}/g, '').matchAll(/\S+/g)].length; return Math.ceil((n - x.side) / 2); };
 $('learn').onclick = e => { const a = e.target.closest('[data-ln]')?.dataset.ln, o = e.target.closest('[data-op]')?.dataset.op; if (o) { knock(230, .2); return openLines(o); } if (a === 'due') { lesson(due9()[0], true); Q.due = 1; return; } if (a) { const x = ALL9.find(y => y.k === a); return lesson(x, known9(x)); } const t = e.target.closest('[data-shelf]')?.dataset.shelf; if (t) { Z.x.lt = +t; keep(); knock(230, .2); learn(); } };
 $('openD').onclick = e => { const D = $('openD'), a = e.target.closest('[data-ln]')?.dataset.ln; if (e.target === D || e.target.closest('[data-shut]')) return D.close(); if (!a) return; D.close(); const x = ALL9.find(y => y.k === a); lesson(x, known9(x)); };
 
@@ -2266,7 +2365,9 @@ function lesson(x, mem = false) {
   const q = Q; clearTimeout(nextT); Z.x.lo = x.o.id; keep(); view = 'puzzle'; for (const k of ['home', 'learn', 'battle', 'friends', 'trophies', 'stats', 'setup']) $(k).hidden = true; $('puzzle').hidden = false; $('nav').hidden = document.querySelector('main').hidden = true; scrollTo(0, 0); Q = q; sel = -1; hint = 0; cells.forEach(b => b._k = null); loadSet(Z.pcs); turn9();
 }
 function turn9() { // whose move is it in the line?
-  const q = Q, i = q.i; sel = -1; hint = 0; if (i >= q.st.length) return end9(); const my = i % 2 === q.me; q.state = my ? 'go' : 'wait'; if (my) q.help = 0; draw();
+  const q = Q, i = q.i; sel = -1; hint = 0; if (i >= q.st.length) return end9(); const my = i % 2 === q.me;
+  if (!q.mem && !q.main && !my) { const w = (WHAT9[q.x.k] || []).find(a => a[0] === i && !q.asked?.has(a)); if (w) { q.what = w; q.alt = moves9(w[1], q.p.m.slice(0, i)); q.state = 'ask'; draw(); return; } } 
+  q.state = my ? 'go' : 'wait'; if (my) q.help = 0; draw();
   if (!my) setTimeout(() => { if (Q !== q || q.i !== i || q.state !== 'wait') return; move(q.p.m[i], true); turn9(); }, i ? 620 : 750);
 }
 function play9(m, dropped) { // the learner's move
@@ -2274,8 +2375,15 @@ function play9(m, dropped) { // the learner's move
   q.slips++; q.help++; q.oops = s; q.state = 'wrong'; sel = -1; const n = q.moves.length; q.moves.push(u); E.make(m); sliding = dropped ? '' : u; sound.wrong(); draw(); if (!still()) $('board').parentNode.animate([0, -3, 2, -1, 0].map(x => ({ transform: `translateX(${x}px)` })), { duration: 320 });
   setTimeout(() => { if (Q !== q || q.state !== 'wrong') return; E.unmake(); q.moves.length = n; q.state = 'go'; draw(); }, 950);
 }
+function aside9() { // leave the line for a moment and play the other move
+  const q = Q; if (q.state !== 'ask') return; const at = q.i; q.main = { st: q.st, m: q.p.m, at, slips: q.slips }; q.st = [...q.st.slice(0, at), ...q.alt]; q.p.m = q.st.map(t => t.u); q.state = 'wait'; q.oops = ''; draw(); setTimeout(() => { if (Q === q && q.main && q.i === at && q.state === 'wait') { move(q.p.m[at], true); turn9(); } }, 350);
+}
+function back9() { // take the other moves back and go on with the line
+  const q = Q, m = q.main; if (!m) return; while (q.i > m.at) { E.unmake(); q.i--; } q.moves.length = m.at; q.st = m.st; q.p.m = m.m; q.slips = m.slips; q.main = null; skip9();
+}
+function skip9() { const q = Q; (q.asked ||= new Set()).add(q.what); q.what = null; q.oops = ''; turn9(); }
 function end9() {
-  const q = Q; q.state = 'done'; if (!q.mem) sound.win(); else {
+  const q = Q; if (q.main) { q.state = 'told'; sound.win(); return draw(); } q.state = 'done'; if (!q.mem) sound.win(); else {
     const r = Z.op[q.x.k] || { s: 0, d: 0, n: 0 }, was = linesOf(q.x.o.id).every(known9), s = q.slips > 2 ? 1 : q.slips ? Math.max(1, r.s) : Math.min(REST9.length, r.s + 1); Z.op[q.x.k] = { s, d: today() + REST9[s - 1], n: r.n + 1 }; keep(); q.whole = !was && linesOf(q.x.o.id).every(known9); q.whole ? sound.cup() : sound.win(); }
   draw();
 }
@@ -2284,21 +2392,24 @@ function point9(q) { // the arrow for the move to play
   $('arrows')?.remove(); $('board').insertAdjacentHTML('beforeend', `<svg id="arrows" viewBox="0 0 8 8" aria-hidden="true" opacity=".9"><path d="M${x1 + c * .3} ${y1 + v * .3}L${bx} ${by}" stroke="#b3323a" stroke-width=".19" stroke-linecap="round"/><path d="M${x2} ${y2}L${bx - v * .3} ${by + c * .3}L${bx + v * .3} ${by - c * .3}Z" fill="#b3323a"/></svg>`);
 }
 function lnCard(q, b) {
-  const x = q.x, i = q.i, t = q.st[i], last = q.st[i - 1], foe = q.me ? 'White' : 'Black', total = turns9(x), done = Math.floor((i + 1 - q.me) / 2); $('info').textContent = x.o.id === 'traps' ? x.l.name : x.o.name; const meta = `${x.l.name} · ${Math.min(total, done + (q.state === 'done' ? 0 : 1))} of ${total}`;
+  const x = q.x, i = q.i, t = q.st[i], last = q.st[i - 1], foe = q.me ? 'White' : 'Black', total = turns9(x), done = Math.floor((i + 1 - q.me) / 2); $('info').textContent = x.o.id === 'traps' ? x.l.name : x.o.name; const meta = q.main ? `What if ${q.alt[0].s}?` : `${x.l.name} · ${Math.min(total, done + (q.state === 'done' ? 0 : 1))} of ${total}`;
   if (q.state === 'done') {
     if (!q.mem) return ['happy', 'That is the line', `<p>${x.l.end}</p><p>Now play it from memory.</p>`, x.l.name, b('l:mem', 'From memory', 'go') + b('l:again', 'Once more')];
     const more = q.due && due9().length, n = more ? null : next9(), when = backIn9(Z.op[x.k].d).toLowerCase(), clean = !q.slips;
     return [q.whole ? 'wow' : clean ? 'star' : 'happy', q.whole ? `${x.o.name}: done!` : clean ? 'Perfect!' : 'Line learned', `<p>${q.whole ? 'You know every line of it. ' : ''}${x.l.end}</p>`, `${clean ? 'No slips' : `${q.slips} ${q.slips === 1 ? 'slip' : 'slips'}`}. It comes ${when}.`, (more ? b('l:due', `Next review`, 'go') : n ? b('l:next', 'Next line', 'go') : '') + b('l:again', 'Again') + (more || n ? '' : b('l:out', 'Done', 'go'))];
   }
+  if (q.state === 'ask') return ['think', `What if ${foe} plays ${q.alt[0].s}?`, `<p>In this line ${foe} plays ${t.s}. But they could also play <b>${q.alt[0].s}</b>. Do you know what to do then?</p>`, meta, b('l:what', 'Show me', 'go') + b('l:skip', 'Go on')];
+  if (q.state === 'told') return ['happy', 'Now you know', `<p>${q.what[2]}</p>`, `After ${q.alt[0].s}`, b('l:back', 'Back to the line', 'go')];
   if (q.state === 'wait') return ['idle', x.l.name, `<p>You play ${q.me ? 'Black' : 'White'}.</p>`, meta, ''];
   if (q.state === 'wrong') return ['sad', 'Not this one', `<p><b>${q.oops}</b> is not the move here.</p>`, meta, ''];
   const told = q.i && last ? `<p>${foe} played <b>${last.s}</b>.${last.why ? ` ${last.why}` : ''}</p>` : '';
+  if (q.main) return [q.oops ? 'think' : 'awake', `Play ${t.s}`, `${told}<p>${t.why}</p>`, meta, b('l:back', 'Back to the line')];
   if (!q.mem) return [q.oops ? 'think' : 'idle', `Play ${t.s}`, `${told}<p>${t.why}</p>`, meta, b('l:mem', 'I know this one')];
   if (q.help > 1) return ['think', `It is ${t.s}`, `<p>${t.why}</p>`, meta, b('l:walk', 'Walk me through it')];
   return [q.help ? 'think' : 'awake', q.help ? 'Think again' : 'Your move', q.help ? `<p>${t.why.replace(/\b(O-O(-O)?|[KQRBN]?[a-h]?[1-8]?x?[a-h][1-8](=[QRBN])?[+#]?)(?![\w-])/g, m => m === t.s ? 'this move' : m)}</p>` : told || '<p>What comes first?</p>', meta, b('l:hint', q.help ? 'Show me' : 'Hint') + b('l:walk', 'Walk me through it')];
 }
 function lnClick(a) {
-  const q = Q, x = q.x; if (a === 'l:mem') lesson(x, true); if (a === 'l:again') { const d = q.due; lesson(x, q.mem); Q.due = d; } if (a === 'l:walk') lesson(x, false); if (a === 'l:hint' && q.state === 'go') { q.help++; q.slips++; draw(); } if (a === 'l:next') { const n = next9(); n ? lesson(n) : go('learn'); } if (a === 'l:due') { lesson(due9()[0], true); Q.due = 1; } if (a === 'l:out') go('learn');
+  const q = Q, x = q.x; if (a === 'l:what') return aside9(); if (a === 'l:skip' && q.state === 'ask') return skip9(); if (a === 'l:back' && (q.state === 'told' || q.state === 'go')) return back9(); if (a === 'l:mem') lesson(x, true); if (a === 'l:again') { const d = q.due; lesson(x, q.mem); Q.due = d; } if (a === 'l:walk') lesson(x, false); if (a === 'l:hint' && q.state === 'go') { q.help++; q.slips++; draw(); } if (a === 'l:next') { const n = next9(); n ? lesson(n) : go('learn'); } if (a === 'l:due') { lesson(due9()[0], true); Q.due = 1; } if (a === 'l:out') go('learn');
 }
 document.querySelectorAll('.two9').forEach(d => d.onclick = e => { const b = e.target.closest('[data-v]'); if (b) go(b.dataset.v); });
 
