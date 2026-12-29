@@ -2,7 +2,7 @@
 (() => {
   const mine = Number(document.querySelector('meta[name=zv]')?.content) || 0, $ = i => document.getElementById(i); let newest = mine, going = false, lastLook = 0;
   const bar = document.createElement('div'); bar.id = 'upd'; bar.hidden = true; bar.setAttribute('role', 'status'); bar.innerHTML = '<span><b>New version ready</b></span><button data-upd="go">Update</button>'; document.body.append(bar); const place = () => { const home = document.querySelector('#gate[open]') || document.body; if (bar.parentNode !== home) home.append(bar); }; setInterval(() => { if (!bar.hidden) place(); }, 500);
-  const box = document.createElement('div'); box.innerHTML = `<h2>Updates</h2><p class="note" id="updT" role="status">You have version ${mine}.</p><button class="alt" data-upd="look">Check for updates</button>`; $('closet').after(box);
+  const box = document.createElement('div'); box.innerHTML = `<h2>Updates</h2><p class="note" id="updT" role="status">You have version ${mine}.</p><button class="alt" data-upd="look">Check for updates</button>`; (document.querySelector('[data-fold=closet]')?.parentNode || $('closet')).after(box);
   const say = t => { $('updT').textContent = t; };
   async function look() { // the version number lives in sw.js, which is always read fresh from the internet
     lastLook = Date.now(); const r = await fetch('sw.js?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok) throw 0; newest = Number(/zugzwang-(\d+)/.exec(await r.text())?.[1]) || mine; if (newest > mine) { place(); bar.hidden = false; say('A new version is ready.'); box.querySelector('button').textContent = 'Update'; } return newest > mine;
