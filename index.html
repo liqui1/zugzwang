@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="En Pawssant">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/180.png">
-<meta name="zv" content="142">
+<meta name="zv" content="145">
 <style id="updS">#upd{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top,0px));transform:translateX(-50%);width:min(calc(100% - 20px),400px);background:#e8b04a;color:#23140a;border-radius:18px;padding:8px 8px 8px 16px;display:flex;gap:10px;align-items:center;justify-content:space-between;z-index:9;line-height:1.2;box-shadow:0 10px 30px #0008}#upd[hidden]{display:none}#upd button{flex:none;min-height:44px;padding:0 18px;border-radius:13px;font-weight:700;background:#23140a;color:#fff3df}body:has(#puzzle:not([hidden])) #upd{display:none}</style>
 <link rel="icon" href="icons/192.png">
 <style>
@@ -142,6 +142,16 @@ main{max-width:1000px;margin:auto;padding:calc(18px + env(safe-area-inset-top,0p
 .mini9{display:grid;grid-template-columns:repeat(8,1fr);aspect-ratio:1;border-radius:11px;overflow:hidden;background:var(--l) 0 0/100% 100%}.mini9 i{display:block;aspect-ratio:1;min-width:0}.mini9:not(.on) .d{background:var(--d)}.mini9 .pc{width:100%;height:100%;background-size:100% 100%}
 .bits9{display:flex;gap:4px;margin-top:9px}.bits9 i{height:8px;flex:0 1 32px;border-radius:5px;background:color-mix(in srgb,var(--ink) 16%,transparent)}.bits9 .y{background:var(--acc)}
 .done9{width:30px;fill:var(--go);stroke:var(--goi);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.done9 circle{stroke:none}
+/* the two labels on the river are small raised tiles, in line with the buttons; the daily puzzle is a tile like the others */
+html body :is(#count,#wearB){position:absolute;top:44px;width:auto;min-width:0;min-height:50px;padding:6px 14px 7px;border-radius:15px;display:grid;align-content:center;gap:2px;isolation:auto;background:var(--tile2);color:var(--ink);font:15px/1.15 Body,sans-serif;box-shadow:inset 0 1px 0 #ffffff1f,0 5px 0 var(--tile2u),0 10px 14px #0006;transition:transform .14s,box-shadow .14s}
+html body #count{left:18px;text-align:left}html body #wearB{right:18px;text-align:right}html body #wearB::before{content:none}
+html body :is(#count,#wearB) b{font:400 19px/1.05 Title,"Century Gothic",Futura,sans-serif;color:var(--ink)}html body :is(#count,#wearB) span{color:var(--soft2);opacity:1}
+html body :is(#count,#wearB):active{transform:translateY(4px);box-shadow:inset 0 1px 0 #ffffff1f,0 1px 0 var(--tile2u),0 3px 6px #0006}
+[data-look=day] body :is(#count,#wearB){box-shadow:inset 0 0 0 1.5px #e3cfa6,0 5px 0 var(--tile2u),0 10px 14px #7a4a2033}
+@media(max-width:350px){html body :is(#count,#wearB){padding:6px 10px 7px}html body :is(#count,#wearB) b{font-size:16.5px}}
+@media(min-width:800px){html body #path{-webkit-mask-image:none;mask-image:none}html body #path>:is(#deep,#flat,.melt){-webkit-mask-image:var(--f),linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000);mask-image:var(--f),linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000);-webkit-mask-composite:source-in;mask-composite:intersect}html body #count{left:0}html body #wearB{right:0}}
+html body .menu .dayB{background:var(--tile2);box-shadow:inset 0 1px 0 #ffffff1f,0 6px 0 var(--tile2u),0 12px 16px #0004}html body .menu .dayB:active{box-shadow:inset 0 1px 0 #ffffff1f,0 2px 0 var(--tile2u),0 4px 8px #0004}
+[data-look=day] body .menu .dayB{background:var(--tile2);box-shadow:inset 0 0 0 1.5px #e3cfa6,0 6px 0 var(--tile2u),0 12px 16px #7a4a2022}
 /* windows stay clear of the clock at the top of the phone, and Close stays in sight while you scroll */
 html body :is(#openD,#ladder,#worldsD,#worldD,#warmD,#dayD){max-height:calc(100vh - 2*max(min(84px,10vh),env(safe-area-inset-top,0px) + 12px));max-height:calc(100dvh - 2*max(min(84px,10dvh),env(safe-area-inset-top,0px) + 12px))}
 html body :is(#openD,#ladder,#worldsD){padding-top:0}html body :is(#openD,#ladder,#worldsD) .ladT{position:sticky;top:0;z-index:3;margin:0 -18px;padding:18px 18px 10px;background:var(--bg)}
@@ -758,7 +768,8 @@ function wear() { // the picker under the river
   $('wear').querySelectorAll('[data-me]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.me === Z.me)); $('wear').querySelectorAll('[data-hue]').forEach(b => b.setAttribute('aria-pressed', b.dataset.hue === Z.hue)); $('wear').style.setProperty('--me', HUES[Z.hue][1]); $('wear').style.setProperty('--tile', ['ivory', 'gold', 'silver', 'rose'].includes(Z.hue) ? '#5f3a25' : '#ecd2a6');
   $('meNote').textContent = Z.me ? `Always a ${NAMES[Z.me]}, whatever your rank.` : `Follows your rank. ${RANKS[rankOf(Z.r)][0]} is a ${NAMES[meNow()]}.`; 
 }
-function wearing(on) { $('wear').hidden = !on; $('wearB').setAttribute('aria-expanded', on); $('wearB').textContent = on ? 'Done' : 'Your piece'; if (on) wear(); }
+function wearing(on) { $('wear').hidden = !on; $('wearB').setAttribute('aria-expanded', on); mine9(); if (on) wear(); }
+function mine9() { const n = NAMES[meNow()]; $('wearB').innerHTML = `<b>${$('wear').hidden ? 'Your piece' : 'Done'}</b><span>${n[0].toUpperCase() + n.slice(1)}</span>`; }
 $('meRow').innerHTML = `<button data-me="0" class="auto">My<br>rank</button>` + [1, 2, 3, 4, 5, 6].map(k => `<button data-me="${k}" aria-label="${NAMES[k]}">${pic(k)}</button>`).join('');
 $('hueRow').innerHTML = Object.entries(HUES).map(([k, [n, c]]) => `<button data-hue="${k}"><i style="background:${c}"></i>${n}</button>`).join('');
 $('wearB').onclick = () => wearing($('wear').hidden);
@@ -773,7 +784,7 @@ function path(rank) {
   // boats and lilies float in the bends
   for (let t = Math.floor(n / 4) - 3; t <= n / 4 + 5; t++) { const right = t % 2 === 0, s = t * 4 - 1.1, l = right ? 5.35 : -1.5; out.push([s + 1.2, SCENE[((t % 3) + 3) % 3 ? 1 : 0]((s + l) / 2, (s - l) / 2)]); }
   out.sort((a, b) => b[0] - a[0]);
-  $('count').innerHTML = chip9(); deep(n, meNow() - 1, day, HUES[Z.hue], { ...whereNow(), who: Z.pond.filter(k => POND.some(p => p[0] === k)), koi: ['orange', 'spot', ...(guest ? [guest] : [])] });
+  $('count').innerHTML = chip9(); mine9(); deep(n, meNow() - 1, day, HUES[Z.hue], { ...whereNow(), who: Z.pond.filter(k => POND.some(p => p[0] === k)), koi: ['orange', 'spot', ...(guest ? [guest] : [])] });
   if (P3) { walked = n; return; }
   $('flat').innerHTML = `<svg viewBox="${-w / 2 + 68} ${-cy - h * .66} ${w} ${h}" aria-hidden="true"><defs><pattern id="fl" width="160" height="60" patternUnits="userSpaceOnUse"><path d="M0 0H160V60H0Z" fill="${C[0]}"/><path d="M10 16q18 -7 36 0t36 0M90 46q16 -6 32 0t32 0" fill="none" stroke="${C[1]}" stroke-width="5" stroke-linecap="round"/></pattern></defs><path d="M${-w} ${-cy - h * 2}h${w * 2.5}v${h * 4}h${-w * 2.5}Z" fill="url(#fl)"/>${out.map(o => o[1]).join('')}</svg>${Z.hue === 'ivory' || Z.hue === 'ebony' ? art(meNow() + (Z.hue === 'ebony' ? 8 : 0)) : `<i class="pc"><b style="color:${HUES[Z.hue][1]}">${pic(meNow())}</b></i>`}`;
   const el = $('path').querySelector('.pc'), H = $('path').clientHeight, sc = H / h, x = ((cu - cv) * X - 68) * sc, y = (h * .66 - Y - 13) * sc, z = 58 * Math.max(1, sc); el.style.cssText = `width:${z}px;left:calc(50% + ${x - z / 2}px);top:${y - z * .88}px`;
