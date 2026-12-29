@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="En Pawssant">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/180.png">
-<meta name="zv" content="110">
+<meta name="zv" content="111">
 <style id="updS">#upd{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top,0px));transform:translateX(-50%);width:min(calc(100% - 20px),400px);background:#e8b04a;color:#23140a;border-radius:18px;padding:8px 8px 8px 16px;display:flex;gap:10px;align-items:center;justify-content:space-between;z-index:9;line-height:1.2;box-shadow:0 10px 30px #0008}#upd[hidden]{display:none}#upd button{flex:none;min-height:44px;padding:0 18px;border-radius:13px;font-weight:700;background:#23140a;color:#fff3df}body:has(#puzzle:not([hidden])) #upd{display:none}</style>
 <link rel="icon" href="icons/192.png">
 <style>
@@ -135,7 +135,7 @@ main{max-width:1000px;margin:auto;padding:calc(18px + env(safe-area-inset-top,0p
 .open9 .go9{width:10px;height:10px;border:solid var(--soft);border-width:3px 3px 0 0;transform:rotate(45deg);margin-right:5px;border-radius:2px}
 .rev9{display:grid;grid-template-columns:50px minmax(0,1fr);gap:14px;align-items:center;width:100%;margin-top:18px;padding:9px 14px 9px 11px;border-radius:20px;text-align:left;color:var(--ink);background:var(--pan);box-shadow:inset 0 0 0 2px var(--acc)}.rev9 b{display:block;font:400 22px/1.1 Title,"Century Gothic",Futura,sans-serif}.rev9 small{display:block;color:var(--soft);font-size:16px;line-height:1.25;margin-top:2px}.rev9 .cal b{font:700 23px/1 Body,sans-serif}
 #openD{border:0;margin:auto;background:var(--bg);color:var(--ink);border-radius:26px;padding:20px 18px 18px;width:min(calc(100% - 28px),480px);max-height:calc(100dvh - 40px);overflow:auto;box-shadow:0 0 0 1.5px var(--rule),0 24px 60px #000a}#openD::backdrop{background:#0b0705d0}#openD .ladT{position:static}
-.lines9{display:grid;gap:9px;margin-top:16px}.lines9 button{display:grid;grid-template-columns:32px minmax(0,1fr);gap:13px;align-items:center;width:100%;min-height:66px;padding:9px 14px;border-radius:18px;background:var(--pan);color:var(--ink);text-align:left}.lines9 i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--acc);font:400 17px/1 Title,"Century Gothic",Futura,sans-serif}.lines9 b{display:block;font-size:18px;line-height:1.2}.lines9 small{display:block;color:var(--soft);font-size:16px;line-height:1.25;margin-top:1px}
+.tab9{margin-top:22px}#learn .lines9{margin-top:0}.lines9{display:grid;gap:9px;margin-top:16px}.lines9 button{display:grid;grid-template-columns:32px minmax(0,1fr);gap:13px;align-items:center;width:100%;min-height:66px;padding:9px 14px;border-radius:18px;background:var(--pan);color:var(--ink);text-align:left}.lines9 i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--acc);font:400 17px/1 Title,"Century Gothic",Futura,sans-serif}.lines9 b{display:block;font-size:18px;line-height:1.2}.lines9 small{display:block;color:var(--soft);font-size:16px;line-height:1.25;margin-top:1px}
 .mini9{display:grid;grid-template-columns:repeat(8,1fr);aspect-ratio:1;border-radius:11px;overflow:hidden;background:var(--l) 0 0/100% 100%}.mini9 i{display:block;aspect-ratio:1;min-width:0}.mini9:not(.on) .d{background:var(--d)}.mini9 .pc{width:100%;height:100%;background-size:100% 100%}
 .bits9{display:flex;gap:4px;margin-top:9px}.bits9 i{height:8px;flex:0 1 32px;border-radius:5px;background:color-mix(in srgb,var(--ink) 16%,transparent)}.bits9 .y{background:var(--acc)}
 .done9{width:30px;fill:var(--go);stroke:var(--goi);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.done9 circle{stroke:none}
@@ -1199,7 +1199,28 @@ O-O {King safe before anything opens up.} O-O
 Re1 {Protect e4, so your knight and bishop are free.} d6
 c3 {Blunt Black's g7 bishop and prepare d4.} Rb8
 d4 {You played quietly, and now you take the whole centre in one go.} cxd4
-cxd4 {Two pawns side by side on d4 and e4. That is what you were building for.}` }] },
+cxd4 {Two pawns side by side on d4 and e4. That is what you were building for.}` },
+  { id: 'mirror', name: 'Against a King\'s Indian setup', end: 'Play b3, Ba3 or Nc4 and take your time. Both sides have the same setup, and you are a move ahead.',
+    m: `Nf3 {A flexible start.} Nf6
+g3 {Prepare the bishop.} g6
+Bg2 {The long diagonal.} Bg7
+O-O {King safe.} O-O
+d3 {Prepare e4.} d6
+e4 {Take your share of the centre.} e5
+c3 {Blunt the g7 bishop and think about d4.} Nc6
+Nbd2 {Develop. This knight can go to c4.} a5
+a4 {Stop the pawn and keep c4 for your knight.} h6
+Re1 {Support e4, so d4 becomes possible.}` },
+  { id: 'caro', name: 'Against the Caro-Kann', end: 'Black has the centre and you have a safe king. Pick at it with b4 or d4 at the right moment.',
+    m: `e4 {Take the centre.} c6
+d3 {Skip the main lines and support e4.} d5
+Nd2 {Guard e4 and keep the queens on.} e5
+Ngf3 {Attack e5.} Bd6
+g3 {Prepare the bishop.} Nf6
+Bg2 {Your usual setup.} O-O
+O-O {King safe.} Re8
+Re1 {Protect e4.} Nbd7
+c3 {Take d4 away from Black and prepare to hit back.}` }] },
 
 { id: 'kid', name: "King's Indian Defence", side: 1, tag: 'Black against d4',
   about: 'Let White have the centre, then hit it. You get a clear plan and a real attack on the king, which is why attackers love it.',
@@ -1248,7 +1269,27 @@ Nbd7 {Support ...e5. Here the knight is better on d7 than c6.} Nc3
 e5 {Your usual strike at the centre.} e4
 exd4 {Open the long diagonal for your g7 bishop.} Nxd4
 Re8 {Lean on e4, which now needs constant protection.} h3
-Nc5 {Attack e4 again. Every piece you have is active.}` }] },
+Nc5 {Attack e4 again. Every piece you have is active.}` },
+  { id: 'four-pawns', name: 'The Four Pawns Attack', end: 'White\'s centre is broken. Put a rook on e8 and press on e4.',
+    m: `d4 Nf6 {Stop e4 and stay flexible.} c4
+g6 {Prepare the bishop for g7.} Nc3
+Bg7 {Aim at the centre.} e4
+d6 {Hold back e5.} f4 {White takes everything. It looks scary, but it is hard to hold.}
+O-O {King first.} Nf3
+c5 {Strike before White is ready. Not ...e5 this time.} d5
+e6 {Pull the centre apart.} Be2
+exd5 {Open the e-file.} cxd5
+Bg4 {Swap this bishop for the knight that guards e5.} O-O
+Nbd7 {Everything points at e5 and e4.}` },
+  { id: 'london', name: 'Against the London', end: 'Your ...e5 push gains time on the bishop. From here you can go for the king with ...f5.',
+    m: `d4 Nf6 {Stay flexible.} Bf4
+g6 {Prepare the bishop for g7.} Nf3
+Bg7 {The long diagonal.} e3
+d6 {Take e5 away from White's knight.} h3
+O-O {King safe.} Be2
+Nbd7 {Support ...e5.} O-O
+Qe8 {Put the queen behind the e-pawn.} c3
+e5 {Here it is, hitting the bishop on f4.}` }] },
 
 { id: 'italian', name: 'Italian Game', side: 0, tag: 'White with e4',
   about: 'Natural developing moves aimed at f7. It works at every level, and you can play it slow or sharp.',
@@ -1288,7 +1329,36 @@ Bb5+ {Save the bishop with check.} c6
 dxc6 {Win a second pawn for the moment.} bxc6
 Bd3 {The modern retreat. It looks odd, but it guards e4 and leaves e2 free.} Nd5
 Nf3 {Go back before ...h6 kicks you. You have done your job on g5.} Bd6
-O-O {King safe and still a pawn up.}` }] },
+O-O {King safe and still a pawn up.}` },
+  { id: 'h6', name: 'When Black plays ...h6', end: 'You have the freer game. Swap on c6 and use your extra moves before Black catches up.',
+    m: `e4 {Take the centre.} e5
+Nf3 {Attack e5.} Nc6
+Bc4 {Aim at f7.} h6 {A wasted move. Black is afraid of Ng5.}
+O-O {Castle. You are ahead already.} Nf6
+d4 {Open the centre while you are ahead.} exd4
+e5 {Chase the knight.} d5
+Bb5 {Step aside with a pin.} Ne4
+Nxd4 {Take back and press on c6.}` },
+  { id: 'be7', name: 'When Black plays ...Be7', end: 'A slow, healthy game. The knight goes to f1 and g3, and c3 with d4 comes later.',
+    m: `e4 {Take the centre.} e5
+Nf3 {Attack e5.} Nc6
+Bc4 {Aim at f7.} Nf6
+d3 {Guard e4.} Be7 {Safe and modest.}
+O-O {King safe.} O-O
+Re1 {Support e4.} d6
+a4 {Take space and give your bishop a way back.} Be6
+Nbd2 {If Black swaps bishops, your knight lands well.}` },
+  { id: 'nxe4', name: 'When Black takes on e4', end: 'You are a pawn down, but your pieces are flying and Black\'s king is in the middle. Trade on e6 and keep attacking.',
+    m: `e4 {Take the centre.} e5
+Nf3 {Attack e5.} Nc6
+Bc4 {Aim at f7.} Nf6
+d4 {Blow the centre open.} exd4
+O-O {Castle first. Development matters more than the pawn.} Nxe4 {Greedy.}
+Re1 {Pin the knight.} d5
+Bxd5 {A lovely shot. The queen has to come out.} Qxd5
+Nc3 {The point. If the d-pawn takes you, your queen takes on d5.} Qa5
+Nxe4 {You have your piece back.} Be6
+Neg5 {Go straight for e6.}` }] },
 
 { id: 'london', name: 'London System', side: 0, tag: 'White, a system',
   about: 'The easy one. Pawns on d4, e3 and c3, bishop outside on f4, and the same few moves nearly every game.',
@@ -1322,7 +1392,32 @@ Nf3 {Control e5, since Black wants to push there.} O-O
 Be2 {Against ...g6 the bishop is better here. On d3 it would bite on a solid wall.} d6
 h3 {Make a hiding place on h2, so ...Nh5 can't win your bishop.} c5
 c3 {Back up d4 and blunt the g7 bishop.} Nc6
-O-O {King safe, no weaknesses, easy game.}` }] },
+O-O {King safe, no weaknesses, easy game.}` },
+  { id: 'mirror', name: 'When Black copies you', end: 'Push b4 and b5. Your queenside pawns are fast, and the a-file is yours.',
+    m: `d4 {Take the centre.} d5
+Bf4 {The London bishop.} Bf5 {Copying you. It has a weak spot.}
+e3 {Support d4.} e6
+c4 {Not c3 this time. With the bishop gone, b7 is weak, so open things up.} c6
+Nc3 {Pressure d5.} Nf6
+Qb3 {Hit b7.} Qb6
+c5 {Push past and gain space.} Qxb3
+axb3 {Your rook has an open file. The pawns can roll.}` },
+  { id: 'bd6', name: 'When Black plays ...Bd6', end: 'Support the knight with f4 and swing your queen to the kingside.',
+    m: `d4 {Take the centre.} d5
+Bf4 {The London bishop.} e6
+e3 {Support d4.} Bd6 {Black challenges your bishop.}
+Bg3 {Let Black take. hxg3 would open your h-file.} Nf6
+Nf3 {Develop and look at e5.} O-O
+Bd3 {Point at h7.} c5
+c3 {Your usual triangle.} Nc6
+Nbd2 {Finish developing.} b6
+Ne5 {Plant the knight. Now your attack starts.}` },
+  { id: 'b2', name: 'The b2 surprise', end: 'You are a pawn down, but the black queen is in danger and Nc7+ is a real threat. Play fast and keep attacking.',
+    m: `d4 {Take the centre.} Nf6
+Bf4 {The London bishop.} c5
+e3 {Support d4.} Qb6 {Black goes for b2.}
+Nc3 {Ignore it! If the queen takes, you attack.} Qxb2
+Nb5 {Threaten Nc7+ and close in on the queen.}` }] },
 
 { id: 'caro', name: 'Caro-Kann Defence', side: 1, tag: 'Black against e4',
   about: 'Solid and simple. You challenge the centre with ...d5, and unlike in the French your light-squared bishop gets out.',
@@ -1370,7 +1465,24 @@ e6 {Hold d5 firmly. This time the bishop can wait.} Nf3
 Bb4 {Pin the knight and prepare to castle.} cxd5
 Nxd5 {Retake with the knight, which blocks the d4 pawn.} Bd2
 Nc6 {Develop and put pressure on d4.} Bd3
-O-O {King safe, and d4 will be a long-term target.}` }] },
+O-O {King safe, and d4 will be a long-term target.}` },
+  { id: 'fantasy', name: 'When White plays f3', end: 'White\'s king is a little drafty. Play ...b5 and keep hitting d4.',
+    m: `e4 c6 {Prepare ...d5.} d4
+d5 {Challenge the centre.} f3 {The Fantasy variation. White wants to take back with a pawn.}
+e6 {Don't take. White's own knight just lost its best square.} Nc3
+Nf6 {Hit e4 again.} e5
+Nfd7 {Drop back, ready for ...c5.} f4
+c5 {Hit the bottom of the chain.} Nf3
+Nc6 {Another attacker on d4.} Be3
+a6 {Prepare ...b5 and more space on the queenside.}` },
+  { id: 'two-knights', name: 'When White plays both knights', end: 'You are solid with no weaknesses. Play ...Be7 or ...Bd6, castle, and wait for your chance.',
+    m: `e4 c6 {Prepare ...d5.} Nf3
+d5 {Challenge the centre.} Nc3
+Bg4 {Pin the knight before you play ...e6.} h3
+Bxf3 {Take. Your pawns belong on light squares, so this bishop is easy to give up.} Qxf3
+Nf6 {Develop and hit e4.} d3
+e6 {Solid.} Bd2
+Nbd7 {Finish developing.}` }] },
 
 { id: 'scandi', name: 'Scandinavian Defence', side: 1, tag: 'Black against e4',
   about: 'Hit the e4 pawn on move one. White has to answer your question, you know where every piece goes, and there is very little to memorise.',
@@ -1415,7 +1527,525 @@ Qf5 {Step aside but stay active.} Be3
 Bxf3 {Take the defender of d4.} Bxf3
 Nxd4 {It looks like it loses a piece, but there is a point.} Bxd4
 Qe6+ {A check from nowhere. Both of White's bishops stay in the air.} Be2
-Qe4 {Hits the bishop on d4 and the pawn on g2. You win the piece back.}` }] },
+Qe4 {Hits the bishop on d4 and the pawn on g2. You win the piece back.}` },
+  { id: 'nc3', name: 'When White plays Nc3', end: 'Quick development and an open e-file. Bring the bishop to f5 or g4 and play on the kingside.',
+    m: `e4 d5 {Challenge the centre at once.} Nc3 {White protects e4 instead of taking.}
+dxe4 {Take it. White gets no time on your queen now.} Nxe4
+Nf6 {Offer a swap.} Nxf6+
+exf6 {Take this way. It opens lines and you castle in two moves.} d4
+Bd6 {An active square.} Bc4
+O-O {King safe.} Ne2
+Re8 {Take the open file.}` },
+  { id: 'castle', name: 'When White castles fast', end: 'Your structure is solid and your queen is safe on c7. Play ...Nbd7 and castle on either side.',
+    m: `e4 d5 {Challenge the centre at once.} exd5
+Qxd5 {Take back.} Nc3
+Qa5 {The usual safe square.} Nf3
+Nf6 {Develop.} Bc4
+c6 {Give your queen a way home.} O-O
+Bg4 {Pin the knight, since White has not played h3.} h3
+Bh5 {Keep the pin.} d3
+e6 {Solid.} Bd2 {Careful: the knight on c3 is about to jump.}
+Qc7 {Home before anything happens.}` }] },
+
+{ id: 'scotch', name: 'Scotch Game', side: 0, tag: 'White with e4',
+  about: 'Open the centre on move three and get your pieces out fast. There is less to remember than in most e4 openings.',
+  lines: [
+  { id: 'nf6', name: 'When Black plays ...Nf6', end: 'Black\'s pawns are doubled and the pieces stand awkwardly. Bring out your bishops, castle, and aim at those pawns.',
+    m: `e4 {Take the centre.} e5
+Nf3 {Attack e5.} Nc6
+d4 {Open the centre right away. That is the whole idea of the Scotch.} exd4
+Nxd4 {Your knight stands proudly in the middle.} Nf6 {Black hits e4.}
+Nxc6 {Swap first. It drags a pawn to c6 and makes your next move stronger.} bxc6
+e5 {Chase the knight with the pawn.} Qe7 {Black attacks e5 so you have to be careful.}
+Qe2 {Protect e5, and the knight is still attacked.} Nd5
+c4 {Chase it again. Every move gains time.} Nb6
+Nc3 {Develop towards the centre.} Qe6
+Qe4 {A strong square, and your f1 bishop can finally come out.}` },
+  { id: 'bc5', name: 'When Black plays ...Bc5', end: 'You have more of the centre. Kick the knight with f4 when it is safe, and finish developing.',
+    m: `e4 {Take the centre.} e5
+Nf3 {Attack e5.} Nc6
+d4 {Open the centre.} exd4
+Nxd4 {Take back.} Bc5 {Black attacks your knight.}
+Be3 {Protect it, and now Nxc6 would leave the bishop on c5 hanging.} Qf6 {A third attacker on d4.}
+c3 {A second defender. Everything holds.} Nge7
+Bc4 {Aim at f7.} Ne5
+Be2 {Step back and keep your bishop. That knight can be kicked with f4 later.} Qg6 {The queen eyes e4 and g2.}
+O-O {Castle and ignore the threat. If the queen takes on e4, your pieces come out with gain of time.}` },
+  { id: 'qh4', name: 'When Black plays ...Qh4', end: 'You are a pawn down, but the black king can never castle. Open lines and go after it.',
+    m: `e4 {Take the centre.} e5
+Nf3 {Attack e5.} Nc6
+d4 {Open the centre.} exd4
+Nxd4 {Take back.} Qh4 {Greedy. The queen goes hunting for the e4 pawn.}
+Nc3 {Develop and let it come.} Bb4
+Be2 {Keep developing. You are happy to give the pawn away.} Qxe4
+Nb5 {Here is the point. You threaten c7, and the queen is far from home.} Bxc3+
+bxc3 {Take back.} Kd8 {The only good way to guard c7, but the king is stuck in the middle now.}
+O-O {Your king is safe and Black's is not. That is worth more than a pawn.}` },
+  { id: 'gambit', name: 'The Scotch Gambit', end: 'Black\'s pawns are weak and you have a comfortable game. Play f3 to chase the knight, then use the open lines.',
+    m: `e4 {Take the centre.} e5
+Nf3 {Attack e5.} Nc6
+d4 {Open the centre.} exd4
+Bc4 {Don't take back yet. Get the bishop out and look at f7.} Nf6
+e5 {Push while the knight is there to be hit.} d5 {The right reply. Black hits back at your bishop.}
+Bb5 {Step aside and pin the knight.} Ne4
+Nxd4 {Now take the pawn back, with pressure on c6.} Bd7
+Bxc6 {Swap before Black gets comfortable.} bxc6
+O-O {King safe. You have the better pawns.}` }] },
+
+{ id: 'vienna', name: 'Vienna Game', side: 0, tag: 'White with e4',
+  about: 'A calm knight move that hides a quick attack. Many players online have never studied it.',
+  lines: [
+  { id: 'gambit', name: 'The Vienna Gambit', end: 'Your rook looks down the open f-file. Bring the c1 bishop out and aim everything at the black king.',
+    m: `e4 {Take the centre.} e5
+Nc3 {Guard e4 first, so your f-pawn is free to run.} Nf6
+f4 {The gambit. You strike at e5 with e4 already protected.} d5 {The only good answer.}
+fxe5 {Take.} Nxe4
+Nf3 {Develop and stop ...Qh4+.} Be7
+d4 {Build a big centre.} O-O
+Bd3 {Hit the strong knight on e4 and point at h7.} f5
+exf6 {Take in passing, before that knight settles for good.} Nxf6
+O-O {King safe, and your rook is already on an open file.}` },
+  { id: 'takes', name: 'When Black takes on f4', end: 'Take f4 with your bishop next and castle long. Black has hardly any pieces out.',
+    m: `e4 {Take the centre.} e5
+Nc3 {Guard e4.} Nf6
+f4 {The gambit.} exf4 {The most common reply online, and a mistake.}
+e5 {Chase the knight. It has no good square.} Ng8 {All the way home again.}
+Nf3 {Develop and stop ...Qh4+.} d6
+d4 {Take the whole centre.} dxe5
+Qe2 {Don't rush to take back. The queen faces the king, so that pawn is pinned.} Be7
+Qxe5 {Collect it. The f4 pawn will fall next.}` },
+  { id: 'nc6', name: 'When Black plays ...Nc6', end: 'Your queen is safe and active. Bg5 or h3 comes next, and you can castle on either side.',
+    m: `e4 {Take the centre.} e5
+Nc3 {Guard e4.} Nc6
+Bc4 {Aim at f7.} Bc5
+Qg4 {A surprise. The queen hits g7 at once.} g6 {The safest answer, but it leaves holes around the king.}
+Qf3 {Now you threaten mate on f7.} Nf6
+Nge2 {Develop here so the f-file stays open for your queen.} d6
+d3 {Let the c1 bishop out. Bg5 is coming.} Bg4
+Qg3 {Step away and keep an eye on the kingside.}` },
+  { id: 'monster', name: 'The Frankenstein Dracula', end: 'You are a rook up, but Black gets ...b6, ...Bb7 and a real attack for it. The computer calls it close to balanced, so get your pieces out fast.',
+    m: `e4 {Take the centre.} e5
+Nc3 {Guard e4.} Nf6
+Bc4 {Aim at f7.} Nxe4 {A trick: if you take back, ...d5 forks your pieces.}
+Qh5 {Don't take. Threaten mate on f7 instead.} Nd6 {The only good defence.}
+Bb3 {Keep the bishop. If you want a quiet game, take on e5 with check here.} Nc6
+Nb5 {Attack the knight that guards f7.} g6
+Qf3 {Still looking at f7.} f5
+Qd5 {Threaten mate again.} Qe7
+Nxc7+ {The fork you were playing for.} Kd8
+Nxa8 {A whole rook. Now hold on tight.}` }] },
+
+{ id: 'ruy', name: 'Ruy Lopez', side: 0, tag: 'White with e4',
+  about: 'The most famous opening of all. Slow pressure on e5 that lasts the whole game.',
+  lines: [
+  { id: 'closed', name: 'The main line', end: 'Bring the b1 knight round to f1 and g3, then play on the kingside. This is a long, rich game.',
+    m: `e4 {Take the centre.} e5
+Nf3 {Attack e5.} Nc6
+Bb5 {Put pressure on the knight that guards e5.} a6
+Ba4 {Keep the bishop and the pressure.} Nf6
+O-O {Castle. If Black takes on e4, your rook wins the pawn back.} Be7
+Re1 {Guard e4. Now you really do threaten to win e5.} b5
+Bb3 {Step back to a great diagonal.} d6
+c3 {Prepare d4 and give the bishop a home on c2.} O-O
+h3 {Stop ...Bg4 before you push d4.} Na5 {Black goes after your bishop.}
+Bc2 {Keep it. It will aim at the king later.} c5
+d4 {Here is the centre you have been building.}` },
+  { id: 'berlin', name: 'Against the Berlin', end: 'Take your time. The knight goes to f1 and g3, and d4 comes when everything is ready.',
+    m: `e4 {Take the centre.} e5
+Nf3 {Attack e5.} Nc6
+Bb5 {Pressure the knight.} Nf6 {The Berlin. Black hopes to swap queens early.}
+d3 {Guard e4 and keep the queens on.} Bc5
+c3 {Prepare d4.} O-O
+O-O {King safe.} d6
+Nbd2 {This knight is on its way to f1 and g3.} a6
+Ba4 {Keep the bishop.} Ba7
+h3 {Stop ...Bg4.}` },
+  { id: 'exchange', name: 'The Exchange', end: 'You have four pawns against three on the kingside, and Black\'s extra pawn on the other side is doubled. Swap pieces and win the endgame.',
+    m: `e4 {Take the centre.} e5
+Nf3 {Attack e5.} Nc6
+Bb5 {Pressure the knight.} a6
+Bxc6 {Give up the bishop to damage Black's pawns.} dxc6
+O-O {Now you really threaten e5.} f6
+d4 {Open the centre.} exd4
+Nxd4 {Take back.} c5
+Nb3 {Step back. A swap of queens suits you.} Qxd1
+Rxd1 {A simple endgame with a clear plan.}` },
+  { id: 'tarrasch', name: 'The Tarrasch trap', end: 'You are a clean pawn up. If Black takes back on e4, your rook on the e-file wins even more.',
+    m: `e4 {Take the centre.} e5
+Nf3 {Attack e5.} Nc6
+Bb5 {Pressure the knight.} d6
+d4 {Hit e5 again.} Bd7
+Nc3 {Develop and guard e4.} Nf6
+O-O {King safe.} Be7
+Re1 {It looks like a quiet move, but it sets the trap.} O-O {Natural, and it loses a pawn. Black had to take on d4.}
+Bxc6 {Start with this swap.} Bxc6
+dxe5 {Open the d-file.} dxe5
+Qxd8 {Swap queens, so nothing defends e5 any more.} Raxd8
+Nxe5 {And the pawn is yours.}` }] },
+
+{ id: 'kingg', name: 'King\'s Gambit', side: 0, tag: 'White with e4',
+  about: 'Give a pawn on move two and play for open lines. Not the soundest opening, but great fun.',
+  lines: [
+  { id: 'g5', name: 'When Black plays ...g5', end: 'Take on g3 with your h-pawn and the material is level. The queens are off, and your pieces are quicker.',
+    m: `e4 {Take the centre.} e5
+f4 {The gambit. You want the f-file and the centre.} exf4
+Nf3 {Stop ...Qh4+.} g5 {Black holds on to the pawn.}
+Nc3 {Develop and let the pawns come.} g4
+Ne5 {Jump forward and hit g4.} Qh4+
+g3 {Block, and offer even more.} fxg3
+Qxg4 {Swap queens. The attack on your king is over.} Qxg4
+Nxg4 {Your knight is active.} d5
+Ne3 {Save the knight and hit d5. hxg3 comes next.}` },
+  { id: 'd5', name: 'When Black plays ...d5', end: 'An even, open game. Finish with Bd3 or Bb5 and castle quickly.',
+    m: `e4 {Take the centre.} e5
+f4 {The gambit.} exf4
+Nf3 {Stop ...Qh4+.} d5 {The best defence. Black opens the centre.}
+exd5 {Take.} Nf6
+c4 {Hold on to the pawn for a moment.} c6
+d4 {Take the centre and look at f4.} Bb4+
+Nc3 {Block and develop.} cxd5
+Bxf4 {You have your pawn back and open lines.}` },
+  { id: 'declined', name: 'When Black says no', end: 'Take the bishop on c5. Without it, nothing stops you from castling.',
+    m: `e4 {Take the centre.} e5
+f4 {The gambit.} Bc5 {Careful: taking on e5 now loses to ...Qh4+.}
+Nf3 {Stop that check. Now you do threaten e5.} d6
+Nc3 {Develop.} Nf6
+Bc4 {Aim at f7.} Nc6
+d3 {Guard e4 and free your other bishop.} O-O
+Na4 {Go after the bishop on c5. It is the piece that keeps you from castling.}` },
+  { id: 'falkbeer', name: 'The Falkbeer', end: 'Castle long and pile up on e4. The black knight is pinned and in trouble.',
+    m: `e4 {Take the centre.} e5
+f4 {The gambit.} d5 {A counter-gambit.}
+exd5 {Take this pawn, not e5. Taking on e5 loses to ...Qh4+.} e4
+d3 {Break up the annoying pawn at once.} Nf6
+dxe4 {Take.} Nxe4
+Nf3 {Stop ...Qh4+.} Bc5 {Black looks at f2.}
+Qe2 {Pin the knight to its king.} Bf5
+Nc3 {Attack it again.} Qe7
+Be3 {Block the bishop on c5 and get ready to castle long.}` }] },
+
+{ id: 'answers', name: 'Everything else after e4', side: 0, tag: 'White with e4',
+  about: 'The Italian needs ...e5 and ...Nc6, but Black has seven other good replies. Here is one simple plan against each.',
+  lines: [
+  { id: 'sicilian', name: 'The Sicilian with ...Nf6', end: 'You have two bishops and an easy game. Castle and put a rook on the open file.',
+    m: `e4 {Take the centre.} c5 {The Sicilian, the most popular reply of all.}
+c3 {Prepare d4. This skips a mountain of theory.} Nf6
+e5 {Chase the knight.} Nd5
+d4 {Take the centre.} cxd4
+Nf3 {Develop first. The pawn will wait for you.} Nc6
+cxd4 {Now take it back.} d6
+Bc4 {Hit the knight on d5.} Nb6
+Bb5 {Pin the other knight.} dxe5
+Nxe5 {Take back and add pressure on c6.} Bd7
+Nxd7 {Win the bishop pair.} Qxd7
+Nc3 {Develop. You are ready to castle.}` },
+  { id: 'sicilian-d5', name: 'The Sicilian with ...d5', end: 'Your d-pawn stands alone but gives you space. Use the open c- and e-files for your rooks.',
+    m: `e4 {Take the centre.} c5
+c3 {Prepare d4.} d5 {The other main reply.}
+exd5 {Take.} Qxd5
+d4 {Grab the centre.} Nc6
+Nf3 {Develop and guard d4.} Bg4
+Be2 {Break the pin.} cxd4
+cxd4 {Now the c3 square is free for your knight.} e6
+h3 {Ask the bishop to decide.} Bh5
+Nc3 {Develop and gain time on the queen.} Qa5
+O-O {King safe, pieces free.}` },
+  { id: 'french', name: 'The French', end: 'Break with b3 to open the queenside, or build slowly on the kingside where you have more space.',
+    m: `e4 {Take the centre.} e6 {The French. Black will play ...d5 next.}
+d4 {Take the whole centre.} d5
+e5 {Gain space and shut in the bishop on c8.} c5
+c3 {Support d4.} Nc6
+Nf3 {Guard d4 again.} Qb6 {Black piles up on d4 and b2.}
+a3 {Get ready to play b4.} c4 {That stops b4, but your centre is safe now.}
+Nbd2 {Develop and prepare b3.} Na5
+Be2 {A simple, solid square.} Bd7
+O-O {King safe, with more space.}` },
+  { id: 'caro', name: 'The Caro-Kann', end: 'You have two bishops and a queen in the centre. Castle long and push on the kingside.',
+    m: `e4 {Take the centre.} c6 {The Caro-Kann.}
+Nf3 {Develop first. This avoids Black's favourite plans.} d5
+Nc3 {Guard e4.} Bg4
+h3 {Ask the bishop to decide.} Bxf3
+Qxf3 {Take back with the queen. You have the two bishops.} e6
+d4 {Take the centre.} Nf6
+Bd3 {Develop and guard e4.} dxe4
+Nxe4 {Take back.} Nxe4
+Qxe4 {Your queen rules the middle of the board.}` },
+  { id: 'scandi', name: 'The Scandinavian', end: 'Black\'s king has a broken shelter and nowhere good to go. Open the centre with Re1, Qe2 and d5.',
+    m: `e4 {Take the centre.} d5 {The Scandinavian.}
+exd5 {Take.} Qxd5
+Nc3 {Gain time on the queen.} Qa5
+d4 {Take the centre.} Nf6
+Nf3 {Develop.} Bf5
+Bc4 {Aim at e6 and f7.} e6
+Bd2 {A quiet move with a threat: when your knight jumps, the queen is attacked.} c6
+Nd5 {Jump! You attack the queen, and the knight can't simply be taken.} Qd8
+Nxf6+ {Break up the king's shelter.} gxf6
+O-O {King safe, and Black's isn't.}` },
+  { id: 'pirc', name: 'The Pirc', end: 'Same plan every time: Bh6 to swap the bishop, then g4, h4 and h5 at the king.',
+    m: `e4 {Take the centre.} d6 {The Pirc. Black waits and lets you build.}
+d4 {Take everything on offer.} Nf6
+Nc3 {Guard e4.} g6
+Be3 {Get ready for queen and bishop to work together.} Bg7
+Qd2 {Now Bh6 is in the air.} O-O
+O-O-O {Castle on the other side, so your kingside pawns can attack.} Nc6
+f3 {Secure e4 and prepare g4.} e5
+Nge2 {Hold d4.} exd4
+Nxd4 {Your knight is central and the attack is ready.}` },
+  { id: 'petrov', name: 'The Petrov', end: 'You have a little more space and the move. Put a rook on e1 and look at the knight on e4.',
+    m: `e4 {Take the centre.} e5
+Nf3 {Attack e5.} Nf6 {The Petrov. Black attacks e4 in return.}
+Nxe5 {Take the pawn.} d6 {The correct move. If Black takes on e4 at once, Qe2 wins material.}
+Nf3 {Go back home.} Nxe4
+d4 {Take the centre.} d5
+Bd3 {Challenge the knight on e4.} Nc6
+O-O {King safe.} Be7
+c4 {Hit d5, the pawn that holds the knight up.}` },
+  { id: 'philidor', name: 'The Philidor', end: 'Your king is on the queenside and Black\'s isn\'t. Push the g- and h-pawns when you can.',
+    m: `e4 {Take the centre.} e5
+Nf3 {Attack e5.} d6 {The Philidor. Solid, but it shuts in the f8 bishop.}
+d4 {Hit e5 again.} exd4
+Nxd4 {Take back in the centre.} Nf6
+Nc3 {Guard e4.} Be7
+Bf4 {An active square for the bishop.} O-O
+Qd2 {Clear the way to castle long.} d5
+O-O-O {Now your rook faces the queen on d8.}` }] },
+
+{ id: 'queens', name: 'Queen\'s Gambit', side: 0, tag: 'White with d4',
+  about: 'Offer a side pawn to win the centre. It is not a real gambit, because Black can hardly keep it.',
+  lines: [
+  { id: 'exchange', name: 'The Exchange', end: 'Play Rad1 and e4 when it is ready. That push is the whole plan.',
+    m: `d4 {Take the centre.} d5
+c4 {The Queen's Gambit. You want Black's centre pawn.} e6
+Nc3 {Add pressure on d5.} Nf6
+cxd5 {Swap now. It gives you an easy plan.} exd5
+Bg5 {Pin the knight that guards d5.} Be7
+e3 {Support d4 and free the other bishop.} c6
+Bd3 {Point at h7.} O-O
+Qc2 {Point the queen there as well.} Nbd7
+Nge2 {Here, not on f3, so your f-pawn can move.} Re8
+O-O {King safe.} Nf8 {Black guards h7.}
+f3 {Get ready for e4, the big push.}` },
+  { id: 'accepted', name: 'When Black takes', end: 'You are a move ahead. Whether the queens come off or not, your pieces get out first.',
+    m: `d4 {Take the centre.} d5
+c4 {Offer the pawn.} dxc4
+e3 {No hurry. Black can't really keep it.} Nf6
+Bxc4 {Take it back with development.} e6
+Nf3 {Develop.} c5
+O-O {King safe.} a6
+Bb3 {Step back before ...b5 hits you.} Nc6
+Nc3 {Everything comes out naturally.} Be7
+dxc5 {Swap here. If the queens come off too, you are ahead.}` },
+  { id: 'greedy', name: 'When Black holds on to it', end: 'You are a whole piece up. Bring your queen back safely and enjoy it.',
+    m: `d4 {Take the centre.} d5
+c4 {Offer the pawn.} dxc4
+e3 {You will win it back.} b5 {Greedy. Black tries to keep the pawn.}
+a4 {Hit the chain from the side.} c6
+axb5 {Open it up.} cxb5
+Qf3 {Attack the rook on a8. Nothing defends it well.} Nc6 {Black gives a knight to save the rook.}
+Qxc6+ {A free piece, with check.}` },
+  { id: 'slav', name: 'The Slav', end: 'Push e4 as soon as it works. If it goes through, you own the centre.',
+    m: `d4 {Take the centre.} d5
+c4 {Hit d5.} c6 {The Slav. Solid, and the c8 bishop stays free.}
+Nf3 {Develop and watch e5.} Nf6
+Nc3 {Add pressure on d5.} dxc4
+a4 {Stop ...b5, so you can win the pawn back.} Bf5 {Black stops e4.}
+e3 {Open the way for your bishop.} e6
+Bxc4 {Pawn back.} Bb4
+O-O {King safe.} O-O
+Qe2 {Support e4, your next goal.}` }] },
+
+{ id: 'dragon', name: 'Sicilian Dragon', side: 1, tag: 'Black against e4',
+  about: 'A sharp Sicilian with your bishop on g7, just like in the King\'s Indian. Both sides attack.',
+  lines: [
+  { id: 'yugoslav', name: 'When White castles long', end: 'Let White take the rook on f8 if they want. Your dark-squared bishop and the open b-file give you more than enough.',
+    m: `e4 c5 {Fight for d4 from the side.} Nf3
+d6 {Stop e5 and prepare ...Nf6.} d4
+cxd4 {Swap a side pawn for a centre pawn.} Nxd4
+Nf6 {Hit e4.} Nc3
+g6 {The Dragon. Your bishop is going to g7.} Be3
+Bg7 {The dragon breathes down the long diagonal.} f3
+O-O {King first.} Qd2
+Nc6 {Pressure d4.} O-O-O {White is coming for your king.}
+d5 {Hit the centre before the attack arrives. Remember this one.} exd5
+Nxd5 {Take back.} Nxc6
+bxc6 {The b-file opens right in front of the white king.} Bd4
+e5 {Refuse the swap of bishops with gain of time.} Bc5
+Be6 {Guard d5 and offer the rook. You keep the powerful bishop.}` },
+  { id: 'bc4', name: 'When White plays Bc4', end: 'Push ...b5 and ...b4 and open lines on the queenside. Whoever gets there first wins.',
+    m: `e4 c5 {Fight for d4.} Nf3
+d6 {Stop e5.} d4
+cxd4 {Swap.} Nxd4
+Nf6 {Hit e4.} Nc3
+g6 {Prepare the bishop.} Be3
+Bg7 {The long diagonal.} f3
+O-O {King first.} Qd2
+Nc6 {Pressure d4.} Bc4 {White stops ...d5.}
+Bd7 {Finish developing.} O-O-O
+Rb8 {A sneaky move. The rook supports ...b5.} Bb3
+Na5 {Attack the bishop and clear the way for the b-pawn.}` },
+  { id: 'be2', name: 'The quiet Be2', end: 'A calm game. Your knight goes to c4 and your rook to c8.',
+    m: `e4 c5 {Fight for d4.} Nf3
+d6 {Stop e5.} d4
+cxd4 {Swap.} Nxd4
+Nf6 {Hit e4.} Nc3
+g6 {Prepare the bishop.} Be2 {White plays it safe.}
+Bg7 {The long diagonal.} O-O
+O-O {King safe.} Be3
+Nc6 {Pressure d4.} Nb3 {White steps away from ...d5.}
+Be6 {Develop and look at c4.} f4
+Na5 {Head for c4, a great square.}` },
+  { id: 'alapin', name: 'When White plays c3', end: 'You are comfortable. Swap a few pieces and aim at the lonely d4 pawn.',
+    m: `e4 c5 {Fight for d4.} c3 {White wants two pawns in the centre.}
+Nf6 {Hit e4 at once, before c3 helps.} e5
+Nd5 {Step to the middle.} d4
+cxd4 {Swap.} Nf3
+Nc6 {Develop.} cxd4
+d6 {Attack the e5 pawn.} Bc4
+Nb6 {Move away and hit the bishop.} Bb5
+dxe5 {Take while the pawn needs help.} Nxe5
+Bd7 {Break the pin. Every swap helps you.}` },
+  { id: 'morra', name: 'The Smith-Morra Gambit', end: 'You are a pawn up with everything guarded. Play ...Be6 and trade pieces.',
+    m: `e4 c5 {Fight for d4.} d4
+cxd4 {Take.} c3
+dxc3 {Accept it. A pawn is a pawn.} Nxc3
+Nc6 {Develop.} Nf3
+d6 {Cover e5.} Bc4
+e6 {Blunt the bishop.} O-O
+Nf6 {Develop.} Qe2
+Be7 {Get ready to castle.} Rd1
+e5 {Stop White's e5 push for good.} Be3
+O-O {King safe, pawn in the bank.}` }] },
+
+{ id: 'french', name: 'French Defence', side: 1, tag: 'Black against e4',
+  about: 'Solid and stubborn, a cousin of the Caro-Kann. You let White have space and then break it down.',
+  lines: [
+  { id: 'advance', name: 'Advance variation', end: 'Trade pieces and keep hitting d4. With fewer pieces, White\'s space is worth less.',
+    m: `e4 e6 {Prepare ...d5.} d4
+d5 {Challenge the centre.} e5
+c5 {Hit the bottom of the pawn chain.} c3
+Nc6 {Attack d4 again.} Nf3
+Qb6 {A third attacker, and b2 is in sight too.} Be2
+cxd4 {Fix the target.} cxd4
+Nh6 {This knight is going to f5.} Nc3
+Nf5 {Now both knights and your queen hit d4.} Na4
+Qa5+ {Step away with check.} Bd2
+Bb4 {Trade. Your position gets easier with every swap.}` },
+  { id: 'exchange', name: 'Exchange variation', end: 'Everything is level. Put your rooks on the e-file and play for the king.',
+    m: `e4 e6 {Prepare ...d5.} d4
+d5 {Challenge the centre.} exd5
+exd5 {Your problem bishop on c8 is free now.} Nf3
+Nf6 {Develop.} Bd3
+Bd6 {Mirror White and point at h2.} O-O
+O-O {King safe.} Bg5
+Bg4 {Pin back.} Nbd2
+Nbd7 {Support f6.} c3
+c6 {Make d5 solid.} Qc2
+Qc7 {Leave the pin and look at h2.}` },
+  { id: 'classical', name: 'Classical variation', end: 'Keep up the pressure on d4 with ...a6 and ...b5, and break with ...f6 when you can.',
+    m: `e4 e6 {Prepare ...d5.} d4
+d5 {Challenge the centre.} Nc3
+Nf6 {Attack e4 again.} Bg5
+Be7 {Break the pin.} e5
+Nfd7 {Drop back. The knight will help with ...c5.} Bxe7
+Qxe7 {Take back. You have less space, so every swap helps.} f4
+O-O {King safe.} Nf3
+c5 {Hit d4, as always in the French.} Qd2
+Nc6 {Another attacker.}` },
+  { id: 'tarrasch', name: 'When White plays Nd2', end: 'Your d-pawn stands alone, but your pieces are free. Play ...O-O and ...Bg4 and keep them active.',
+    m: `e4 e6 {Prepare ...d5.} d4
+d5 {Challenge the centre.} Nd2 {White guards e4 but blocks the bishop.}
+c5 {Strike at once. There is no pressure on d5.} exd5
+exd5 {Free your c8 bishop.} Ngf3
+Nc6 {Develop.} Bb5
+Bd6 {Develop and get ready to castle.} dxc5
+Bxc5 {Take back on an active square.} O-O
+Ne7 {Here the knight can't be pinned, and it guards c6.} Nb3
+Bd6 {Step back and aim at h2.}` }] },
+
+{ id: 'qgd', name: 'Queen\'s Gambit Declined', side: 1, tag: 'Black against d4',
+  about: 'A calm, classical answer to d4. Hold d5, finish your development, and you are fine.',
+  lines: [
+  { id: 'main', name: 'The main line', end: 'You are level and solid. Play ...Be6 and ...c5 to free yourself.',
+    m: `d4 d5 {Take your share of the centre.} c4
+e6 {Hold d5 firmly.} Nc3
+Nf6 {Guard d5 again.} Bg5
+Be7 {Break the pin.} e3
+O-O {King safe early.} Nf3
+h6 {Ask the bishop to decide.} Bh4
+b6 {Your c8 bishop gets a home on b7.} cxd5
+Nxd5 {Swap pieces. It eases your game.} Bxe7
+Qxe7 {Take back.} Nxd5
+exd5 {Solid centre, no weaknesses.}` },
+  { id: 'exchange', name: 'Exchange variation', end: 'Bring the bishop to e6 or g4 and the knight to g6. Watch for White\'s push to e4.',
+    m: `d4 d5 {Take your share.} c4
+e6 {Hold d5.} Nc3
+Nf6 {Guard d5.} cxd5
+exd5 {Your c8 bishop is free.} Bg5
+c6 {Make d5 rock solid.} e3
+Be7 {Break the pin.} Bd3
+Nbd7 {Develop.} Qc2
+O-O {King safe.} Nf3
+Re8 {Take the half-open file.} O-O
+Nf8 {A tidy move. It guards h7 and lets your bishop out.}` },
+  { id: 'london', name: 'Against the London', end: 'Swap the bishop on g3 at the right moment and play in the centre with ...Qc7 and ...e5.',
+    m: `d4 d5 {Take your share.} Bf4 {The London. You will see it a lot.}
+Nf6 {Develop.} e3
+c5 {Hit d4 straight away.} c3
+Nc6 {Attack it again.} Nd2
+e6 {Free your bishop.} Ngf3
+Bd6 {Challenge White's favourite piece.} Bg3
+O-O {King safe.} Bd3
+b6 {Prepare the other bishop.} Ne5
+Bb7 {Every piece has a good square.}` },
+  { id: 'catalan', name: 'Against g3', end: 'Get in ...c5 next and you have solved all your problems.',
+    m: `d4 d5 {Take your share.} c4
+e6 {Hold d5.} Nf3
+Nf6 {Develop.} g3 {The Catalan. The bishop will press from g2.}
+Be7 {Develop.} Bg2
+O-O {King safe.} O-O
+dxc4 {Take now. White needs time to win it back.} Qc2
+a6 {Threaten to hold the pawn with ...b5.} Qxc4
+b5 {Gain time on the queen.} Qc2
+Bb7 {Face White's bishop on the long diagonal.}` }] },
+
+{ id: 'dutch', name: 'Dutch Defence', side: 1, tag: 'Black against d4',
+  about: 'Grab the e4 square and play for the king. An ambitious answer to d4.',
+  lines: [
+  { id: 'stonewall', name: 'The Stonewall', end: 'Put a knight on e4 and build up on the kingside. Your bishop can go from d7 to e8 and h5.',
+    m: `d4 f5 {Claim e4.} g3
+Nf6 {Develop and guard e4.} Bg2
+e6 {Get ready for the wall.} Nf3
+d5 {Now e4 is yours for good.} O-O
+Bd6 {Aim at the king.} c4
+c6 {The wall is finished.} b3
+Qe7 {Stop Ba3, which would swap your best bishop.} Bb2
+O-O {King safe.}` },
+  { id: 'leningrad', name: 'The Leningrad', end: 'Play ...Na6 and ...Nc5, then look for ...e5. Think of it as a King\'s Indian with an extra f5.',
+    m: `d4 f5 {Claim e4.} g3
+Nf6 {Develop.} Bg2
+g6 {Your bishop goes to g7.} Nf3
+Bg7 {The long diagonal.} O-O
+O-O {King safe.} c4
+d6 {Prepare ...e5.} Nc3
+Qe8 {Support ...e5 from behind.} d5 {White stops it for now.}
+a5 {Make sure your knight can sit on c5.}` },
+  { id: 'nc3', name: 'When White plays Nc3', end: 'Castle long and push the g-pawn. Your doubled pawns actually help you hold e4.',
+    m: `d4 f5 {Claim e4.} Nc3 {White wants e4.}
+Nf6 {Stop it.} Bg5
+d5 {Stop it for good.} Bxf6
+exf6 {Take this way. It opens the e-file and your bishops.} e3
+Be6 {Develop and guard d5.} Bd3
+Nc6 {Develop.} Nge2
+Qd7 {Clear the way to castle long.}` },
+  { id: 'staunton', name: 'The Staunton Gambit', end: 'White got the pawn back, and you got the two bishops and a strong centre.',
+    m: `d4 f5 {Claim e4.} e4 {White gives a pawn for quick play.}
+fxe4 {Take it.} Nc3
+Nf6 {Guard the pawn.} Bg5
+g6 {Let White have it back and finish your development.} Bxf6
+exf6 {Open lines for your bishops.} Nxe4
+d5 {Gain time on the knight.} Ng3
+Bd6 {An active square.} Bd3
+O-O {King safe, and you have two bishops.}` }] },
 
 { id: 'traps', name: 'Traps and gambits', side: 0, tag: 'Both colours',
   about: 'Tricks to win with, and to stop falling for. Each one says how sound it really is.',
@@ -1492,16 +2122,108 @@ Nd4 {The bait. You leave e5 undefended on purpose.} Nxe5 {White takes the free p
 Qg5 {Hit the knight and g2 together.} Nxf7
 Qxg2 {Forget the rook on h8. The king matters more.} Rf1
 Qxe4+ {Check, with one bad way to block.} Be2
-Nf3# {The bishop is pinned, so nothing can take the knight.}` }] }
+Nf3# {The bishop is pinned, so nothing can take the knight.}` },
+  { id: 'halosar', name: 'The Halosar trap', side: 0, end: 'Checkmate! If Black doesn\'t grab the queen you still have an attack, but the gambit costs you a pawn. Best kept for blitz.',
+    m: `d4 {Take the centre.} d5
+e4 {The Blackmar-Diemer Gambit. Not quite sound, but tricky.} dxe4
+Nc3 {Attack the pawn.} Nf6
+f3 {Offer it for open lines.} exf3
+Qxf3 {Take back with the queen and leave d4 hanging on purpose.} Qxd4
+Be3 {Gain time on the queen.} Qb4
+O-O-O {Castle. Your rook now looks down the d-file.} Bg4 {It pins your queen to the rook. It also loses.}
+Nb5 {Ignore it! Your own queen is the bait.} Bxf3
+Nxc7# {The queen can't help, and the d-file is covered by your rook.}` },
+  { id: 'damiano', name: 'Punish ...f6', side: 0, end: 'You are winning easily. The black king is walking about in the open while your pieces hunt it.',
+    m: `e4 {Take the centre.} e5
+Nf3 {Attack e5.} f6 {The worst way to defend e5.}
+Nxe5 {Take it anyway!} fxe5
+Qh5+ {The f-pawn is gone, so this check hurts.} Ke7 {Blocking with ...g6 loses the rook to Qxe5+.}
+Qxe5+ {Keep checking.} Kf7
+Bc4+ {Bring in the bishop.} d5
+Bxd5+ {Take with check.} Kg6
+h4 {Threaten h5+. The king is running out of air.} h5
+Bxb7 {A clever one. If Black takes, the light squares collapse.} Bxb7
+Qf5+ {Here comes the queen.} Kh6
+d4+ {And the other bishop joins with check.}` },
+  { id: 'beat-stafford', name: 'Beat the Stafford', side: 0, end: 'You are winning a piece, because d4 also hits the bishop on c5. Keep it simple and castle.',
+    m: `e4 {Take the centre.} e5
+Nf3 {Attack e5.} Nf6
+Nxe5 {Take the pawn.} Nc6 {The Stafford Gambit. It is full of traps, but unsound.}
+Nxc6 {Take the knight.} dxc6
+d3 {Guard e4 and stay calm.} Bc5
+Be2 {The safe square. Never play Bg5 here.} h5
+c3 {Get ready for d4 to shut out the bishop.} Ng4 {Black threatens f2.}
+d4 {Slam the door on the bishop first.} Qf6
+Bxg4 {Take the attacker. Nothing is left of the threats.}` },
+  { id: 'lasker', name: 'The Lasker trap', side: 1, end: 'You win the queen. If White knows it and plays Nf3 instead of e3, you are a pawn down with decent play.',
+    m: `d4 d5 {Take your share of the centre.} c4
+e5 {The Albin Counter-Gambit. Risky, but full of poison.} dxe5
+d4 {A thorn in White's side.} e3 {The natural move, and it walks into the trap.}
+Bb4+ {Check.} Bd2
+dxe3 {Leave the bishop and take the pawn!} Bxb4 {Greedy.}
+exf2+ {Now the pawn runs.} Ke2 {Taking it would lose the queen on d1.}
+fxg1=N+ {A knight, not a queen! It gives check, so White has no time.} Rxg1
+Bg4+ {And the queen is lost.}` },
+  { id: 'noahs-ark', name: 'Noah\'s Ark trap', side: 1, end: 'The white bishop is buried alive on b3. You win it for two pawns.',
+    m: `e4 e5 {Meet it in the centre.} Nf3
+Nc6 {Protect e5.} Bb5
+a6 {Ask the bishop.} Ba4
+d6 {Protect e5.} d4
+b5 {Push the bishop to b3.} Bb3
+Nxd4 {Swap knights.} Nxd4
+exd4 {Leave this pawn as bait.} Qxd4 {White takes it, and the net closes.}
+c5 {Attack the queen.} Qd5
+Be6 {Block and gain time.} Qc6+
+Bd7 {Attack the queen again.} Qd5
+c4 {The bishop on b3 has nowhere to go.}` },
+  { id: 'siberian', name: 'The Siberian trap', side: 1, end: 'Checkmate. It only works if White plays h3. If they don\'t, you are slightly worse, so learn the safe line in the Dragon too.',
+    m: `e4 c5 {The Sicilian.} d4
+cxd4 {Take.} c3
+dxc3 {Accept the gambit.} Nxc3
+Nc6 {Develop.} Nf3
+e6 {Quiet and flexible.} Bc4
+Qc7 {Look at h2 from far away.} O-O
+Nf6 {Develop.} Qe2
+Ng4 {Now h2 is attacked twice.} h3 {White kicks the knight, and loses at once.}
+Nd4 {Boom. You hit the queen and remove the guard of h2.} Nxd4
+Qh2# {The knight on g4 holds the square.}` },
+  { id: 'budapest', name: 'The Budapest smother', side: 1, end: 'Checkmate by a knight, with all of White\'s own pieces in the way.',
+    m: `d4 Nf6 {Stay flexible.} c4
+e5 {The Budapest Gambit.} dxe5
+Ng4 {Go after the pawn.} Bf4
+Nc6 {Attack it again.} Nf3
+Bb4+ {Check, and White has to block.} Nbd2
+Qe7 {A third attacker on e5, and a secret second job.} a3 {White asks the bishop to leave.}
+Ngxe5 {Ignore it!} axb4 {White takes the free piece.}
+Nd3# {The e-pawn is pinned by your queen, so nobody can take the knight.}` },
+  { id: 'scholar', name: 'Stop the Scholar\'s Mate', side: 1, end: 'White\'s queen moved twice for nothing. You have everything out and the game is easy.',
+    m: `e4 e5 {Meet it in the centre.} Bc4
+Nc6 {Develop and guard e5.} Qh5 {White threatens mate on f7.}
+g6 {Block and hit the queen.} Qf3 {The same threat again.}
+Nf6 {Block it with a developing move.} Ne2
+Bg7 {A great home for your bishop.} d3
+d6 {Free the other bishop.} Bg5
+h6 {Ask the question.} Bxf6
+Qxf6 {Swap offered. White's attack is over.}` },
+  { id: 'fishing-pole', name: 'The Fishing Pole', side: 1, end: 'Checkmate. Honest warning: if White leaves the knight alone and plays c3 or d3, you are worse. Blitz only!',
+    m: `e4 e5 {Meet it in the centre.} Nf3
+Nc6 {Protect e5.} Bb5
+Nf6 {Develop.} O-O
+Ng4 {A strange move. It is bait.} h3
+h5 {Leave the knight there!} hxg4 {White bites.}
+hxg4 {Your rook on h8 wakes up.} Ne1
+Qh4 {Threaten mate on h1.} f3
+g3 {Take away the last escape square.} d4
+Qh1# {Hooked.}` }] }
 ];
 // ---- The Learn tab. Openings are learned line by line: first your coach walks you through, then you play it from memory, and later it comes back for review.
 Object.assign(GLY, { N: [26, 'M0 96V34L26 92V30'], C: [23, 'M22 46C19 24.300 0 24.300 0 63C0 101.700 20 101.700 23 79'] });
-const SHOW9 = { italian: ['Quick and natural', 'r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R'], kia: ['One setup for everything', 'rnbq1rk1/ppp1bppp/4pn2/3p4/4P3/3P1NP1/PPPN1PBP/R1BQ1RK1'], london: ['Easy and solid', 'rnbqkb1r/ppp2ppp/4pn2/3p4/3P1B2/4PN2/PPP2PPP/RN1QKB1R'], scandi: ['Against e4, right away', 'rnb1kbnr/ppp1pppp/8/q7/8/2N5/PPPP1PPP/R1BQKBNR'], caro: ['Against e4, rock solid', 'rnbqkbnr/pp2pppp/2p5/3p4/3PP3/8/PPP2PPP/RNBQKBNR'], kid: ['Against d4, go for the king', 'rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R'], traps: ['Win fast, or avoid them', 'r1bqkb1r/ppp2Npp/2n5/3np3/2B5/8/PPPP1PPP/RNBQK2R'] };
-const SHELF9 = [['Play as White', ['italian', 'kia', 'london']], ['Play as Black', ['scandi', 'caro', 'kid']], ['Tricks', ['traps']]];
-const ALL9 = SHELF9.flatMap(g => g[1]).flatMap(id => { const o = OPEN9.find(x => x.id === id); return o.lines.map((l, i) => ({ o, l, i, k: `${o.id}.${l.id}`, side: l.side ?? o.side })); });
+const SHOW9 = { italian: ['Quick and natural', 'r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R'], vienna: ['A quiet start, a loud attack', 'rnbqkb1r/pppp1ppp/5n2/4p3/4PP2/2N5/PPPP2PP/R1BQKBNR'], scotch: ['Open the centre at once', 'r1bqkbnr/pppp1ppp/2n5/8/3NP3/8/PPP2PPP/RNBQKB1R'], ruy: ['The classic, for life', 'r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R'], kingg: ['Wild and romantic', 'rnbqkbnr/pppp1ppp/8/8/4Pp2/5N2/PPPP2PP/RNBQKB1R'], answers: ['Sicilian, French and five more', 'rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR'], kia: ['One setup for everything', 'rnbq1rk1/ppp1bppp/4pn2/3p4/4P3/3P1NP1/PPPN1PBP/R1BQ1RK1'], london: ['Easy and solid', 'rnbqkb1r/ppp2ppp/4pn2/3p4/3P1B2/4PN2/PPP2PPP/RN1QKB1R'], queens: ['Win the centre', 'rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR'], scandi: ['Right in the middle, move one', 'rnb1kbnr/ppp1pppp/8/q7/8/2N5/PPPP1PPP/R1BQKBNR'], caro: ['Rock solid', 'rnbqkbnr/pp2pppp/2p5/3p4/3PP3/8/PPP2PPP/RNBQKBNR'], french: ['Stubborn, then it bites', 'rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/8/PPP2PPP/RNBQKBNR'], dragon: ['Both sides attack', 'rnbqk2r/pp2ppbp/3p1np1/8/3NP3/2N1B3/PPP2PPP/R2QKB1R'], kid: ['Go for the king', 'rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R'], qgd: ['Calm and classical', 'rnbqk2r/ppp1bppp/4pn2/3p2B1/2PP4/2N5/PP2PPPP/R2QKBNR'], dutch: ['Grab e4, play to win', 'rnbqkb1r/ppp3pp/4pn2/3p1p2/3P4/5NP1/PPP1PPBP/RNBQK2R'] };
+const SHELF9 = [['White', [['Start with e4', ['italian', 'vienna', 'scotch', 'ruy', 'kingg', 'answers', 'kia']], ['Start with d4', ['london', 'queens']]]], ['Black', [['Against e4', ['scandi', 'caro', 'french', 'dragon']], ['Against d4', ['kid', 'qgd', 'dutch']]]], ['Tricks', [['Traps and gambits', ['traps']]]]], ORDER9 = SHELF9.flatMap(t => t[1]).flatMap(g => g[1]);
+const ALL9 = ORDER9.flatMap(id => { const o = OPEN9.find(x => x.id === id); return o.lines.map((l, i) => ({ o, l, i, k: `${o.id}.${l.id}`, side: l.side ?? o.side })); });
 const REST9 = [1, 3, 7, 16, 35, 60], known9 = x => (Z.op[x.k]?.s || 0) > 0, due9 = () => ALL9.filter(x => known9(x) && Z.op[x.k].d <= today()), linesOf = id => ALL9.filter(x => x.o.id === id), pieceNo = c => '.PNBRQK'.indexOf(c.toUpperCase()) + (c > 'Z' ? 8 : 0), tick9 = '<svg class="done9" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11"/><path d="M6.500 12.500l3.700 3.700 7.300-8"/></svg>';
 function next9() { // carry on with the opening you were in, then the first one you have not finished
-  const at = ALL9.filter(x => x.o.id === Z.x.lo && !known9(x))[0]; return at || SHELF9.flatMap(g => g[1]).map(linesOf).find(L => L.some(known9) && L.some(x => !known9(x)))?.find(x => !known9(x)) || ALL9.find(x => !known9(x)) || null;
+  const at = ALL9.filter(x => x.o.id === Z.x.lo && !known9(x))[0]; return at || ORDER9.map(linesOf).find(L => L.some(known9) && L.some(x => !known9(x)))?.find(x => !known9(x)) || ALL9.find(x => !known9(x)) || null;
 }
 function mini9(fen, black) { // a small picture of a position, on your own board and with your own pieces
   const c = [...fen.replace(/\//g, '')].flatMap(x => +x ? Array(+x).fill('') : x), K = deckNow() && DECKS[Z.deck]; if (black) c.reverse();
@@ -1511,15 +2233,18 @@ function learn() {
   loadSet(Z.pcs); const n = next9(), any = ALL9.some(known9), late = due9().length, all = ALL9.filter(known9).length;
   $('lbody').innerHTML = (n ? `<button class="solve" data-ln="${n.k}" aria-label="${any ? 'Continue' : 'Start'} with ${n.o.name}, ${n.l.name}">${word(any ? 'CONTINUE' : 'START', inlay(meNow()))}</button><p class="next9"><b>${n.o.name}</b><br>${n.l.name}</p>` : `<p class="next9"><b>You know all ${all} lines!</b><br>They come back now and then, so you keep them.</p>`) +
     (late ? `<button class="rev9" data-ln="due"><span class="cal"><i>Due</i><b>${late}</b></span><span><b>Review</b><small>${late === 1 ? 'One line is' : `${late} lines are`} ready to be played again</small></span></button>` : '') +
-    SHELF9.map(([t, ids]) => `<h3>${t}</h3><div class="list9">${ids.map(id => { const L = linesOf(id), g = L.filter(known9).length, o = L[0].o; return `<button class="open9" data-op="${id}" aria-haspopup="dialog" aria-label="${o.name}, ${g} of ${L.length} lines learned">${mini9(SHOW9[id][1], L[0].side)}<span class="mid"><b>${o.name}</b><small>${SHOW9[id][0]}</small><span class="bits9">${L.map(x => `<i${known9(x) ? ' class="y"' : ''}></i>`).join('')}</span></span>${g === L.length ? tick9 : '<em class="go9" aria-hidden="true"></em>'}</button>`; }).join('')}</div>`).join('');
+    `<div class="seg2 tab9">${SHELF9.map(([t], i) => `<button data-shelf="${i}" aria-pressed="${i === shelf9()}">${t}</button>`).join('')}</div>` + (shelf9() === 2 ? [[0, 'As White'], [1, 'As Black']].map(([c, t]) => `<h3>${t}</h3><div class="lines9">${linesOf('traps').filter(x => x.side === c).map(lineRow).join('')}</div>`).join('') :
+      SHELF9[shelf9()][1].map(([t, ids]) => `<h3>${t}</h3><div class="list9">${ids.map(id => { const L = linesOf(id), g = L.filter(known9).length, o = L[0].o; return `<button class="open9" data-op="${id}" aria-haspopup="dialog" aria-label="${o.name}, ${g} of ${L.length} lines learned">${mini9(SHOW9[id][1], L[0].side)}<span class="mid"><b>${o.name}</b><small>${SHOW9[id][0]}</small><span class="bits9">${L.map(x => `<i${known9(x) ? ' class="y"' : ''}></i>`).join('')}</span></span>${g === L.length ? tick9 : '<em class="go9" aria-hidden="true"></em>'}</button>`; }).join('')}</div>`).join(''));
 }
+const shelf9 = () => Math.min(2, Math.max(0, Z.x.lt | 0)); // the tab you were on: White, Black or Tricks
+const lineRow = (x, i) => `<button data-ln="${x.k}">${known9(x) ? tick9 : `<i>${i + 1}</i>`}<span><b>${x.l.name}</b><small>${known9(x) ? backIn9(Z.op[x.k].d) : `${turns9(x)} moves`}</small></span></button>`;
 const backIn9 = d => { const n = d - today(); return n <= 0 ? 'Ready to review' : n === 1 ? 'Back tomorrow' : `Back in ${n} days`; };
 function openLines(id) {
-  const D = $('openD'), L = linesOf(id), o = L[0].o; D.innerHTML = `<div class="ladT"><h2 id="openH">${o.name}</h2><button data-shut>Close</button></div><p class="note">${o.about}</p><div class="lines9">${L.map(x => `<button data-ln="${x.k}">${known9(x) ? tick9 : `<i>${x.i + 1}</i>`}<span><b>${x.l.name}</b><small>${known9(x) ? backIn9(Z.op[x.k].d) : `${turns9(x)} moves${x.o.id === 'traps' ? `, as ${x.side ? 'Black' : 'White'}` : ''}`}</small></span></button>`).join('')}</div>`;
+  const D = $('openD'), L = linesOf(id), o = L[0].o; D.innerHTML = `<div class="ladT"><h2 id="openH">${o.name}</h2><button data-shut>Close</button></div><p class="note">${o.about}</p><div class="lines9">${L.map(lineRow).join('')}</div>`;
   if (!D.open) D.showModal(); D.scrollTop = 0; document.activeElement?.blur();
 }
 const steps9 = x => x.steps ||= (() => { R.setup(null, []); return [...x.l.m.matchAll(/([^\s{}]+)(?:\s*\{([^}]*)\})?/g)].map(t => { const m = R.legal().find(q => R.san(q) === t[1]), u = R.uci(m); R.make(m); return { s: t[1], u, why: t[2] || '' }; }); })(), turns9 = x => { const n = [...x.l.m.replace(/\{[^}]*\}/g, '').matchAll(/\S+/g)].length; return Math.ceil((n - x.side) / 2); };
-$('learn').onclick = e => { const a = e.target.closest('[data-ln]')?.dataset.ln, o = e.target.closest('[data-op]')?.dataset.op; if (o) { knock(230, .2); return openLines(o); } if (a === 'due') { lesson(due9()[0], true); Q.due = 1; return; } if (a) lesson(ALL9.find(x => x.k === a)); };
+$('learn').onclick = e => { const a = e.target.closest('[data-ln]')?.dataset.ln, o = e.target.closest('[data-op]')?.dataset.op; if (o) { knock(230, .2); return openLines(o); } if (a === 'due') { lesson(due9()[0], true); Q.due = 1; return; } if (a) { const x = ALL9.find(y => y.k === a); return lesson(x, known9(x)); } const t = e.target.closest('[data-shelf]')?.dataset.shelf; if (t) { Z.x.lt = +t; keep(); knock(230, .2); learn(); } };
 $('openD').onclick = e => { const D = $('openD'), a = e.target.closest('[data-ln]')?.dataset.ln; if (e.target === D || e.target.closest('[data-shut]')) return D.close(); if (!a) return; D.close(); const x = ALL9.find(y => y.k === a); lesson(x, known9(x)); };
 
 // ---- One lesson. mem: from memory, without the arrow
