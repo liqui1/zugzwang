@@ -4,4 +4,4 @@ Chess puzzles with cats: a lantern river, a cat coach, a daily puzzle and 40 tro
 
 Play it at https://liqui1.github.io/zugzwang/
 
-Puzzles are from Lichess (CC0). The piece sets belong to their artists, and most are for non-commercial use only. See CREDITS.txt.
+Puzzles are from Lichess (CC0). The piece sets belong to their artists, and all of them allow commercial use. See CREDITS.txt.
