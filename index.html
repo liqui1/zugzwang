@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="En Pawssant">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/180.png">
-<meta name="zv" content="132">
+<meta name="zv" content="135">
 <style id="updS">#upd{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top,0px));transform:translateX(-50%);width:min(calc(100% - 20px),400px);background:#e8b04a;color:#23140a;border-radius:18px;padding:8px 8px 8px 16px;display:flex;gap:10px;align-items:center;justify-content:space-between;z-index:9;line-height:1.2;box-shadow:0 10px 30px #0008}#upd[hidden]{display:none}#upd button{flex:none;min-height:44px;padding:0 18px;border-radius:13px;font-weight:700;background:#23140a;color:#fff3df}body:has(#puzzle:not([hidden])) #upd{display:none}</style>
 <link rel="icon" href="icons/192.png">
 <style>
@@ -144,6 +144,13 @@ main{max-width:1000px;margin:auto;padding:calc(18px + env(safe-area-inset-top,0p
 .done9{width:30px;fill:var(--go);stroke:var(--goi);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.done9 circle{stroke:none}
 #sbody h2:empty{display:none}.two9{margin:0 0 18px}#nav button{font-size:15.5px!important}
 @media(min-width:760px){.list9{grid-template-columns:1fr 1fr}#learn .solve{max-width:460px;margin-inline:auto;display:block}}
+#learn .tab9{margin-top:16px}.tab9 em{font:700 14px/1 Body,sans-serif;background:var(--acc);color:var(--goi);border-radius:9px;padding:3px 7px;margin-left:6px;vertical-align:2px}.tab9 [aria-pressed=true] em{background:var(--goi);color:var(--go)}.none9{text-align:center;margin:26px auto 0;max-width:34ch}
+.acts9{display:grid;gap:12px;margin-top:18px;align-items:start}.act9{position:relative;background:var(--pan);border-radius:22px;padding-bottom:9px}.act9 .open9{background:none;padding-right:54px}.act9 .open9 small{margin-top:3px}
+.x9{position:absolute;right:4px;top:4px;width:44px;height:44px;display:grid;place-items:center;background:none;color:var(--soft);border-radius:50%;padding:0}.x9 svg{width:24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.nx9{display:grid;grid-template-columns:minmax(0,1fr) 26px;gap:12px;align-items:center;width:calc(100% - 18px);margin:3px 9px 0;padding:10px 16px 11px;border-radius:15px;text-align:left;background:var(--go);color:var(--goi)}.act9:not(:first-child) .nx9{background:color-mix(in srgb,var(--ink) 9%,transparent);color:var(--ink)}.act9:not(:first-child) .nx9 svg{color:var(--acc)}.nx9 small{display:block;font-size:15px;line-height:1.15;opacity:.8}.nx9 b{display:block;font-size:18.5px;line-height:1.2}.nx9 svg{width:26px;fill:currentColor;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.fin9{display:flex;align-items:center;gap:10px;margin:3px 16px 6px;color:var(--soft)}.fin9 .done9{width:26px;flex:none}.sure9{padding:15px 16px 8px}.lines9 .sure9{background:var(--pan);border-radius:18px;padding-bottom:15px}.sure9 p{margin:0 0 13px;line-height:1.35}.sure9 p b{display:block;font-size:19px;margin-bottom:3px}.pair9{display:grid;grid-template-columns:1fr 1fr;gap:10px}#lbody .sure9 button,#openD .sure9 button{display:block;min-height:50px;text-align:center;border-radius:15px;padding:8px 14px;width:auto}#openD .sure9 .alt,#lbody .sure9 .alt{background:color-mix(in srgb,var(--ink) 10%,transparent);color:var(--ink)}#openD .sure9 .go,#lbody .sure9 .go{background:var(--go);color:var(--goi)}.sure9 button::before{display:none!important}
+.own9{position:relative}.own9>button:first-child{padding-right:52px}.lines9 .own9 .x9{display:grid;position:absolute;right:4px;top:50%;translate:0 -50%;width:44px;min-height:44px;padding:0;background:none}.lines9 .own9 .x9::before{display:none}.own9 em{margin-right:0}
+@media(min-width:760px){.acts9{grid-template-columns:1fr 1fr}}
 </style>
 <dialog id="openD" aria-labelledby="openH"></dialog>
 <section id="learn" hidden><h2 style="font-size:32px;margin:0">Learn openings</h2><div id="lbody"></div></section>
@@ -249,7 +256,7 @@ function clean(o) {
   if (typeof o.pick === 'string') z.pick = [...new Set(o.pick)].filter(k => /[fpsdchtlar123bm]/.test(k)).join('');
   z.games = cleanGames(o.games); z.dy = cleanDays(o.dy); if (o.pcs in SETS) z.pcs = o.pcs; if (typeof o.deck === 'string' && /^[a-z]{2,8}$/.test(o.deck)) z.deck = o.deck; if (['night', 'day', 'auto'].includes(o.look)) z.look = o.look; z.me = Math.min(6, Math.max(0, num(o.me))); if (Object.hasOwn(HUES, o.hue)) z.hue = o.hue; for (const k of ['met', 'pond']) if (Array.isArray(o[k])) z[k] = [...new Set(o[k])].filter(x => /^[a-z]{2,8}$/.test(x)); for (const [k, v] of Object.entries(o.rare || {})) if (/^[a-z]{2,8}$/.test(k)) z.rare[k] = num(v);
   if (Array.isArray(o.seen)) z.seen = o.seen.filter(x => /^\w{5}$/.test(x)); if (Array.isArray(o.h)) z.h = o.h.map(num).slice(-400);
-  for (const [k, v] of Object.entries(o.op || {})) if (/^[a-z]{2,10}\.[a-z0-9-]{2,16}$/.test(k)) z.op[k] = { s: Math.min(6, Math.max(0, num(v?.s))), d: num(v?.d), n: num(v?.n), ...(num(v?.w) ? { w: Math.min(15, num(v.w)) } : {}) };
+  for (const [k, v] of Object.entries(o.op || {})) if (/^[a-z]{2,10}\.[a-z0-9-]{2,16}$/.test(k)) z.op[k] = { s: Math.min(6, Math.max(0, num(v?.s))), d: num(v?.d), n: num(v?.n), ...(num(v?.w) ? { w: Math.min(15, num(v.w)) } : {}), ...(num(v?.b) ? { b: 1 } : {}), ...(num(v?.t) ? { t: num(v.t) } : {}) };
   for (const [k, v] of Object.entries(o.miss || {})) if (/^\w{5}$/.test(k)) z.miss[k] = { s: num(v?.s), due: num(v?.due), n: num(v?.n) };
   if (typeof o.nick === 'string') z.nick = o.nick.trim().slice(0, 14); if (Array.isArray(o.duel)) z.duel = [0, 1, 2].map(i => num(o.duel[i])); for (const [k, v] of Object.entries(o.vs || {})) if (/^[\w-]{1,80}$/.test(k)) z.vs[k] = [num(v?.[0]), num(v?.[1])];
   if (/^[0-5]$/.test(o.who)) z.who = String(o.who); z.tie = o.tie ? 1 : 0; if (Object.hasOwn(HATNAME, o.hat)) z.hat = o.hat; if (Object.hasOwn(DYES, o.dye)) z.dye = o.dye; for (const k of ['x', 'won']) for (const [a, v] of Object.entries(o[k] || {})) if (/^\w{1,8}$/.test(a)) z[k][a] = num(v);
@@ -2343,28 +2350,46 @@ function mini9(fen, black) { // a small picture of a position, on your own board
   const c = [...fen.replace(/\//g, '')].flatMap(x => +x ? Array(+x).fill('') : x), K = deckNow() && DECKS[Z.deck]; if (black) c.reverse();
   return `<span class="mini9${K ? ' on' : ''}"${K ? ` style='background-image:${K.url()}'` : ''} aria-hidden="true">${c.map((x, i) => `<i${(i % 8 + (i >> 3)) % 2 ? ' class="d"' : ''}>${x ? art(pieceNo(x)) : ''}</i>`).join('')}</span>`;
 }
-function learn() {
-  loadSet(Z.pcs); const n = next9(), any = ALL9.some(known9), late = due9().length, all = ALL9.filter(known9).length;
-  $('lbody').innerHTML = (n ? `<button class="solve" data-ln="${n.k}" aria-label="${any ? 'Continue' : 'Start'} with ${n.o.name}, ${n.l.name}">${word(any ? 'CONTINUE' : 'START', inlay(meNow()))}</button><p class="next9"><b>${n.o.name}</b><br>${n.l.name}</p>` : `<p class="next9"><b>You know all ${all} lines!</b><br>They come back now and then, so you keep them.</p>`) +
-    (late ? `<button class="rev9" data-ln="due"><span class="cal"><i>Due</i><b>${late}</b></span><span><b>Review</b><small>${late === 1 ? 'One line is' : `${late} lines are`} ready to be played again</small></span></button>` : '') +
-    `<div class="seg2 tab9">${SHELF9.map(([t], i) => `<button data-shelf="${i}" aria-pressed="${i === shelf9()}">${t}</button>`).join('')}</div>` + (shelf9() === 2 ? [[0, 0, 'As White'], [1, 0, 'As Black'], [0, 1, 'Risky, as White'], [1, 1, 'Risky, as Black']].map(([c, q, t]) => `<h3>${t}</h3>${q && !c ? '<p class="note risk9">These lose something if your opponent knows them. Best for blitz.</p>' : ''}<div class="lines9">${linesOf('traps').filter(x => x.side === c && x.part === q).map((x, i) => lineRow(x, i)).join('')}</div>`).join('') :
-      SHELF9[shelf9()][1].map(([t, ids]) => `<h3>${t}</h3><div class="list9">${ids.map(id => { const L = linesOf(id), g = L.filter(known9).length, o = L[0].o; return `<button class="open9" data-op="${id}" aria-haspopup="dialog" aria-label="${o.name}, ${g} of ${L.length} lines learned">${mini9(SHOW9[id][1], L[0].side)}<span class="mid"><b>${o.name}</b><small>${SHOW9[id][0]}</small><span class="bits9">${L.map(x => `<i${known9(x) ? ' class="y"' : ''}></i>`).join('')}</span></span>${g === L.length ? tick9 : '<em class="go9" aria-hidden="true"></em>'}</button>`; }).join('')}</div>`).join(''));
+const touch9 = (k, o) => { Z.op[k] = { s: 0, d: 0, n: 0, ...Z.op[k], ...o, t: Math.floor(Date.now() / 1000) }; };
+const act9 = x => { const o = Z.op[x.k]; return !!o && (o.s > 0 || o.w > 0 || o.b > 0); }; // started, and not removed
+const forget9 = L => { for (const x of L) if (Z.op[x.k]) { Z.op[x.k] = { s: 0, d: 0, n: 0, t: Math.floor(Date.now() / 1000) }; if (Z.x.lo === x.o.id) delete Z.x.lo; } keep(); };
+let sure9 = ''; // the opening or line that is about to be removed
+const cross9 = (k, name) => `<button class="x9" data-rm="${k}" aria-label="Stop learning ${name}"><svg viewBox="0 0 24 24"><path d="M7 7L17 17M17 7L7 17"/></svg></button>`;
+const ask9 = (k, name, L) => { const n = L.filter(known9).length; return `<div class="sure9"><p><b>Remove ${name}?</b>${n ? `You will lose your progress on ${n === 1 ? 'this line' : `${n} learned lines`}, and ${n === 1 ? 'it' : 'they'} won't come back for review.` : 'You can always start again.'}</p><div class="pair9"><button class="alt" data-rmno>Keep</button><button class="go" data-rmyes="${k}">Remove</button></div></div>`; };
+const rmLines = k => k.includes('.') ? ALL9.filter(x => x.k === k) : linesOf(k).filter(act9);
+function active9() { // everything you are learning right now, the latest first
+  const on = ALL9.filter(act9), when = L => Math.max(...L.map(x => Z.op[x.k].t || 0)), ids = [...new Set(on.map(x => x.o.id))].filter(id => id !== 'traps').map(id => [id, when(on.filter(x => x.o.id === id))]).sort((a, b) => b[1] - a[1]).map(e => e[0]), tricks = on.filter(x => x.o.id === 'traps'), late = due9().length;
+  if (!on.length) { const n = next9(); return `<button class="solve" data-ln="${n.k}" aria-label="Start with ${n.o.name}, ${n.l.name}">${word('START', inlay(meNow()))}</button><p class="next9"><b>${n.o.name}</b><br>${n.l.name}</p><p class="note none9">You are not learning anything yet. Start here, or pick an opening from White, Black or Tricks. It will show up in this tab.</p>`; }
+  return (late ? `<button class="rev9" data-ln="due"><span class="cal"><i>Due</i><b>${late}</b></span><span><b>Review</b><small>${late === 1 ? 'One line is' : `${late} lines are`} ready to be played again</small></span></button>` : '') +
+    (ids.length ? `<div class="acts9">${ids.map(id => { const L = linesOf(id), o = L[0].o, g = L.filter(known9).length, n = L.find(x => !known9(x)), soon = n ? 0 : Math.min(...L.map(x => Z.op[x.k].d));
+      return `<div class="act9">${sure9 === id ? ask9(id, o.name, L) : `<button class="open9" data-op="${id}" aria-haspopup="dialog" aria-label="${o.name}, ${g} of ${L.length} lines learned">${mini9(SHOW9[id][1], L[0].side)}<span class="mid"><b>${o.name}</b><small>${g} of ${L.length} lines learned</small><span class="bits9">${L.map(x => `<i${known9(x) ? ' class="y"' : ''}></i>`).join('')}</span></span></button>${cross9(id, o.name)}${n ? `<button class="nx9" data-ln="${n.k}"><span><small>${g ? 'Next line' : 'Start with'}</small><b>${n.l.name}</b></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5L18.500 12L8 19Z"/></svg></button>` : `<p class="fin9">${tick9}All learned. ${backIn9(soon)}.</p>`}`}</div>`; }).join('')}</div>` : '') +
+    (tricks.length ? `<h3>Tricks</h3><div class="lines9">${tricks.map(x => own9(x, '')).join('')}</div>` : '');
 }
-const shelf9 = () => Math.min(2, Math.max(0, Z.x.lt | 0)); // the tab you were on: White, Black or Tricks
+const own9 = (x, at, first, i = null) => sure9 === x.k ? ask9(x.k, x.l.name, [x]) : act9(x) ? `<div class="own9">${lineRow(x, i, at, first)}${cross9(x.k, x.l.name)}</div>` : lineRow(x, i, at, first);
+function learn() {
+  loadSet(Z.pcs); const at = shelf9(), late = due9().length;
+  $('lbody').innerHTML = `<div class="seg2 tab9"><button data-shelf="3" aria-pressed="${at === 3}">Active${late ? `<em>${late}</em>` : ''}</button>${SHELF9.map(([t], i) => `<button data-shelf="${i}" aria-pressed="${i === at}">${t}</button>`).join('')}</div>` + (at === 3 ? active9() : (shelf9() === 2 ? [[0, 0, 'As White'], [1, 0, 'As Black'], [0, 1, 'Risky, as White'], [1, 1, 'Risky, as Black']].map(([c, q, t]) => `<h3>${t}</h3>${q && !c ? '<p class="note risk9">These lose something if your opponent knows them. Best for blitz.</p>' : ''}<div class="lines9">${linesOf('traps').filter(x => x.side === c && x.part === q).map((x, i) => lineRow(x, i)).join('')}</div>`).join('') :
+      SHELF9[shelf9()][1].map(([t, ids]) => `<h3>${t}</h3><div class="list9">${ids.map(id => { const L = linesOf(id), g = L.filter(known9).length, o = L[0].o; return `<button class="open9" data-op="${id}" aria-haspopup="dialog" aria-label="${o.name}, ${g} of ${L.length} lines learned">${mini9(SHOW9[id][1], L[0].side)}<span class="mid"><b>${o.name}</b><small>${SHOW9[id][0]}</small><span class="bits9">${L.map(x => `<i${known9(x) ? ' class="y"' : ''}></i>`).join('')}</span></span>${g === L.length ? tick9 : '<em class="go9" aria-hidden="true"></em>'}</button>`; }).join('')}</div>`).join('')));
+}
+const shelf9 = () => Z.x.ls >= 0 && Z.x.ls <= 3 ? Z.x.ls | 0 : ALL9.some(act9) ? 3 : 0; // the tab you were on: White, Black, Tricks or Active
 const lineRow = (x, i, at = '', first) => `<button data-ln="${x.k}">${known9(x) ? tick9 : `<i>${i === null ? '' : i + 1}</i>`}<span><b>${x.l.name}</b><small>${at ? `<q>${at}</q>` : ''}${known9(x) ? backIn9(Z.op[x.k].d) : `${turns9(x)} moves`}</small></span>${first ? `<em>${linesOf(x.o.id).some(known9) ? 'Next' : 'Start here'}</em>` : ''}</button>`;
 const backIn9 = d => { const n = d - today(); return n <= 0 ? 'Ready to review' : n === 1 ? 'Back tomorrow' : `Back in ${n} days`; };
 function openLines(id) {
-  const D = $('openD'), L = linesOf(id), o = L[0].o, go1 = L.find(x => !known9(x)); D.innerHTML = `<div class="ladT"><h2 id="openH">${o.name}</h2><button data-shut>Close</button></div><p class="note">${o.about}</p>${groups9(L).map(([t, moves, G]) => `<h3>${t}</h3>${moves ? `<p class="same9">${moves}</p>` : ''}<div class="lines9${G.length > 1 ? ' tree9' : ''}">${G.map(([x, at]) => lineRow(x, null, at, x === go1)).join('')}</div>`).join('')}`;
-  if (!D.open) D.showModal(); D.scrollTop = 0; document.activeElement?.blur();
+  const D = $('openD'), L = linesOf(id), o = L[0].o, go1 = L.find(x => !known9(x)); D.dataset.id = id; const top = D.open ? D.scrollTop : 0; D.innerHTML = `<div class="ladT"><h2 id="openH">${o.name}</h2><button data-shut>Close</button></div><p class="note">${o.about}</p>${groups9(L).map(([t, moves, G]) => `<h3>${t}</h3>${moves ? `<p class="same9">${moves}</p>` : ''}<div class="lines9${G.length > 1 ? ' tree9' : ''}">${G.map(([x, at]) => own9(x, at, x === go1)).join('')}</div>`).join('')}`;
+  if (!D.open) D.showModal(); D.scrollTop = top; document.activeElement?.blur();
 }
 const moves9 = (text, before = []) => { R.setup(null, before); return [...text.matchAll(/([^\s{}]+)(?:\s*\{([^}]*)\})?/g)].map(t => { const m = R.legal().find(q => R.san(q) === t[1]), u = R.uci(m); R.make(m); return { s: t[1], u, why: t[2] || '' }; }); }, steps9 = x => x.steps ||= moves9(x.l.m), turns9 = x => { const n = [...x.l.m.replace(/\{[^}]*\}/g, '').matchAll(/\S+/g)].length; return Math.ceil((n - x.side) / 2); };
-$('learn').onclick = e => { const a = e.target.closest('[data-ln]')?.dataset.ln, o = e.target.closest('[data-op]')?.dataset.op; if (o) { knock(230, .2); return openLines(o); } if (a === 'due') { lesson(due9()[0], true); Q.due = 1; return; } if (a) { const x = ALL9.find(y => y.k === a); return lesson(x, known9(x)); } const t = e.target.closest('[data-shelf]')?.dataset.shelf; if (t) { Z.x.lt = +t; keep(); knock(230, .2); learn(); } };
-$('openD').onclick = e => { const D = $('openD'), a = e.target.closest('[data-ln]')?.dataset.ln; if (e.target === D || e.target.closest('[data-shut]')) return D.close(); if (!a) return; D.close(); const x = ALL9.find(y => y.k === a); lesson(x, known9(x)); };
+$('learn').onclick = e => { if (remove9(e, learn)) return; const a = e.target.closest('[data-ln]')?.dataset.ln, o = e.target.closest('[data-op]')?.dataset.op; if (o) { knock(230, .2); return openLines(o); } if (a === 'due') { lesson(due9()[0], true); Q.due = 1; return; } if (a) { const x = ALL9.find(y => y.k === a); return lesson(x, known9(x)); } const t = e.target.closest('[data-shelf]')?.dataset.shelf; if (t) { Z.x.ls = +t; sure9 = ''; keep(); knock(230, .2); learn(); } };
+function remove9(e, again) { // the cross asks first, right where it is
+  const a = e.target.closest('[data-rm]')?.dataset.rm, y = e.target.closest('[data-rmyes]')?.dataset.rmyes; if (!a && !y && !e.target.closest('[data-rmno]')) return false; knock(180, .2);
+  if (y) { const L = rmLines(y), name = y.includes('.') ? L[0]?.l.name : L[0]?.o.name; forget9(L); toast(`<span><b>${name}</b><br>Removed from Active.</span>`); } sure9 = a || ''; again(); return true;
+}
+$('openD').onclick = e => { if (remove9(e, () => { openLines($('openD').dataset.id); learn(); })) return; const D = $('openD'), a = e.target.closest('[data-ln]')?.dataset.ln; if (e.target === D || e.target.closest('[data-shut]')) { sure9 = ''; D.close(); return learn(); } if (!a) return; D.close(); const x = ALL9.find(y => y.k === a); lesson(x, known9(x)); };
 
 // ---- One lesson. mem: from memory, without the arrow
 function lesson(x, mem = false) {
   if (!x) return go('learn'); const m = steps9(x); E.load(E.START); Q = { p: { id: 'learn', fen: E.START, m: m.map(t => t.u), r: 0, t: '' }, mode: 'learn', th: '', run: null, me: x.side, i: 0, moves: [], state: 'wait', hints: 0, scored: true, delta: null, auto: false, did: [], at: Date.now(), go: 0, x, st: m, mem, slips: 0, help: 0, oops: '' };
-  const q = Q; clearTimeout(nextT); Z.x.lo = x.o.id; keep(); view = 'puzzle'; for (const k of ['home', 'learn', 'battle', 'friends', 'trophies', 'stats', 'setup']) $(k).hidden = true; $('puzzle').hidden = false; $('nav').hidden = document.querySelector('main').hidden = true; scrollTo(0, 0); Q = q; sel = -1; hint = 0; cells.forEach(b => b._k = null); loadSet(Z.pcs); turn9();
+  const q = Q; clearTimeout(nextT); Z.x.lo = x.o.id; if (!act9(x)) touch9(x.k, { b: 1 }); keep(); view = 'puzzle'; for (const k of ['home', 'learn', 'battle', 'friends', 'trophies', 'stats', 'setup']) $(k).hidden = true; $('puzzle').hidden = false; $('nav').hidden = document.querySelector('main').hidden = true; scrollTo(0, 0); Q = q; sel = -1; hint = 0; cells.forEach(b => b._k = null); loadSet(Z.pcs); turn9();
 }
 function turn9() { // whose move is it in the line?
   const q = Q, i = q.i; sel = -1; hint = 0; if (i >= q.st.length) return end9(); const my = i % 2 === q.me;
@@ -2379,7 +2404,7 @@ function play9(m, dropped) { // the learner's move
 }
 // The other move is taught in three steps: walk (arrows and reasons), try (the same again without arrows), test (it turns up unannounced when you play from memory)
 const bit9 = (x, w) => 1 << WHAT9[x.k].indexOf(w), knowsAlt9 = (x, w) => !!((Z.op[x.k]?.w || 0) & bit9(x, w));
-function mark9(x, w, on) { const o = Z.op[x.k] ||= { s: 0, d: 0, n: 0 }; o.w = on ? (o.w || 0) | bit9(x, w) : (o.w || 0) & ~bit9(x, w); keep(); }
+function mark9(x, w, on) { const o = Z.op[x.k] || {}; touch9(x.k, { w: on ? (o.w || 0) | bit9(x, w) : (o.w || 0) & ~bit9(x, w) }); keep(); }
 function aside9(how) { // leave the line for a moment and play the other move
   const q = Q, at = q.i; q.main = { st: q.st, m: q.p.m, at, slips: q.slips, how }; q.st = [...q.st.slice(0, at), ...q.alt]; q.p.m = q.st.map(t => t.u); fork9(how);
 }
@@ -2419,7 +2444,7 @@ function freeCard(q, b, meta) {
 function skip9() { const q = Q; (q.asked ||= new Set()).add(q.what); q.what = null; q.oops = ''; turn9(); }
 function end9() {
   const q = Q; if (q.main) { const m = q.main; m.ok = q.slips - m.from < 2; if (m.how !== 'walk') mark9(q.x, q.what, m.ok); if (m.how === 'test') m.slips = q.slips; q.state = 'told'; sound.win(); return draw(); } q.state = 'done'; if (!q.mem) sound.win(); else {
-    const r = Z.op[q.x.k] || { s: 0, d: 0, n: 0 }, was = linesOf(q.x.o.id).every(known9), s = q.slips > 2 ? 1 : q.slips ? Math.max(1, r.s) : Math.min(REST9.length, r.s + 1); Z.op[q.x.k] = { ...r, s, d: today() + REST9[s - 1], n: r.n + 1 }; keep(); q.whole = !was && linesOf(q.x.o.id).every(known9); q.whole ? sound.cup() : sound.win(); }
+    const r = Z.op[q.x.k] || { s: 0, d: 0, n: 0 }, was = linesOf(q.x.o.id).every(known9), s = q.slips > 2 ? 1 : q.slips ? Math.max(1, r.s) : Math.min(REST9.length, r.s + 1); touch9(q.x.k, { s, d: today() + REST9[s - 1], n: r.n + 1 }); keep(); q.whole = !was && linesOf(q.x.o.id).every(known9); q.whole ? sound.cup() : sound.win(); }
   draw();
 }
 function point9(q, u = q.p.m[q.i]) { // the arrow for the move to play
@@ -2489,7 +2514,7 @@ function guestId() { let g = ''; try { g = localStorage.getItem('zugzwang-guest'
 const size = z => z.n + z.ok + z.revs + z.seen.length + Object.keys(z.won).length;
 function blend(a, b) { // two devices played apart: keep the one with more, and never lose anything won on the other
   const [x, y] = size(b) > size(a) ? [structuredClone(b), a] : [structuredClone(a), b]; for (const k of ['ok', 'top', 'peak', 'mates', 'revs', 'rush', 'surv']) x[k] = Math.max(x[k], y[k]); for (const k of ['seen', 'met']) x[k] = [...new Set([...x[k], ...y[k]])];
-  for (const k of ['got', 'rare']) for (const i in y[k]) x[k][i] = Math.max(x[k][i] || 0, y[k][i]); x.won = { ...y.won, ...x.won }; x.nick ||= y.nick; x.dy = blendDays(a.dy, b.dy); x.x.pz = Math.max(oldHand(a), oldHand(b)); if (a.x.wm || b.x.wm) x.x.wm = Math.max(a.x.wm || 0, b.x.wm || 0); x.games = [...new Map([...y.games, ...x.games].map(g => [g.t, g])).values()].sort((p, q) => q.t - p.t).slice(0, 20); x.duel = x.duel.map((v, i) => Math.max(v, y.duel[i])); for (const i in y.vs) x.vs[i] = (x.vs[i] || [0, 0]).map((v, j) => Math.max(v, y.vs[i][j])); return x;
+  for (const k of ['got', 'rare']) for (const i in y[k]) x[k][i] = Math.max(x[k][i] || 0, y[k][i]); x.won = { ...y.won, ...x.won }; for (const k in y.op) { const p = x.op[k], q = y.op[k]; if (!p || (q.t || 0) > (p.t || 0) || (q.t || 0) === (p.t || 0) && q.s > p.s) x.op[k] = { ...q }; } x.nick ||= y.nick; x.dy = blendDays(a.dy, b.dy); x.x.pz = Math.max(oldHand(a), oldHand(b)); if (a.x.wm || b.x.wm) x.x.wm = Math.max(a.x.wm || 0, b.x.wm || 0); x.games = [...new Map([...y.games, ...x.games].map(g => [g.t, g])).values()].sort((p, q) => q.t - p.t).slice(0, 20); x.duel = x.duel.map((v, i) => Math.max(v, y.duel[i])); for (const i in y.vs) x.vs[i] = (x.vs[i] || [0, 0]).map((v, j) => Math.max(v, y.vs[i][j])); return x;
 }
 function recheck() { if (NET.uid && NET.cloud && !Q && !D && !NET.busy) { NET.cloud = false; backup(); } }
 let leftAt = 0; addEventListener('online', recheck); document.addEventListener('visibilitychange', () => { if (document.hidden) leftAt = Date.now(); else if (Date.now() - leftAt > 180000) recheck(); });
