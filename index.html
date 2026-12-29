@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="En Pawssant">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/180.png">
-<meta name="zv" content="117">
+<meta name="zv" content="120">
 <style id="updS">#upd{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top,0px));transform:translateX(-50%);width:min(calc(100% - 20px),400px);background:#e8b04a;color:#23140a;border-radius:18px;padding:8px 8px 8px 16px;display:flex;gap:10px;align-items:center;justify-content:space-between;z-index:9;line-height:1.2;box-shadow:0 10px 30px #0008}#upd[hidden]{display:none}#upd button{flex:none;min-height:44px;padding:0 18px;border-radius:13px;font-weight:700;background:#23140a;color:#fff3df}body:has(#puzzle:not([hidden])) #upd{display:none}</style>
 <link rel="icon" href="icons/192.png">
 <style>
@@ -249,7 +249,7 @@ function clean(o) {
   if (typeof o.pick === 'string') z.pick = [...new Set(o.pick)].filter(k => /[fpsdchtlar123bm]/.test(k)).join('');
   z.games = cleanGames(o.games); z.dy = cleanDays(o.dy); if (o.pcs in SETS) z.pcs = o.pcs; if (typeof o.deck === 'string' && /^[a-z]{2,8}$/.test(o.deck)) z.deck = o.deck; if (['night', 'day', 'auto'].includes(o.look)) z.look = o.look; z.me = Math.min(6, Math.max(0, num(o.me))); if (Object.hasOwn(HUES, o.hue)) z.hue = o.hue; for (const k of ['met', 'pond']) if (Array.isArray(o[k])) z[k] = [...new Set(o[k])].filter(x => /^[a-z]{2,8}$/.test(x)); for (const [k, v] of Object.entries(o.rare || {})) if (/^[a-z]{2,8}$/.test(k)) z.rare[k] = num(v);
   if (Array.isArray(o.seen)) z.seen = o.seen.filter(x => /^\w{5}$/.test(x)); if (Array.isArray(o.h)) z.h = o.h.map(num).slice(-400);
-  for (const [k, v] of Object.entries(o.op || {})) if (/^[a-z]{2,10}\.[a-z0-9-]{2,16}$/.test(k)) z.op[k] = { s: Math.min(6, Math.max(0, num(v?.s))), d: num(v?.d), n: num(v?.n) };
+  for (const [k, v] of Object.entries(o.op || {})) if (/^[a-z]{2,10}\.[a-z0-9-]{2,16}$/.test(k)) z.op[k] = { s: Math.min(6, Math.max(0, num(v?.s))), d: num(v?.d), n: num(v?.n), ...(num(v?.w) ? { w: Math.min(15, num(v.w)) } : {}) };
   for (const [k, v] of Object.entries(o.miss || {})) if (/^\w{5}$/.test(k)) z.miss[k] = { s: num(v?.s), due: num(v?.due), n: num(v?.n) };
   if (typeof o.nick === 'string') z.nick = o.nick.trim().slice(0, 14); if (Array.isArray(o.duel)) z.duel = [0, 1, 2].map(i => num(o.duel[i])); for (const [k, v] of Object.entries(o.vs || {})) if (/^[\w-]{1,80}$/.test(k)) z.vs[k] = [num(v?.[0]), num(v?.[1])];
   if (/^[0-5]$/.test(o.who)) z.who = String(o.who); z.tie = o.tie ? 1 : 0; if (Object.hasOwn(HATNAME, o.hat)) z.hat = o.hat; if (Object.hasOwn(DYES, o.dye)) z.dye = o.dye; for (const k of ['x', 'won']) for (const [a, v] of Object.entries(o[k] || {})) if (/^\w{1,8}$/.test(a)) z[k][a] = num(v);
@@ -1124,7 +1124,7 @@ function card() {
   const show = () => { if (!c.firstChild) c.innerHTML = '<div class="coach"></div><div class="bub"><div class="say"></div></div><div class="acts"></div>'; const [C, B, A] = c.children; warmBar(q); if (q.mode === 'warm' && face === 'idle' && WU) face = WMOOD[Math.min(2, WU.round)]; face = secret(q, face); if (mood !== face + coachNow() || !C.firstChild) { mood = face + coachNow(); C.innerHTML = COACH(face); if (!still()) C.animate([{ transform: 'translateY(7px) scale(.96)' }, { transform: 'translateY(-4px) scale(1.02)', offset: .55 }, { transform: 'none' }], { duration: 340, easing: 'ease-out' }); }
     const h = `<h3>${title}</h3>${body}<small>${meta}</small>`; if (B.firstChild._h !== h) { B.firstChild.innerHTML = h; B.firstChild._h = h; B.firstChild.scrollTop = 0; } if (A._h !== btn) { A.innerHTML = btn; A._h = btn; } fitCard(); };
   if (q.mode === 'review') { [face, title, body, meta, btn] = rvCard(q, b); return show(); }
-  if (q.mode === 'learn') { if (q.state === 'wait' && q.i) return; [face, title, body, meta, btn] = lnCard(q, b); show(); if (q.state === 'go' && (!q.mem || q.help > 1)) point9(q); return; }
+  if (q.mode === 'learn') { if (q.state === 'wait' && q.i) return; [face, title, body, meta, btn] = lnCard(q, b); show(); if (q.state === 'go' && (q.help > 1 || (q.main ? q.main.how === 'walk' : !q.mem))) point9(q); return; }
   if (q.run) {
     if (q.mode === 'game') { [face, title, body, meta, btn] = gameCard(q, b); return show(); } if (q.run.duel) { face = q.state === 'wrong' ? 'sad' : q.state === 'done' ? 'happy' : q.run.hits && q.i < 2 ? 'happy' : 'idle'; title = q.state === 'over' ? 'That is the battle' : q.state === 'wrong' ? q.late ? 'Too slow!' : 'Missed. Next one!' : `${col} to play`; body = `<p>${once('r', () => q.run.hits + q.run.miss ? line('run') : q.mode && BATTLES[q.run.duel.m][1])}</p>`; btn = b('quit', 'Give up'); return show(); } const t = q.run, name = q.mode === 'rush' ? 'Rush' : 'Survival'; $('info').textContent = q.mode === 'rush' ? '' : `${t.hits} solved`;
     if (q.state === 'over') { $('info').textContent = `${name} over`; const rec = t.record && t.hits; face = rec ? 'wow' : t.hits ? 'happy' : 'sad'; title = rec ? `${t.hits} solved. New best!` : `${t.hits} solved`; body = q.missed ? `<p>The answer was <b>${answer()}</b>. ${q.why}</p>` : `<p>${t.miss > 2 ? 'Three misses, so that is the end of this one.' : Date.now() >= t.end && q.mode === 'rush' ? 'Time is up. Good run.' : 'You stopped the run.'}</p>`; if (t.miss) body += `<p>${t.miss === 1 ? 'The one you missed comes' : 'The ones you missed come'} back tomorrow.</p>`; meta = rec ? '' : `Your best is ${Z[q.mode]}`; btn = b('home', 'Finish') + b('again', 'Go again', 'go'); }
@@ -2366,7 +2366,7 @@ function lesson(x, mem = false) {
 }
 function turn9() { // whose move is it in the line?
   const q = Q, i = q.i; sel = -1; hint = 0; if (i >= q.st.length) return end9(); const my = i % 2 === q.me;
-  if (!q.mem && !q.main && !my) { const w = (WHAT9[q.x.k] || []).find(a => a[0] === i && !q.asked?.has(a)); if (w) { q.what = w; q.alt = moves9(w[1], q.p.m.slice(0, i)); q.state = 'ask'; draw(); return; } } 
+  if (!q.main && !my) { const w = (WHAT9[q.x.k] || []).find(a => a[0] === i && !q.asked?.has(a)); if (w) { q.what = w; q.alt = moves9(w[1], q.p.m.slice(0, i)); if (q.mem && knowsAlt9(q.x, w)) return aside9('test'); q.state = 'ask'; draw(); return; } }
   q.state = my ? 'go' : 'wait'; if (my) q.help = 0; draw();
   if (!my) setTimeout(() => { if (Q !== q || q.i !== i || q.state !== 'wait') return; move(q.p.m[i], true); turn9(); }, i ? 620 : 750);
 }
@@ -2375,16 +2375,22 @@ function play9(m, dropped) { // the learner's move
   q.slips++; q.help++; q.oops = s; q.state = 'wrong'; sel = -1; const n = q.moves.length; q.moves.push(u); E.make(m); sliding = dropped ? '' : u; sound.wrong(); draw(); if (!still()) $('board').parentNode.animate([0, -3, 2, -1, 0].map(x => ({ transform: `translateX(${x}px)` })), { duration: 320 });
   setTimeout(() => { if (Q !== q || q.state !== 'wrong') return; E.unmake(); q.moves.length = n; q.state = 'go'; draw(); }, 950);
 }
-function aside9() { // leave the line for a moment and play the other move
-  const q = Q; if (q.state !== 'ask') return; const at = q.i; q.main = { st: q.st, m: q.p.m, at, slips: q.slips }; q.st = [...q.st.slice(0, at), ...q.alt]; q.p.m = q.st.map(t => t.u); q.state = 'wait'; q.oops = ''; draw(); setTimeout(() => { if (Q === q && q.main && q.i === at && q.state === 'wait') { move(q.p.m[at], true); turn9(); } }, 350);
+// The other move is taught in three steps: walk (arrows and reasons), try (the same again without arrows), test (it turns up unannounced when you play from memory)
+const bit9 = (x, w) => 1 << WHAT9[x.k].indexOf(w), knowsAlt9 = (x, w) => !!((Z.op[x.k]?.w || 0) & bit9(x, w));
+function mark9(x, w, on) { const o = Z.op[x.k] ||= { s: 0, d: 0, n: 0 }; o.w = on ? (o.w || 0) | bit9(x, w) : (o.w || 0) & ~bit9(x, w); keep(); }
+function aside9(how) { // leave the line for a moment and play the other move
+  const q = Q, at = q.i; q.main = { st: q.st, m: q.p.m, at, slips: q.slips, how }; q.st = [...q.st.slice(0, at), ...q.alt]; q.p.m = q.st.map(t => t.u); fork9(how);
+}
+function fork9(how) { // back to where the lines split, and the opponent plays the other move
+  const q = Q, m = q.main; m.how = how; m.from = q.slips; while (q.i > m.at) { E.unmake(); q.i--; } q.moves.length = m.at; q.state = 'wait'; q.oops = ''; sel = -1; draw(); setTimeout(() => { if (Q === q && q.main === m && q.i === m.at && q.state === 'wait') { move(q.p.m[m.at], true); turn9(); } }, 500);
 }
 function back9() { // take the other moves back and go on with the line
   const q = Q, m = q.main; if (!m) return; while (q.i > m.at) { E.unmake(); q.i--; } q.moves.length = m.at; q.st = m.st; q.p.m = m.m; q.slips = m.slips; q.main = null; skip9();
 }
 function skip9() { const q = Q; (q.asked ||= new Set()).add(q.what); q.what = null; q.oops = ''; turn9(); }
 function end9() {
-  const q = Q; if (q.main) { q.state = 'told'; sound.win(); return draw(); } q.state = 'done'; if (!q.mem) sound.win(); else {
-    const r = Z.op[q.x.k] || { s: 0, d: 0, n: 0 }, was = linesOf(q.x.o.id).every(known9), s = q.slips > 2 ? 1 : q.slips ? Math.max(1, r.s) : Math.min(REST9.length, r.s + 1); Z.op[q.x.k] = { s, d: today() + REST9[s - 1], n: r.n + 1 }; keep(); q.whole = !was && linesOf(q.x.o.id).every(known9); q.whole ? sound.cup() : sound.win(); }
+  const q = Q; if (q.main) { const m = q.main; m.ok = q.slips - m.from < 2; if (m.how !== 'walk') mark9(q.x, q.what, m.ok); if (m.how === 'test') m.slips = q.slips; q.state = 'told'; sound.win(); return draw(); } q.state = 'done'; if (!q.mem) sound.win(); else {
+    const r = Z.op[q.x.k] || { s: 0, d: 0, n: 0 }, was = linesOf(q.x.o.id).every(known9), s = q.slips > 2 ? 1 : q.slips ? Math.max(1, r.s) : Math.min(REST9.length, r.s + 1); Z.op[q.x.k] = { ...r, s, d: today() + REST9[s - 1], n: r.n + 1 }; keep(); q.whole = !was && linesOf(q.x.o.id).every(known9); q.whole ? sound.cup() : sound.win(); }
   draw();
 }
 function point9(q) { // the arrow for the move to play
@@ -2394,22 +2400,27 @@ function point9(q) { // the arrow for the move to play
 function lnCard(q, b) {
   const x = q.x, i = q.i, t = q.st[i], last = q.st[i - 1], foe = q.me ? 'White' : 'Black', total = turns9(x), done = Math.floor((i + 1 - q.me) / 2); $('info').textContent = x.o.id === 'traps' ? x.l.name : x.o.name; const meta = q.main ? `What if ${q.alt[0].s}?` : `${x.l.name} · ${Math.min(total, done + (q.state === 'done' ? 0 : 1))} of ${total}`;
   if (q.state === 'done') {
-    if (!q.mem) return ['happy', 'That is the line', `<p>${x.l.end}</p><p>Now play it from memory.</p>`, x.l.name, b('l:mem', 'From memory', 'go') + b('l:again', 'Once more')];
+    if (!q.mem) return ['happy', 'That is the line', `<p>${x.l.end}</p><p>Now play it from memory.${(WHAT9[x.k] || []).some(w => knowsAlt9(x, w)) ? ` ${foe} might try the other move too.` : ''}</p>`, x.l.name, b('l:mem', 'From memory', 'go') + b('l:again', 'Once more')];
     const more = q.due && due9().length, n = more ? null : next9(), when = backIn9(Z.op[x.k].d).toLowerCase(), clean = !q.slips;
     return [q.whole ? 'wow' : clean ? 'star' : 'happy', q.whole ? `${x.o.name}: done!` : clean ? 'Perfect!' : 'Line learned', `<p>${q.whole ? 'You know every line of it. ' : ''}${x.l.end}</p>`, `${clean ? 'No slips' : `${q.slips} ${q.slips === 1 ? 'slip' : 'slips'}`}. It comes ${when}.`, (more ? b('l:due', `Next review`, 'go') : n ? b('l:next', 'Next line', 'go') : '') + b('l:again', 'Again') + (more || n ? '' : b('l:out', 'Done', 'go'))];
   }
-  if (q.state === 'ask') return ['think', `What if ${foe} plays ${q.alt[0].s}?`, `<p>In this line ${foe} plays ${t.s}. But they could also play <b>${q.alt[0].s}</b>. Do you know what to do then?</p>`, meta, b('l:what', 'Show me', 'go') + b('l:skip', 'Go on')];
-  if (q.state === 'told') return ['happy', 'Now you know', `<p>${q.what[2]}</p>`, `After ${q.alt[0].s}`, b('l:back', 'Back to the line', 'go')];
+  if (q.state === 'ask') return ['think', `What if ${foe} plays ${q.alt[0].s}?`, `<p>In this line ${foe} plays ${t.s}. But they could also play <b>${q.alt[0].s}</b>. Do you know what to do then?</p>`, meta, b('l:what', 'Teach me', 'go') + b('l:skip', 'Skip')];
+  if (q.state === 'told') {
+    const m = q.main, at = `After ${q.alt[0].s}`, end = `<p>${q.what[2]}</p>`; if (m.how === 'walk') return ['happy', 'Now you try', `${end}<p>Play it again, this time without arrows.</p>`, at, b('l:try', 'Your turn', 'go') + b('l:back', 'Skip')];
+    if (m.ok) return ['star', m.how === 'try' ? 'You know it!' : 'Right answer!', end, at, b('l:back', 'Back to the line', 'go')];
+    return ['think', 'Almost', `${end}<p>Once more, so it sticks?</p>`, at, b('l:try', 'Try again', 'go') + b('l:back', 'Go on')];
+  }
   if (q.state === 'wait') return ['idle', x.l.name, `<p>You play ${q.me ? 'Black' : 'White'}.</p>`, meta, ''];
   if (q.state === 'wrong') return ['sad', 'Not this one', `<p><b>${q.oops}</b> is not the move here.</p>`, meta, ''];
   const told = q.i && last ? `<p>${foe} played <b>${last.s}</b>.${last.why ? ` ${last.why}` : ''}</p>` : '';
-  if (q.main) return [q.oops ? 'think' : 'awake', `Play ${t.s}`, `${told}<p>${t.why}</p>`, meta, b('l:back', 'Back to the line')];
-  if (!q.mem) return [q.oops ? 'think' : 'idle', `Play ${t.s}`, `${told}<p>${t.why}</p>`, meta, b('l:mem', 'I know this one')];
-  if (q.help > 1) return ['think', `It is ${t.s}`, `<p>${t.why}</p>`, meta, b('l:walk', 'Walk me through it')];
-  return [q.help ? 'think' : 'awake', q.help ? 'Think again' : 'Your move', q.help ? `<p>${t.why.replace(/\b(O-O(-O)?|[KQRBN]?[a-h]?[1-8]?x?[a-h][1-8](=[QRBN])?[+#]?)(?![\w-])/g, m => m === t.s ? 'this move' : m)}</p>` : told || '<p>What comes first?</p>', meta, b('l:hint', q.help ? 'Show me' : 'Hint') + b('l:walk', 'Walk me through it')];
+  if (q.main?.how === 'walk') return [q.oops ? 'think' : 'awake', `Play ${t.s}`, `${told}<p>${t.why}</p>`, meta, b('l:back', 'Back to the line')];
+  if (!q.mem && !q.main) return [q.oops ? 'think' : 'idle', `Play ${t.s}`, `${told}<p>${t.why}</p>`, meta, b('l:mem', 'I know this one')];
+  const walk = q.main ? b('l:teach', 'Teach me again') : b('l:walk', 'Walk me through it');
+  if (q.help > 1) return ['think', `It is ${t.s}`, `<p>${t.why}</p>`, meta, walk];
+  return [q.help ? 'think' : 'awake', q.help ? 'Think again' : 'Your move', q.help ? `<p>${t.why.replace(/\b(O-O(-O)?|[KQRBN]?[a-h]?[1-8]?x?[a-h][1-8](=[QRBN])?[+#]?)(?![\w-])/g, m => m === t.s ? 'this move' : m)}</p>` : told || '<p>What comes first?</p>', meta, b('l:hint', q.help ? 'Show me' : 'Hint') + walk];
 }
 function lnClick(a) {
-  const q = Q, x = q.x; if (a === 'l:what') return aside9(); if (a === 'l:skip' && q.state === 'ask') return skip9(); if (a === 'l:back' && (q.state === 'told' || q.state === 'go')) return back9(); if (a === 'l:mem') lesson(x, true); if (a === 'l:again') { const d = q.due; lesson(x, q.mem); Q.due = d; } if (a === 'l:walk') lesson(x, false); if (a === 'l:hint' && q.state === 'go') { q.help++; q.slips++; draw(); } if (a === 'l:next') { const n = next9(); n ? lesson(n) : go('learn'); } if (a === 'l:due') { lesson(due9()[0], true); Q.due = 1; } if (a === 'l:out') go('learn');
+  const q = Q, x = q.x; if (a === 'l:what' && q.state === 'ask') return aside9('walk'); if (a === 'l:try' && q.state === 'told') { if (q.main.how === 'test') q.main.slips = q.slips; return fork9('try'); } if (a === 'l:teach' && q.main && q.state === 'go') { if (q.main.how === 'test') { q.main.slips = q.slips; mark9(x, q.what, false); } return fork9('walk'); } if (a === 'l:skip' && q.state === 'ask') return skip9(); if (a === 'l:back' && (q.state === 'told' || q.state === 'go')) return back9(); if (a === 'l:mem') lesson(x, true); if (a === 'l:again') { const d = q.due; lesson(x, q.mem); Q.due = d; } if (a === 'l:walk') lesson(x, false); if (a === 'l:hint' && q.state === 'go') { q.help++; q.slips++; draw(); } if (a === 'l:next') { const n = next9(); n ? lesson(n) : go('learn'); } if (a === 'l:due') { lesson(due9()[0], true); Q.due = 1; } if (a === 'l:out') go('learn');
 }
 document.querySelectorAll('.two9').forEach(d => d.onclick = e => { const b = e.target.closest('[data-v]'); if (b) go(b.dataset.v); });
 
@@ -2573,7 +2584,7 @@ function gameClick(a) { const d = D; if (!d) return; if (a === 'gdraw' && !d.ove
 function askResign() { $('vs').innerHTML = '<h2 id="vsH">Resign this game?</h2><p>It counts as a loss.</p><div class="two"><button class="alt" data-vs="resign">Resign</button><button class="go" data-vs="shut">Keep playing</button></div>'; if (!$('vs').open) $('vs').showModal(); }
 
 // ---- The bot. Same game screen, but the moves come from Oxblood, set to a rating that was measured in hundreds of games.
-const BOTS = { 400: [1, 900], 500: [1, 720], 600: [1, 550], 700: [1, 440], 800: [1, 340], 900: [1, 265], 1000: [1, 200], 1100: [2, 290], 1200: [2, 225], 1300: [2, 180], 1400: [2, 140], 1500: [2, 110], 1600: [3, 80], 1700: [3, 40], 1800: [4, 55], 1900: [4, 33], 2000: [5, 60], 2100: [5, 42], 2200: [5, 0], 2300: [5.5, 0], 2400: [6, 0], 2500: [0, 0, 5000], 2600: [0, 0, 12000], 2700: [0, 0, 26000], 2800: [0, 0, 52000], 2900: [0, 0] }; // from 2500 up it is the strong brain: the third number is how many positions it may look at
+const BOTS = { 400: [1, 900], 500: [1, 720], 600: [1, 550], 700: [1, 440], 800: [1, 340], 900: [1, 265], 1000: [1, 200], 1100: [2, 290], 1200: [2, 225], 1300: [2, 180], 1400: [2, 140], 1500: [2, 110], 1600: [3, 80], 1700: [3, 40], 1800: [4, 55], 1900: [4, 33], 2000: [5, 60], 2100: [5, 42], 2200: [5, 0], 2300: [5.5, 0], 2400: [6, 0], 2500: [0, 0, 3900], 2600: [0, 0, 10000], 2700: [0, 0, 22000], 2800: [0, 0, 45000], 2900: [0, 0] }; // from 2500 up it is the strong brain: the third number is how many positions it may look at
 const botWord = e => e > 2800 ? 'Everything it has' : e >= 2700 ? 'World class' : e >= 2500 ? 'Grandmaster strength' : e >= 2200 ? 'Master strength' : e >= 1900 ? 'Very strong' : e >= 1600 ? 'Strong club player' : e >= 1300 ? 'Good player' : e >= 1000 ? 'Getting better' : e >= 700 ? 'Still learning' : 'Just learned the rules', botName = e => e > 2800 ? 'Full power bot' : `Bot ${e}`, botCat = e => CATS[rankOf(Math.min(2100, e))]();
 const botThink = e => { let [d, n, k] = BOTS[e]; if (k) return { nodes: k, book: true }; if (d === 5.5) d = Math.random() < .5 ? 5 : 6; return d ? n ? { depth: d, noise: n, book: e >= 1000 } : { depth: d, ms: 6000, book: true } : { ms: 1600, book: true }; };
 let BW = null, botAsk = 0, botPick = null;
