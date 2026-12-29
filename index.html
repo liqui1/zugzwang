@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="En Pawssant">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/180.png">
-<meta name="zv" content="100">
+<meta name="zv" content="102">
 <style id="updS">#upd{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top,0px));transform:translateX(-50%);width:min(calc(100% - 20px),400px);background:#e8b04a;color:#23140a;border-radius:18px;padding:8px 8px 8px 16px;display:flex;gap:10px;align-items:center;justify-content:space-between;z-index:9;line-height:1.2;box-shadow:0 10px 30px #0008}#upd[hidden]{display:none}#upd button{flex:none;min-height:44px;padding:0 18px;border-radius:13px;font-weight:700;background:#23140a;color:#fff3df}body:has(#puzzle:not([hidden])) #upd{display:none}</style>
 <link rel="icon" href="icons/192.png">
 <style>
@@ -141,14 +141,16 @@ main{max-width:1000px;margin:auto;padding:calc(18px + env(safe-area-inset-top,0p
 .seg{display:flex;background:var(--pan);border-radius:14px;padding:3px}.seg button{padding:0 14px;border-radius:11px}.seg [aria-pressed=true]{background:var(--go);color:var(--goi);font-weight:700}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}#setup input{background:var(--pan);border:0;border-radius:14px;min-height:48px;padding:0 14px;font-size:17px;flex:1 1 130px}#setup .ln{align-items:center}
 </style>
-<section id="setup" hidden>
-<div><h2>Board</h2><div id="decks"></div></div>
-<div><h2>Pieces</h2><div id="sets"></div></div>
-<div id="closet"><h2>Your coach</h2><p class="note">Your coach is the cat of your rank. You can also pick any cat you have reached.</p><h3>Who</h3><div class="pick" id="whoRow"></div><h3>Hat and bow tie</h3><div class="pick" id="hatRow"></div><h3>Colour</h3><div class="pick" id="dyeRow"></div><h3>Secret faces</h3><p class="note" id="faceN" style="margin:-4px 0 8px"></p><div class="pick" id="faceRow"></div></div>
+<style>#setup>.fw9{margin-bottom:12px}#setup>.fw9+div:not(.fw9){margin-top:30px}#setup>div:not(.fw9)+.fw9{margin-top:0}
+.fold9{display:grid;grid-template-columns:58px minmax(0,1fr) 22px;gap:14px;align-items:center;width:100%;min-height:76px;padding:9px 18px 9px 10px;border-radius:20px;background:var(--pan);color:var(--ink);text-align:left}.fold9 b{display:block;font:400 22px/1.1 Title,"Century Gothic",Futura,sans-serif}.fold9 small{display:block;color:var(--soft);font-size:16px;line-height:1.25;margin-top:2px}.fold9 em{width:11px;height:11px;border:solid var(--soft);border-width:0 3px 3px 0;transform:rotate(45deg) translate(-3px,-3px);justify-self:center;border-radius:2px}.fold9[aria-expanded=true] em{transform:rotate(225deg) translate(-3px,-3px);border-color:var(--acc)}
+.pic9{width:58px;display:block}.pic9 .cat{width:58px;height:auto;display:block}.pic9:empty{display:none}.fold9:has(.pic9:empty){grid-template-columns:minmax(0,1fr) 22px;padding-left:20px}.q9{display:grid;grid-template-columns:1fr 1fr;border-radius:12px;overflow:hidden}.q9 i{display:block;aspect-ratio:1}.q9 .pc{width:100%;height:100%;display:block}
+.in8{padding:14px 0 16px}.in8[hidden]{display:none}.in8>#decks,.in8>#sets{margin-top:0}.in8>.note:first-child,#closet>.note:first-child{margin-top:0!important}</style><section id="setup" hidden><h2 style="font-size:32px;margin:0 0 16px">Set-up</h2>
+<div class="fw9"><button class="fold9" data-fold="decks" aria-expanded="false"></button><div class="in8" hidden><div id="decks"></div></div></div>
+<div class="fw9"><button class="fold9" data-fold="sets" aria-expanded="false"></button><div class="in8" hidden><div id="sets"></div></div></div>
+<div class="fw9"><button class="fold9" data-fold="closet" aria-expanded="false"></button><div class="in8" hidden><div id="closet"><p class="note">Your coach is the cat of your rank. You can also pick any cat you have reached.</p><h3>Who</h3><div class="pick" id="whoRow"></div><h3>Hat and bow tie</h3><div class="pick" id="hatRow"></div><h3>Colour</h3><div class="pick" id="dyeRow"></div><h3>Secret faces</h3><p class="note" id="faceN" style="margin:-4px 0 8px"></p><div class="pick" id="faceRow"></div></div></div></div>
 <div><h2>Look and feel</h2><div class="ln"><span>Design</span><div class="seg" id="look"><button data-l="night">Night</button><button data-l="day">Day</button><button data-l="auto">Phone</button></div></div><div class="ln"><span>Your piece on the river</span><div class="seg"><button id="wearGo">Change</button></div></div><div class="ln"><span>Sound</span><div class="seg"><button id="snd"></button></div></div><div class="ln"><span>Premoves in games</span><div class="seg"><button id="pre"></button></div></div><div class="ln"><span>Tour of the app</span><div class="seg"><button id="tourB">Show me</button></div></div><div class="ln"><span>Next puzzle by itself</span><div class="seg"><button id="auto"></button></div></div><div class="ln"><span>Movement</span><div class="seg"><button id="mov"></button></div></div></div>
-<div><h2>Your rating</h2><p class="note">Set it yourself if puzzles feel far too easy or hard. Any number from 400 to 2300.</p><div class="row"><input id="rate" type="number" min="400" max="2300" inputmode="numeric" aria-label="Puzzle rating"><button class="alt" id="setRate">Set rating</button></div></div>
 <div><h2>Backup</h2><p class="note">Progress stays in this browser only. Copy a backup code to keep it safe or move it to another device.</p><div class="row"><input id="code" aria-label="Backup code" placeholder="Paste a backup code" autocomplete="off" spellcheck="false"><button class="alt" id="save">Copy backup</button><button class="alt" id="restore">Restore</button></div><p id="msg" role="status" style="color:var(--acc);min-height:1.5em;margin-top:8px"></p></div>
-<div><h2>Credits</h2><p class="note" style="margin-top:6px">Thank you to the artists who share their pieces. Most sets are for non-commercial use only.</p><div id="cred"></div><p class="note" style="margin-top:10px">Puzzles are from Lichess (CC0). Lettering is Josefin Sans and Alegreya Sans (Open Font License). 3D by three.js (MIT).</p></div>
+<div class="fw9"><button class="fold9" data-fold="cred" aria-expanded="false"></button><div class="in8" hidden><p class="note" style="margin-top:6px">Thank you to the artists who share their pieces. Most sets are for non-commercial use only.</p><div id="cred"></div><p class="note" style="margin-top:10px">Puzzles are from Lichess (CC0). Lettering is Josefin Sans and Alegreya Sans (Open Font License). 3D by three.js (MIT).</p></div></div>
 </section>
 </main>
 <style>
@@ -463,7 +465,7 @@ function load() { return loading ||= fetch('puzzles.csv').then(a => { if (!a.ok)
 function go(v) {
   dayStop(Q); view = v; $('rvE').hidden = $('rvG').hidden = true; $('rvT')?.remove(); $('arrows')?.remove(); clearInterval(clock); if (v !== 'puzzle') Q = null; for (const k of ['home', 'puzzle', 'battle', 'friends', 'trophies', 'stats', 'setup']) $(k).hidden = k !== v;
   document.querySelector('main').hidden = v === 'puzzle'; $('nav').hidden = v === 'puzzle'; document.querySelectorAll('#nav button').forEach(b => b.ariaCurrent = b.dataset.v === v ? 'page' : null);
-  if (v === 'home') home(); if (v === 'trophies') { trophies(); pond(); mapRow(); } if (v === 'stats') stats(); if (v === 'friends') { naming = false; friends(); } if (v === 'battle') battle(); hello(); if (v === 'setup') setup(); scrollTo(0, 0);
+  if (v === 'home') home(); if (v === 'trophies') { trophies(); pond(); mapRow(); } if (v === 'stats') stats(); if (v === 'friends') { naming = false; friends(); } if (v === 'battle') battle(); hello(); if (v === 'setup') { unfolded.clear(); setup(); } scrollTo(0, 0);
 }
 function home() {
   const k = rankOf(Z.r), nx = RANKS[k + 1], lo = k ? RANKS[k][1] : 400, n = due().length, all = Object.keys(Z.miss).length;
@@ -884,10 +886,10 @@ function graph() {
 }
 addEventListener('resize', graph);
 function setup() {
-  closet();
-  decks(); $('sets').innerHTML = Object.entries(SETS).map(([k, [n]]) => `<button data-set="${k}" aria-pressed="${Z.pcs === k}"${has9('p:' + k) ? '' : ' class="shut"'}><div>${[6, 5, 2, 1, 14, 13, 10, 9].map((p, j) => `<span style="background:var(--${(j + (j >> 2)) % 2 ? 'd' : 'l'})">${art(p, k)}</span>`).join('')}</div><b>${n}</b>${has9('p:' + k) ? '' : `<small>${how9('p:' + k)}</small>`}</button>`).join(''); Object.keys(SETS).forEach(loadSet);
+  folds(); if (unfolded.has('closet')) closet();
+  if (unfolded.has('decks')) decks(); if (unfolded.has('sets')) $('sets').innerHTML = Object.entries(SETS).map(([k, [n]]) => `<button data-set="${k}" aria-pressed="${Z.pcs === k}"${has9('p:' + k) ? '' : ' class="shut"'}><div>${[6, 5, 2, 1, 14, 13, 10, 9].map((p, j) => `<span style="background:var(--${(j + (j >> 2)) % 2 ? 'd' : 'l'})">${art(p, k)}</span>`).join('')}</div><b>${n}</b>${has9('p:' + k) ? '' : `<small>${how9('p:' + k)}</small>`}</button>`).join(''); if (unfolded.has('sets')) Object.keys(SETS).forEach(loadSet);
   for (const k of ['snd', 'mov', 'auto', 'pre']) { $(k).textContent = Z[k] ? 'On' : 'Off'; $(k).setAttribute('aria-pressed', !!Z[k]); $(k).setAttribute('aria-label', ({ snd: 'Sound ', mov: 'Movement ', auto: 'Next puzzle by itself ', pre: 'Premoves ' })[k] + (Z[k] ? 'on' : 'off')); }
-  $('look').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === Z.look)); $('rate').value = Z.r;
+  $('look').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === Z.look));
   $('cred').innerHTML = Object.values(SETS).map(([n, a, l, u]) => `<div class="ln" style="font-size:16px"><span>${n}, by ${a}</span><a href="${u}" target="_blank" rel="noopener">${l}</a></div>`).join('');
 }
 const dark = matchMedia('(prefers-color-scheme:dark)'), lookNow = () => { const t = document.documentElement.dataset.theme; return Z.look !== 'auto' ? Z.look : t === 'dark' || t === 'light' ? (t === 'dark' ? 'night' : 'day') : dark.matches ? 'night' : 'day'; };
@@ -921,14 +923,13 @@ function decks() {
   const men = [[6, 0], [2, 1], [13, 2], [9, 7]], show = [0, 1, 2, 3, 4, 5, 6, 7].map(i => { const m = men.find(x => x[1] === i); return `<span>${m ? art(m[0]) : ''}</span>`; }).join('');
   $('decks').innerHTML = [['', 'Original'], ...Object.entries(DECKS).map(([k, d]) => [k, d.name])].map(([k, n]) => `<button data-bd="${k}" aria-pressed="${(deckNow() ? Z.deck : '') === k}"${has9('b:' + k) ? '' : ' class="shut"'}><div class="${k ? '' : 'og'}">${show}</div><b>${n}</b>${has9('b:' + k) ? '' : `<small>${how9('b:' + k)}</small>`}</button>`).join(''); $('decks').querySelectorAll('[data-bd]').forEach(b => { if (b.dataset.bd) b.firstChild.style.backgroundImage = DECKS[b.dataset.bd].url(); });
 }
-$('decks').onclick = e => { const b = e.target.closest('[data-bd]'); if (!b) return; if (!has9('b:' + b.dataset.bd)) return deny9('b:' + b.dataset.bd); Z.deck = b.dataset.bd; keep(); lay(); $('decks').querySelectorAll('[data-bd]').forEach(x => x.setAttribute('aria-pressed', x === b)); knock(); };
+$('decks').onclick = e => { const b = e.target.closest('[data-bd]'); if (!b) return; if (!has9('b:' + b.dataset.bd)) return deny9('b:' + b.dataset.bd); Z.deck = b.dataset.bd; keep(); lay(); folds(); $('decks').querySelectorAll('[data-bd]').forEach(x => x.setAttribute('aria-pressed', x === b)); knock(); };
 function dress() { lay(); document.documentElement.dataset.look = lookNow(); document.querySelector('meta[name=theme-color]')?.setAttribute('content', lookNow() === 'day' ? '#f8eed8' : '#1d1410'); }
 dark.addEventListener('change', dress); new MutationObserver(dress).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 $('look').onclick = e => { const b = e.target.closest('[data-l]'); if (b) { Z.look = b.dataset.l; keep(); dress(); setup(); } };
 const say = t => { $('msg').textContent = t; };
 $('sets').onclick = e => { const b = e.target.closest('[data-set]'); if (b && !has9('p:' + b.dataset.set)) return deny9('p:' + b.dataset.set); if (b) { Z.pcs = b.dataset.set; keep(); setup(); knock(); } };
 $('snd').onclick = () => { Z.snd ^= 1; keep(); setup(); knock(); }; $('mov').onclick = () => { Z.mov ^= 1; document.documentElement.classList.toggle('calm', !Z.mov); keep(); setup(); }; $('pre').onclick = () => { Z.pre ^= 1; keep(); setup(); }; $('auto').onclick = () => { Z.auto ^= 1; keep(); setup(); };
-$('setRate').onclick = () => { const v = Math.round(+$('rate').value); if (!(v >= 400 && v <= 2300)) return say('Enter a number from 400 to 2300.'); Z.r = v; Z.h = [v]; if (!Z.n) Z.peak = v; keep(); say(`Rating set to ${v}. You are ${RANKS[rankOf(v)][0]}.`); };
 $('save').onclick = () => { const c = btoa(JSON.stringify(Z)), no = () => { $('code').value = c; $('code').select(); say('Copying is blocked here, so your code is in the box.'); }; try { navigator.clipboard.writeText(c).then(() => say('Backup code copied.'), no); } catch { no(); } };
 $('restore').onclick = () => { try { const o = JSON.parse(atob($('code').value.trim())); if (!('r' in o)) throw 0; Z = clean(o); keep(); dress(); setup(); $('code').value = ''; say('Progress restored.'); } catch { say('That code does not look right. Copy all of it and try again.'); } };
 
@@ -1141,6 +1142,15 @@ $('card').onclick = e => {
 $('leave').onclick = () => D ? quitDuel() : Q?.mode === 'review' ? rvClose() : after(() => go('home'));
 $('nav').onclick = e => { const b = e.target.closest('[data-v]'); if (b) go(b.dataset.v); };
 document.querySelector('main').addEventListener('click', e => { const b = e.target.closest('[data-go],[data-t]'); if (b?.dataset.go === 'pick') return $('pickT').scrollIntoView({ behavior: still() ? 'auto' : 'smooth' }); if (b) b.dataset.t ? start('theme', b.dataset.t) : start(b.dataset.go); });
+
+// ---- Set-up: the long lists stay shut until you open them. Each row shows what you are using now.
+const FOLDS = ['decks', 'sets', 'closet', 'cred']; let unfolded = new Set();
+function folds() {
+  const deck = DECKS[Z.deck], quad = (men, img) => `<span class="q9"${img ? ` style='background:${img} 0 0/400% 400%'` : ''}>${men.map((m, i) => `<i${img ? '' : ` style="background:var(--${i === 1 || i === 2 ? 'd' : 'l'})"`}>${m ? art(m) : ''}</i>`).join('')}</span>`; loadSet(Z.pcs);
+  const row = { decks: [quad([0, 0, 0, 0], deckNow() && deck ? deck.url() : ''), 'Board', deckNow() && deck ? deck.name : 'Original'], sets: [quad([6, 13, 9, 2], deckNow() && deck ? deck.url() : ''), 'Pieces', SETS[Z.pcs][0]], closet: [COACHCAT(coachNow(), 'idle'), 'Your coach', RANKS[coachNow()]?.[0] || 'Cat'], cred: ['', 'Credits', 'Who drew the pieces'] };
+  for (const k of FOLDS) { const b = document.querySelector(`[data-fold=${k}]`), on = unfolded.has(k), h = `<span class="pic9">${row[k][0]}</span><span><b>${row[k][1]}</b><small>${row[k][2]}</small></span><em aria-hidden="true"></em>`; if (b._h !== h) { b.innerHTML = h; b._h = h; } b.setAttribute('aria-expanded', on); b.nextElementSibling.hidden = !on; }
+}
+$('setup').addEventListener('click', e => { const b = e.target.closest('[data-fold]'); if (!b) return; const k = b.dataset.fold; unfolded.has(k) ? unfolded.delete(k) : unfolded.add(k); setup(); knock(230, .2); const y = b.getBoundingClientRect().top; if (unfolded.has(k) && y > innerHeight * .4) scrollBy({ top: y - 14, behavior: still() ? 'instant' : 'smooth' }); });
 
 // ---- Playing with friends. NET is the only part that talks to the outside, so it can be swapped for another server.
 const esc = t => String(t ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`), int = (v, lo = -9999, hi = 999999) => Math.min(hi, Math.max(lo, Math.round(Number(v)) || 0)), nickOf = t => String(t ?? '').replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g, '').trim().slice(0, 14) || 'Someone';
