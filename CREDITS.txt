@@ -1,6 +1,7 @@
 En Pawssant uses work that other people have shared.
 
 Chess pieces (packed as JSON)
+  Orbit                                                  En Pawssant           drawn for this app (December 2026)
   Cburnett                                               Colin M.L. Burnett    BSD (one of the licences he offers), licence below
   Warm ink, Fine line, New hats, Flat feet,
   Full dress, Half shadow                                Colin M.L. Burnett's set, changed for En Pawssant (December 2026), BSD, licence below

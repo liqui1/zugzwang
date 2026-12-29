@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>En Pawssant: cat chess puzzles</title>
-<meta name="claude:search" content="En Pawssant is a chess puzzle trainer with thousands of real tactics and checkmates that adapt to the player's rating. Solve untimed, tick themes to practise, survive until the first miss, or race a three-minute rush. Missed puzzles return for review, ranks rise from Cornered to Immovable, and forty trophies unlock lanterns, hats and new coaches. Dark walnut and brass with paper score sheets, a day version, and eight piece sets. Friends can race each other live in three battle modes and compare daily scores. Also a tactics trainer.">
+<meta name="claude:search" content="En Pawssant is a chess puzzle trainer with thousands of real tactics and checkmates that adapt to the player's rating. Solve untimed, tick themes to practise, survive until the first miss, or race a three-minute rush. Missed puzzles return for review, ranks rise from Cornered to Immovable, and forty trophies unlock lanterns, hats and new coaches. Dark walnut and brass with paper score sheets, a day version, and nine piece sets. Friends can race each other live in three battle modes and compare daily scores. Also a tactics trainer.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Chess puzzles with cats, at your level.">
 <meta name="theme-color" content="#1d1410">
@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="En Pawssant">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/180.png">
-<meta name="zv" content="126">
+<meta name="zv" content="127">
 <style id="updS">#upd{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top,0px));transform:translateX(-50%);width:min(calc(100% - 20px),400px);background:#e8b04a;color:#23140a;border-radius:18px;padding:8px 8px 8px 16px;display:flex;gap:10px;align-items:center;justify-content:space-between;z-index:9;line-height:1.2;box-shadow:0 10px 30px #0008}#upd[hidden]{display:none}#upd button{flex:none;min-height:44px;padding:0 18px;border-radius:13px;font-weight:700;background:#23140a;color:#fff3df}body:has(#puzzle:not([hidden])) #upd{display:none}</style>
 <link rel="icon" href="icons/192.png">
 <style>
@@ -224,7 +224,7 @@ const NAMES = [, 'pawn', 'knight', 'bishop', 'rook', 'queen', 'king'];
 
 // ---- Piece sets by independent artists: [name, artist, licence, link]
 const BSD = ['BSD', 'https://opensource.org/license/bsd-3-clause'], CB = ['Colin M.L. Burnett, changed for En Pawssant', ...BSD];
-const SETS = { cbwarm: ['Warm ink', ...CB], cbfine: ['Fine line', ...CB], cbhats: ['New hats', ...CB], cbfeet: ['Flat feet', ...CB], cbdress: ['Full dress', ...CB], cbshade: ['Half shadow', ...CB],
+const SETS = { orbit: ['Orbit', 'En Pawssant', 'Our own', ''], cbwarm: ['Warm ink', ...CB], cbfine: ['Fine line', ...CB], cbhats: ['New hats', ...CB], cbfeet: ['Flat feet', ...CB], cbdress: ['Full dress', ...CB], cbshade: ['Half shadow', ...CB],
   cburnett: ['Cburnett', 'Colin M.L. Burnett', ...BSD], celtic: ['Celtic', 'Maurizio Monge', 'MIT', 'https://github.com/maurimo/chess-art'] };
 // Colours for your piece on the path: [name, colour, metal]
 const HUES = { ivory: ['White', '#f4ead8', 0], ebony: ['Black', '#141110', 0] };
@@ -906,7 +906,7 @@ function setup() {
   if (unfolded.has('decks')) decks(); if (unfolded.has('sets')) $('sets').innerHTML = Object.entries(SETS).map(([k, [n]]) => `<button data-set="${k}" aria-pressed="${Z.pcs === k}"${has9('p:' + k) ? '' : ' class="shut"'}><div>${[6, 5, 2, 1, 14, 13, 10, 9].map((p, j) => `<span style="background:var(--${(j + (j >> 2)) % 2 ? 'd' : 'l'})">${art(p, k)}</span>`).join('')}</div><b>${n}</b>${has9('p:' + k) ? '' : `<small>${how9('p:' + k)}</small>`}</button>`).join(''); if (unfolded.has('sets')) Object.keys(SETS).forEach(loadSet);
   for (const k of ['snd', 'mov', 'auto', 'pre']) { $(k).textContent = Z[k] ? 'On' : 'Off'; $(k).setAttribute('aria-pressed', !!Z[k]); $(k).setAttribute('aria-label', ({ snd: 'Sound ', mov: 'Movement ', auto: 'Next puzzle by itself ', pre: 'Premoves ' })[k] + (Z[k] ? 'on' : 'off')); }
   $('look').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === Z.look));
-  $('cred').innerHTML = Object.values(SETS).map(([n, a, l, u]) => `<div class="ln" style="font-size:16px"><span>${n}, by ${a}</span><a href="${u}" target="_blank" rel="noopener">${l}</a></div>`).join('');
+  $('cred').innerHTML = Object.values(SETS).map(([n, a, l, u]) => `<div class="ln" style="font-size:16px"><span>${n}, by ${a}</span>${u ? `<a href="${u}" target="_blank" rel="noopener">${l}</a>` : `<span>${l}</span>`}</div>`).join('');
 }
 const dark = matchMedia('(prefers-color-scheme:dark)'), lookNow = () => { const t = document.documentElement.dataset.theme; return Z.look !== 'auto' ? Z.look : t === 'dark' || t === 'light' ? (t === 'dark' ? 'night' : 'day') : dark.matches ? 'night' : 'day'; };
 // ---- Boards. Each one is a single picture, 8 by 8 squares of 100, drawn from code; the squares on top are see-through.
