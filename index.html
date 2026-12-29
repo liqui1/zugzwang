@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="En Pawssant">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/180.png">
-<meta name="zv" content="145">
+<meta name="zv" content="147">
 <style id="updS">#upd{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top,0px));transform:translateX(-50%);width:min(calc(100% - 20px),400px);background:#e8b04a;color:#23140a;border-radius:18px;padding:8px 8px 8px 16px;display:flex;gap:10px;align-items:center;justify-content:space-between;z-index:9;line-height:1.2;box-shadow:0 10px 30px #0008}#upd[hidden]{display:none}#upd button{flex:none;min-height:44px;padding:0 18px;border-radius:13px;font-weight:700;background:#23140a;color:#fff3df}body:has(#puzzle:not([hidden])) #upd{display:none}</style>
 <link rel="icon" href="icons/192.png">
 <style>
@@ -150,6 +150,8 @@ html body :is(#count,#wearB):active{transform:translateY(4px);box-shadow:inset 0
 [data-look=day] body :is(#count,#wearB){box-shadow:inset 0 0 0 1.5px #e3cfa6,0 5px 0 var(--tile2u),0 10px 14px #7a4a2033}
 @media(max-width:350px){html body :is(#count,#wearB){padding:6px 10px 7px}html body :is(#count,#wearB) b{font-size:16.5px}}
 @media(min-width:800px){html body #path{-webkit-mask-image:none;mask-image:none}html body #path>:is(#deep,#flat,.melt){-webkit-mask-image:var(--f),linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000);mask-image:var(--f),linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000);-webkit-mask-composite:source-in;mask-composite:intersect}html body #count{left:0}html body #wearB{right:0}}
+/* they only show while the river is opened up (keyboards can still reach them) */
+html body #path>:is(#count,#wearB){transition:opacity .22s,transform .22s,box-shadow .14s}html body #path:not(.wide)>:is(#count,#wearB):not(:focus-visible){opacity:0;pointer-events:none;transform:translateY(-8px)}@media(prefers-reduced-motion:reduce){html body #path>:is(#count,#wearB){transition:none}}
 html body .menu .dayB{background:var(--tile2);box-shadow:inset 0 1px 0 #ffffff1f,0 6px 0 var(--tile2u),0 12px 16px #0004}html body .menu .dayB:active{box-shadow:inset 0 1px 0 #ffffff1f,0 2px 0 var(--tile2u),0 4px 8px #0004}
 [data-look=day] body .menu .dayB{background:var(--tile2);box-shadow:inset 0 0 0 1.5px #e3cfa6,0 6px 0 var(--tile2u),0 12px 16px #7a4a2022}
 /* windows stay clear of the clock at the top of the phone, and Close stays in sight while you scroll */
@@ -723,9 +725,9 @@ function mapOpen() {
 $('worldsD').onclick = e => { const D = $('worldsD'); if (e.target === D || e.target.closest('[data-shut]')) D.close(); };
 $('count').onclick = mapOpen; $('mapB').onclick = mapOpen;
 function widen(on = !$('path').classList.contains('wide')) { // tap the river to open it up, tap again to close it
-  $('path').classList.toggle('wide', on); if (P3) P3.draw(); knock(on ? 260 : 190, .2); if (on) scrollTo({ top: 0, behavior: still() ? 'instant' : 'smooth' });
+  $('path').classList.toggle('wide', on); if (!on && !$('wear').hidden) wearing(false); if (P3) P3.draw(); knock(on ? 260 : 190, .2); if (on) scrollTo({ top: 0, behavior: still() ? 'instant' : 'smooth' });
 }
-$('deep').onclick = () => widen();
+$('deep').onclick = $('flat').onclick = () => widen();
 function mapRow() { const r = farW(); $('mapB').innerHTML = `<i style="${shot9(worldNow())}"></i><span><b>Your journey</b><small>${r + 1} of ${WORLDS.length} worlds found</small></span><em aria-hidden="true">›</em>`; }
 function newWorld() { // shown once for each world, as soon as nothing else is on the screen
   const k = farW(), first = !Z.x.wm; if (Z.x.wm > k) return; if (first && !Z.ok) { Z.x.wm = 1; return keep(); }
@@ -768,7 +770,7 @@ function wear() { // the picker under the river
   $('wear').querySelectorAll('[data-me]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.me === Z.me)); $('wear').querySelectorAll('[data-hue]').forEach(b => b.setAttribute('aria-pressed', b.dataset.hue === Z.hue)); $('wear').style.setProperty('--me', HUES[Z.hue][1]); $('wear').style.setProperty('--tile', ['ivory', 'gold', 'silver', 'rose'].includes(Z.hue) ? '#5f3a25' : '#ecd2a6');
   $('meNote').textContent = Z.me ? `Always a ${NAMES[Z.me]}, whatever your rank.` : `Follows your rank. ${RANKS[rankOf(Z.r)][0]} is a ${NAMES[meNow()]}.`; 
 }
-function wearing(on) { $('wear').hidden = !on; $('wearB').setAttribute('aria-expanded', on); mine9(); if (on) wear(); }
+function wearing(on) { $('wear').hidden = !on; $('wearB').setAttribute('aria-expanded', on); mine9(); if (on) { wear(); const low = $('wear').getBoundingClientRect().bottom - $('nav').getBoundingClientRect().top + 14; if (low > 0) scrollBy({ top: low, behavior: still() ? 'instant' : 'smooth' }); } }
 function mine9() { const n = NAMES[meNow()]; $('wearB').innerHTML = `<b>${$('wear').hidden ? 'Your piece' : 'Done'}</b><span>${n[0].toUpperCase() + n.slice(1)}</span>`; }
 $('meRow').innerHTML = `<button data-me="0" class="auto">My<br>rank</button>` + [1, 2, 3, 4, 5, 6].map(k => `<button data-me="${k}" aria-label="${NAMES[k]}">${pic(k)}</button>`).join('');
 $('hueRow').innerHTML = Object.entries(HUES).map(([k, [n, c]]) => `<button data-hue="${k}"><i style="background:${c}"></i>${n}</button>`).join('');
@@ -4220,7 +4222,7 @@ function name2() { const t = $('nick').value.replace(/[\u0000-\u001f\u007f-\u009
 
 // ---- The first-time tour: your cat asks how well you play, then points at five things.
 const LEVELS = [[600, 'I am new to chess', 'Easy ones, one step at a time'], [800, 'I know the rules', 'Simple tactics to begin with'], [1100, 'I play now and then', 'Medium puzzles'], [1450, 'I play a lot', 'Straight to the tricky ones']];
-const STOPS = [['#solveB', 'Start here', 'Endless puzzles that match your level. Win and they get harder, miss and they get easier.', 'happy'], ['.dayB', 'One a day', 'Everybody gets the same puzzle. Solve it every day to keep your flame burning.', 'awake'], ['#modes [data-go=warm],#modes [data-go=bot],#modes [data-go=surv],#modes [data-go=rush]', 'More ways to play', 'Warm up gently, play the bot at any rating, or race the clock.', 'idle'], ['#path', 'Your river', 'Every puzzle you solve takes you one stone further. Follow it far enough and you reach a new world.', 'happy'], ['#nav', 'Everything else', 'Learn openings, battle your friends, win trophies, and change the board, the pieces and me.', 'wow']];
+const STOPS = [['#solveB', 'Start here', 'Endless puzzles that match your level. Win and they get harder, miss and they get easier.', 'happy'], ['.dayB', 'One a day', 'Everybody gets the same puzzle. Solve it every day to keep your flame burning.', 'awake'], ['#modes [data-go=warm],#modes [data-go=bot],#modes [data-go=surv],#modes [data-go=rush]', 'More ways to play', 'Warm up gently, play the bot at any rating, or race the clock.', 'idle'], ['#path', 'Your river', 'Every puzzle you solve takes you one stone further. Follow it far enough and you reach a new world. Tap it to make it bigger.', 'happy'], ['#nav', 'Everything else', 'Learn openings, battle your friends, win trophies, and change the board, the pieces and me.', 'wow']];
 let stop9 = -1; const tourD = $('tour');
 function tour(again) { stop9 = -1; if (view !== 'home') go('home'); Z.n && again ? tourGo(0) : tourAsk(); }
 function tourAsk() {
