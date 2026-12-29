@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="En Pawssant">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/180.png">
-<meta name="zv" content="136">
+<meta name="zv" content="138">
 <style id="updS">#upd{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top,0px));transform:translateX(-50%);width:min(calc(100% - 20px),400px);background:#e8b04a;color:#23140a;border-radius:18px;padding:8px 8px 8px 16px;display:flex;gap:10px;align-items:center;justify-content:space-between;z-index:9;line-height:1.2;box-shadow:0 10px 30px #0008}#upd[hidden]{display:none}#upd button{flex:none;min-height:44px;padding:0 18px;border-radius:13px;font-weight:700;background:#23140a;color:#fff3df}body:has(#puzzle:not([hidden])) #upd{display:none}</style>
 <link rel="icon" href="icons/192.png">
 <style>
@@ -2166,6 +2166,340 @@ Bxc4 {Pawn back.} Bb4
 O-O {King safe.} O-O
 Qe2 {Support e4, your next goal.}` }] },
 
+{ id: 'najdorf', name: 'Sicilian Najdorf', side: 1, tag: 'Black against e4',
+  about: 'The favourite of Fischer and Kasparov. The little move ...a6 keeps White\'s pieces off b5, and then you hit the centre and the queenside.',
+  lines: [
+  { id: 'be3', name: 'White castles long, Be3 and f3', end: 'It is a race. Push ...a5 and ...a4 at the knight and the king. Your own king is safer than it looks.',
+    m: `e4 c5 {Fight for d4 from the side.} Nf3
+d6 {Stop e5.} d4
+cxd4 {Swap a side pawn for a centre pawn. Always a good deal.} Nxd4
+Nf6 {Attack e4, so White has to guard it.} Nc3
+a6 {The Najdorf. No piece gets to b5 now.} Be3
+e5 {Take space and chase the knight.} Nb3
+Be6 {Look at b3 and guard d5.} f3
+Be7 {Get ready to castle.} Qd2
+O-O {King safe before the storm.} O-O-O
+Nbd7 {Keep the c-file open for your rook.} g4
+b5 {You storm the other side.} g5
+b4 {Hit back instead of running!} Ne2
+Ne8 {Step away. White's attack is slow, yours isn't.}` },
+  { id: 'bg5', name: 'The sharp one, Bg5', end: 'Next is ...b4, then ...Nc5 and ...Bb7. White will throw f5 at you, so don\'t waste moves.',
+    m: `e4 c5 {Fight for d4.} Nf3
+d6 {Stop e5.} d4
+cxd4 {Take.} Nxd4
+Nf6 {Attack e4.} Nc3
+a6 {The Najdorf.} Bg5
+e6 {Now ...e5 would leave a hole on d5, so take the small step.} f4
+Be7 {Break the pin.} Qf3
+Qc7 {Stop e5 and look down the c-file.} O-O-O
+Nbd7 {Support the knight on f6.} g4
+b5 {Get going on your side.} Bxf6
+Nxf6 {Take back with the knight.} g5
+Nd7 {It's happy here. It can jump to c5 next.}` },
+  { id: 'be2', name: 'The calm one, Be2', end: 'Your rook looks at c4 and all your pieces are out. ...Nb6 comes next, and one day ...d5.',
+    m: `e4 c5 {Fight for d4.} Nf3
+d6 {Stop e5.} d4
+cxd4 {Take.} Nxd4
+Nf6 {Attack e4.} Nc3
+a6 {The Najdorf.} Be2
+e5 {Take space and chase the knight.} Nb3
+Be7 {Develop.} O-O
+O-O {King safe.} Be3
+Be6 {Guard d5. That is the square White wants.} Qd2
+Nbd7 {Develop without blocking the c-file.} a4
+Rc8 {The rook takes the open file.}` },
+  { id: 'bc4', name: 'Bishop to c4', end: 'You hit the knight on c3 and the pawn on e4. If White grabs g7, play ...Rg8 and then take the knight on c3.',
+    m: `e4 c5 {Fight for d4.} Nf3
+d6 {Stop e5.} d4
+cxd4 {Take.} Nxd4
+Nf6 {Attack e4.} Nc3
+a6 {The Najdorf.} Bc4
+e6 {Shut that bishop out.} Bb3
+b5 {Take space with a threat of ...b4.} O-O
+Be7 {Get ready to castle.} Qf3
+Qb6 {Attack the knight on d4.} Be3
+Qb7 {Now the queen hits e4 instead.} Qg3
+b4 {Ignore g7 and hit the knight.}` },
+  { id: 'h3', name: 'White plays h3', end: 'White swapped a good bishop, and yours on f8 is coming to h6 or g7. ...Nc6 and castling come next.',
+    m: `e4 c5 {Fight for d4.} Nf3
+d6 {Stop e5.} d4
+cxd4 {Take.} Nxd4
+Nf6 {Attack e4.} Nc3
+a6 {The Najdorf.} h3 {White wants g4.}
+e5 {Take space first.} Nde2
+h5 {And stop g4 before it happens.} Bg5
+Be6 {Guard d5.} Bxf6
+Qxf6 {Take back. You have the two bishops.} Nd5
+Qd8 {Step home. The knight can't stay for ever.} Nec3
+g6 {Open a road for your bishop.}` },
+  { id: 'bb5', name: 'White gives check on b5', end: 'You have an outpost on e4 and no weaknesses. ...Be7 and castle.',
+    m: `e4 c5 {Fight for d4.} Nf3
+d6 {Stop e5.} Bb5+ {White skips the main lines.}
+Bd7 {Block and offer a swap.} Bxd7+
+Qxd7 {Take back with the queen, so the knight can go to c6.} O-O
+Nc6 {Watch d4.} c3
+Nf6 {Attack e4.} Re1
+e6 {Free your bishop.} d4
+cxd4 {Take.} cxd4
+d5 {Hit the centre at the right moment.} e5
+Ne4 {Jump into the middle.}` },
+  { id: 'closed', name: 'White plays it closed', end: 'Your knight on d4 is a monster. Play ...Rb8 and ...b5 next.',
+    m: `e4 c5 {Fight for d4.} Nc3
+d6 {Flexible, and it stops e5.} g3
+Nc6 {Watch d4.} Bg2
+g6 {Put your bishop on the long diagonal too.} d3
+Bg7 {Now you own the dark squares.} Be3
+e5 {Clamp down on d4.} Qd2
+Nge7 {Leave the f-pawn free to move.} h4
+h5 {Stop that pawn.} Nf3
+Nd4 {The dream square.} O-O
+O-O {King safe.}` },
+  { id: 'alapin', name: 'White plays c3', end: 'White\'s d-pawn stands alone. Put a rook on d8, a knight on d5, and attack it.',
+    m: `e4 c5 {Fight for d4.} c3 {White wants a big centre.}
+Nf6 {Hit e4 at once, because c3 is not free for the knight.} e5
+Nd5 {A safe square in the middle.} d4
+cxd4 {Take.} Nf3
+Nc6 {Develop.} cxd4
+d6 {Chip away at e5.} Bc4
+Nb6 {Step away and hit the bishop.} Bb5
+dxe5 {Take.} Nxe5
+Bd7 {Break the pin.} Nxd7
+Qxd7 {Take back and look at d4.} Nc3
+e6 {Solid. The d-pawn isn't going anywhere.} O-O
+a6 {Ask the bishop to decide.}` }] },
+{ id: 'petrov', name: 'Petrov Defence', side: 1, tag: 'Black against e4',
+  about: 'White attacks e5, and you attack e4 right back. It is very solid, and it takes the fun out of most of White\'s plans.',
+  lines: [
+  { id: 'main', name: 'The main line', end: 'Everything is developed and White\'s pawns are a bit loose. ...Re8 and ...Bf6 come next.',
+    m: `e4 e5 {Meet it in the centre.} Nf3
+Nf6 {The Petrov. Don't defend, counterattack.} Nxe5
+d6 {First kick the knight. Never take on e4 right away.} Nf3
+Nxe4 {Now it is safe.} d4
+d5 {Hold up your knight.} Bd3
+Nc6 {Look at d4.} O-O
+Be7 {Get ready to castle.} c4
+Nb4 {Hit the bishop that attacks your knight.} Be2
+O-O {King safe.} Nc3
+Bf5 {Guard e4 again.} a3
+Nxc3 {Take this one first, it hits the queen.} bxc3
+Nc6 {And now step back. Nothing is lost.}` },
+  { id: 'nc3', name: 'White plays Nc3 and castles long', end: 'You are solid and your rook is on an open file. If White attacks, play ...c5 and ...Qa5 on the other side.',
+    m: `e4 e5 {Meet it in the centre.} Nf3
+Nf6 {Counterattack.} Nxe5
+d6 {Kick the knight first.} Nf3
+Nxe4 {Take the pawn back.} Nc3 {White offers a swap.}
+Nxc3 {Swap.} dxc3
+Be7 {Develop.} Be3
+O-O {King safe.} Qd2
+Nd7 {This knight is going to f6.} O-O-O
+Re8 {Take the open file.} Bd3
+Nf6 {A perfect guard for your king.}` },
+  { id: 'd4', name: 'White plays d4 first', end: 'You hit c3 and h2 at the same time. White can\'t save both, so you get your pawn back.',
+    m: `e4 e5 {Meet it in the centre.} Nf3
+Nf6 {Counterattack.} d4
+Nxe4 {Take it.} Bd3
+d5 {Hold up your knight.} Nxe5
+Nd7 {Challenge the strong knight.} Nxd7
+Bxd7 {Take back and develop.} O-O
+Bd6 {Look at h2.} c4
+c6 {Hold d5.} cxd5
+cxd5 {Take back.} Nc3
+Nxc3 {Swap.} bxc3
+O-O {King safe. You can afford to give d5 for a moment.} Qh5
+g6 {Stop the mate on h7 and hit the queen.} Qxd5 {White grabs the pawn.}
+Qc7 {Two targets: c3 and h2.}` },
+  { id: 'knights', name: 'The Four Knights', end: 'The queens are gone and it is dead level. You have a nice open board for your bishops.',
+    m: `e4 e5 {Meet it in the centre.} Nf3
+Nf6 {Counterattack.} Nc3
+Nc6 {Guard e5.} Bb5
+Nd4 {Don't defend, jump in.} Nxd4
+exd4 {Take back and hit the knight.} e5
+dxc3 {Take it.} exf6
+Qxf6 {Take back. If White grabs on d7, it only helps you develop.} dxc3
+Qe5+ {Check, and the queens come off.} Qe2
+Qxe2+ {Swap.} Bxe2
+Bc5 {Develop. Easy.}` },
+  { id: 'qe2', name: 'White plays Qe2', end: 'White wanted a boring draw and got a level game. Castle and play on.',
+    m: `e4 e5 {Meet it in the centre.} Nf3
+Nf6 {Counterattack.} Nxe5
+d6 {Kick the knight first.} Nf3
+Nxe4 {Take the pawn back.} Qe2 {Careful, the knight can't just run away.}
+Qe7 {The answer. Now the queens look at each other.} d3
+Nf6 {Now it can step back.} Bg5
+Nbd7 {Support it, so your pawns stay healthy.} Nc3
+h6 {Ask the bishop to decide.} Bh4
+Qxe2+ {Swap the queens.} Bxe2
+Be7 {Develop. Nothing to worry about.}` },
+  { id: 'nxf7', name: 'White gives a knight on f7', end: 'White has two pawns for a knight, and that is not enough. Play ...Nc6 and ...Be6, then hide your king with ...Kf7 or ...Kd7.',
+    m: `e4 e5 {Meet it in the centre.} Nf3
+Nf6 {Counterattack.} Nxe5
+d6 {Kick the knight.} Nxf7 {The Cochrane Gambit. Stay calm.}
+Kxf7 {Take it.} d4
+c5 {Hit the centre before it rolls at you.} dxc5
+d5 {Leave that pawn and take the middle.} e5
+Ne4 {Jump forward, out of the way.} Nd2
+Nxd2 {Swap. You are a piece up.} Bxd2
+Bxc5 {There is one pawn back.} Qf3+
+Ke8 {Calmly step away. White has no more pieces near you.}` },
+  { id: 'bc4', name: 'White plays Bc4', end: 'White got the pawn back and you got a strong bishop on f6. ...d6 comes next, with an easy game.',
+    m: `e4 e5 {Meet it in the centre.} Nf3
+Nf6 {Counterattack.} Bc4
+Nxe4 {Take it. White wants an attack for the pawn.} Nc3
+Nc6 {Don't be greedy. Just develop.} O-O
+Nxc3 {Now swap.} dxc3
+Be7 {Get ready to castle.} Qd5 {White threatens mate on f7.}
+O-O {King safe and f7 guarded.} Nxe5
+Nxe5 {Swap.} Qxe5
+Bf6 {Chase the queen and take the long diagonal.}` }] },
+{ id: 'philidor', name: 'Philidor Defence', side: 1, tag: 'Black against e4',
+  about: 'Guard e5 with a pawn, give up the centre later, and stay rock solid. Easy to learn, because you nearly always put your pieces on the same squares.',
+  lines: [
+  { id: 'main', name: 'The normal setup', end: 'You are solid everywhere. Bring the knight to d7 and e5, and push ...b5 when you can.',
+    m: `e4 e5 {Meet it in the centre.} Nf3
+d6 {The Philidor. Guard e5 with a pawn.} d4
+exd4 {Swap. Your pieces get some air.} Nxd4
+Nf6 {Attack e4.} Nc3
+Be7 {Get ready to castle.} Be2
+O-O {King safe.} O-O
+Re8 {The rook looks at e4.} Bf4
+a6 {Keep pieces off b5.} Qd2
+Bf8 {Open the road for the rook. This is the key idea.} f3
+c6 {Cover d5 and prepare ...b5.}` },
+  { id: 'bf4', name: 'White wants to castle long', end: 'The queens are gone, so White\'s attack is gone too. ...Bf6 and ...Rd8 come next.',
+    m: `e4 e5 {Meet it in the centre.} Nf3
+d6 {Guard e5.} d4
+exd4 {Swap.} Nxd4
+Nf6 {Attack e4.} Nc3
+Be7 {Develop.} Bf4
+O-O {King safe.} Qd2 {White wants O-O-O and an attack.}
+d5 {Strike first!} exd5
+Nxd5 {Take back.} Nxd5
+Qxd5 {Your queen is active, and White's king isn't castled.} Nb5 {Hits c7 and offers a queen swap.}
+Qxd2+ {Swap with check.} Kxd2
+Na6 {Guard c7. All done.}` },
+  { id: 'qxd4', name: 'White takes with the queen', end: 'You have the two bishops and a safe king. ...h6 is next, and White has to choose.',
+    m: `e4 e5 {Meet it in the centre.} Nf3
+d6 {Guard e5.} d4
+exd4 {Swap.} Qxd4
+Nc6 {Gain time on the queen.} Bb5 {A pin, so the queen can stay.}
+Bd7 {Break the pin.} Bxc6
+Bxc6 {You got the two bishops.} Nc3
+Nf6 {Attack e4.} Bg5
+Be7 {Break this pin too.} O-O-O
+O-O {King safe.} Rhe1
+Re8 {Face the rook and hold the middle.}` },
+  { id: 'bc4', name: 'White plays Bc4', end: 'Level, with an open centre and easy moves. ...Bf6 and ...Nd7 come next.',
+    m: `e4 e5 {Meet it in the centre.} Nf3
+d6 {Guard e5.} d4
+exd4 {Swap.} Nxd4
+Nf6 {Attack e4.} Nc3
+Be7 {Develop.} Bc4
+O-O {King safe.} O-O
+Nxe4 {A trick to remember! You get the piece straight back.} Nxe4
+d5 {The fork. Bishop and knight are both hit.} Bd3
+dxe4 {Take one.} Bxe4
+Re8 {Take the open file.}` },
+  { id: 'g3', name: 'White plays g3', end: 'Solid as a rock. Next is ...c6, then ...Ne5 or ...Nc5 to poke at White.',
+    m: `e4 e5 {Meet it in the centre.} Nf3
+d6 {Guard e5.} d4
+exd4 {Swap.} Nxd4
+Nf6 {Attack e4.} Nc3
+Be7 {Develop.} g3
+O-O {King safe.} Bg2
+Re8 {Look at e4.} O-O
+Bf8 {Open the road for the rook.} Re1
+Nbd7 {This knight can go to e5 or c5.} h3
+h6 {Keep the bishop out of g5.}` },
+  { id: 'slow', name: 'White keeps it slow', end: 'Swap the bishops, or let White take and get an open f-file for your rook. Both are fine.',
+    m: `e4 e5 {Meet it in the centre.} Nf3
+d6 {Guard e5.} Bc4
+Be7 {Careful move. It keeps the knight out of g5.} O-O
+Nf6 {Attack e4.} d3
+O-O {King safe.} c3
+c5 {Take space and stop d4.} Re1
+Nc6 {Develop and watch d4.} h3
+Be6 {Offer to swap White's best piece.}` }] },
+{ id: 'pirc', name: 'Pirc Defence', side: 1, tag: 'Black against e4',
+  about: 'Let White build a big centre, then knock it down. You castle fast and hit back with ...e5 or ...c5.',
+  lines: [
+  { id: 'classical', name: 'The classical setup', end: 'The centre is locked. Move the f6 knight away and play ...f5 to attack the king.',
+    m: `e4 d6 {The Pirc. Let White come.} d4
+Nf6 {Attack e4.} Nc3
+g6 {Your bishop is going to g7.} Nf3
+Bg7 {The best piece you have.} Be2
+O-O {King safe already.} O-O
+Bg4 {Pin the knight that guards d4.} Be3
+Nc6 {Add pressure on d4.} Qd2
+e5 {Now hit the centre.} d5
+Ne7 {Step to the king's side.} Rad1
+Bd7 {Save the bishop. It helps with ...f5 later.}` },
+  { id: 'austrian', name: 'White plays f4', end: 'White\'s kingside is broken and your knights are great. Use the c-file, and watch e5.',
+    m: `e4 d6 {Let White come.} d4
+Nf6 {Attack e4.} Nc3
+g6 {Prepare the bishop.} f4 {The Austrian Attack, the most dangerous plan.}
+Bg7 {Look down the long diagonal.} Nf3
+c5 {Hit the centre right away.} dxc5
+Qa5 {Pin the knight. The pawn comes back.} Bd3
+Qxc5 {There it is. And White can't castle yet.} Qe2
+O-O {King safe.} Be3
+Qa5 {That bishop hit your queen, so step away.} O-O
+Bg4 {Pin the knight.} Qf2
+Bxf3 {Swap a piece that guards the dark squares.} gxf3
+Nc6 {Develop. Now d4 and e5 are yours to use.}` },
+  { id: 'be3', name: 'White plays Be3 and Qd2', end: 'Your centre is firm and the bishops look down long lines. Castle, then ...a6 and ...c5.',
+    m: `e4 d6 {Let White come.} d4
+Nf6 {Attack e4.} Nc3
+g6 {Prepare the bishop.} Be3
+c6 {Don't rush ...Bg7. White wants to swap it with Bh6.} Qd2
+b5 {Take space, and ...b4 is a threat.} Bd3
+Nbd7 {Support ...e5.} Nf3
+e5 {Hit the centre.} dxe5
+dxe5 {Take back. You have your share of the middle.} h3
+Bb7 {Support the queenside and look at e4.} O-O
+Bg7 {Now it can come out.}` },
+  { id: 'bg5', name: 'White plays Bg5', end: 'You have the two bishops, White has more space. ...e6 and ...Bd7 come next, and castle long if you like.',
+    m: `e4 d6 {Let White come.} d4
+Nf6 {Attack e4.} Nc3
+g6 {Prepare the bishop.} Bg5
+Bg7 {Develop.} Qd2
+h6 {Ask the bishop to decide.} Bh4
+g5 {Chase it.} Bg3
+Nh5 {Go and get it.} O-O-O
+Nd7 {Develop first. It can't run away.} e5
+Nxg3 {Take the bishop.} hxg3
+Nb6 {Look at c4 and free your other bishop.}` },
+  { id: 'bc4', name: 'White plays Bc4 and Qe2', end: 'White\'s attack never started. Your bishop on g7 has a clear view, and ...Bd7 comes next.',
+    m: `e4 d6 {Let White come.} d4
+Nf6 {Attack e4.} Nc3
+g6 {Prepare the bishop.} Bc4
+Bg7 {Develop.} Qe2 {White wants to push e5.}
+Nc6 {Stop it by hitting d4.} d5
+Ne5 {Jump in with a threat on the bishop.} Bb3
+c6 {Chip at the centre.} h3
+a5 {Threaten to trap the bishop with ...a4.} a4
+O-O {King safe.} Nf3
+Nxf3+ {Swap the piece that attacks yours.} Qxf3
+Nd7 {Open the long diagonal and head for c5.}` },
+  { id: 'f3', name: 'White plays f3', end: 'Your knights eye c5 and c4. Swap White\'s good bishop with ...Bg5 if you get the chance.',
+    m: `e4 d6 {Let White come.} d4
+Nf6 {Attack e4.} f3 {White wants c4 next, like in a King's Indian.}
+e5 {Hit the centre before that.} d5
+Be7 {Not to g7 this time. It may go to g5.} c4
+O-O {King safe.} Nc3
+Nfd7 {Clear the way for the bishop and the f-pawn.} Be3
+Nb6 {Look at c4.} Bf2
+a5 {Take space, so b4 is hard to play.} Bd3
+Na6 {Heading for c5.}` },
+  { id: 'bd3', name: 'White plays Bd3', end: 'All your pieces are active, and the knight on c5 is a thorn. Castle next, and ...Ne6 if it gets kicked.',
+    m: `e4 d6 {Let White come.} d4
+Nf6 {Attack e4.} Bd3 {It guards e4, but blocks the queen from d4.}
+e5 {So hit d4.} c3
+d5 {A second punch! Everything opens up for you.} dxe5
+Nxe4 {Jump into the middle.} Nf3
+Bg4 {Pin the knight that guards e5.} O-O
+Nc6 {Attack e5 again.} Nbd2
+Nc5 {Hit the bishop and keep pieces on.} Be2
+Be7 {Get ready to castle.}` }] },
 { id: 'dragon', name: 'Sicilian Dragon', side: 1, tag: 'Black against e4',
   about: 'A sharp Sicilian with your bishop on g7, just like in the King\'s Indian. Both sides attack.',
   lines: [
@@ -2616,6 +2950,34 @@ const WHAT9 = {
   'french.exchange': [[6, 'c4 {White puts pressure on d5.} Nf6 {Guard it and develop.} Nc3 Bb4 {Pin the knight.} Bd3 dxc4 {Now White\'s d-pawn is alone.} Bxc4 O-O {Safe king.}', 'That lonely d-pawn is your target.']],
   'french.classical': [[6, 'e5 {White gains space.} Nfd7 {Drop back.} f4 {} c5 {Hit d4, as always in the French.} Nf3 Nc6 {One more attacker on d4.} Be3 Be7 {Castle next.}', 'The same plan as every French: keep pressing on d4.']],
   'french.tarrasch': [[6, 'Ngf3 {White keeps the tension.} cxd4 {Swap.} Nxd4 {} Nf6 {Hit e4.} e5 Nfd7 {Step back and look at e5.} N2f3 Nc6 {Hit d4 and e5 together.}', 'You are comfortable. White has no advantage.']],
+  'najdorf.be3': [[12, 'Nf3 {White steps back and keeps an eye on e5.} Be7 {Develop as usual.} Bc4 O-O {King safe.} O-O Be6 {Offer to swap the good bishop.} Bxe6 fxe6 {Take towards the centre. The f-file is yours.}', 'An easy game. The pawn on e6 keeps knights out of d5.']],
+  'najdorf.bg5': [[12, 'Qd2 {White gets ready to castle long.} Be7 {Break the pin.} O-O-O O-O {King safe.} f4 b5 {Start your own attack.} a3 Bb7 {Look at e4.}', '...Nbd7 and ...Rc8 come next, straight at the king.']],
+  'najdorf.be2': [[12, 'Nf3 {White steps back here instead.} Be7 {Same plan.} O-O O-O {King safe.} Bg5 Be6 {Guard d5.} Bxf6 Bxf6 {Take back. You have the two bishops.}', 'Level, and your bishops will be happy later.']],
+  'najdorf.bc4': [[14, 'a4 {White hits your pawn.} b4 {Push past and hit the knight.} Na2 Bb7 {Attack e4.} f3 d5 {Strike in the middle while that knight is on the edge.} exd5 Nxd5 {Take back.}', 'White\'s knight on a2 is out of the game.']],
+  'najdorf.h3': [[12, 'Nb3 {White steps the other way.} Be6 {Guard d5.} Be3 Be7 {Develop.} Qf3 Nbd7 {Keep the c-file open.} O-O-O Nb6 {Look at c4.}', '...Rc8 and ...Nc4 come next. White\'s h3 didn\'t help much.']],
+  'najdorf.bb5': [[8, 'c4 {White clamps down on d5.} Nf6 {Attack e4.} Nc3 g6 {The bishop belongs on g7 now.} O-O Bg7 {Develop.} d4 cxd4 {Take.}', 'Castle next. Your bishop on g7 is better than White\'s.']],
+  'najdorf.closed': [[4, 'f4 {The Grand Prix Attack.} Nc6 {Develop.} Nf3 g6 {Aim at the long diagonal.} Bb5 Bd7 {Don\'t let them break your pawns.} O-O Bg7 {Ready for anything.}', '...e6 and ...Nge7 make White\'s attack very hard.']],
+  'najdorf.alapin': [[8, 'cxd4 {White takes back at once.} d6 {Chip away at e5.} Nf3 Nc6 {Develop.} Bc4 Nb6 {Hit the bishop.} Bb5 dxe5 {Take.}', 'You are back in the main line.']],
+  'petrov.main': [[14, 'Re1 {White attacks your knight.} Bg4 {Pin the knight, and d4 gets weak.} c4 Nf6 {Step back in time.} Nc3 Bxf3 {Remove the guard of d4.} Qxf3 Nxd4 {Take the pawn and hit the queen.}', 'White gets d5 back, but you are fine.']],
+  'petrov.nc3': [[10, 'bxc3 {White takes the other way.} d5 {Take your share of the centre.} d4 Be7 {Develop.} Be2 c5 {Hit those pawns.} dxc5 Bxc5 {Take. White\'s pawns are broken.}', 'Castle next. You have the better pawns.']],
+  'petrov.d4': [[6, 'dxe5 {White takes the pawn.} d5 {Hold up your knight.} Nbd2 Nxd2 {Swap.} Bxd2 Be7 {Develop.} Bd3 c5 {Take space.}', '...Nc6 comes next, and e5 needs help.']],
+  'petrov.knights': [[6, 'd4 {White opens the centre.} exd4 {Take.} Nxd4 Bb4 {Pin the knight and hit e4.} Nxc6 bxc6 {Take towards the centre.} Bd3 O-O {King safe.}', '...d5 comes next and frees everything.']],
+  'petrov.qe2': [[10, 'Nc3 {White attacks the knight.} Nxc3 {Swap.} dxc3 Qxe2+ {Queens off.} Bxe2 Nc6 {Develop.} Be3 Be7 {Get ready to castle.}', 'A quiet, level game.']],
+  'petrov.nxf7': [[8, 'Bc4+ {White goes for the king at once.} d5 {Block with gain of time!} exd5 Bd6 {Develop and build a wall.} O-O Rf8 {Make a home for your king.} d4 Kg8 {You castled by hand.}', 'Your king is safe, and you have a piece for three pawns.']],
+  'petrov.bc4': [[6, 'd3 {White kicks the knight.} Nf6 {Step back.} Nxe5 d5 {Take the centre and hit the bishop.} Bb3 Bd6 {Hit the knight.} Bf4 O-O {King safe.}', 'You are the one with the centre.']],
+  'philidor.main': [[10, 'Bd3 {White guards e4.} O-O {King safe.} O-O Nc6 {Now d4 has lost a guard.} Nxc6 bxc6 {Your centre gets stronger.} Bf4 Nd7 {Heading for e5 or c5.}', '...Bf6 comes next, and the b-file is open for your rook.']],
+  'philidor.bf4': [[12, 'Be2 {White castles short instead.} Re8 {Look at e4.} Qd2 Nc6 {Challenge the knight.} O-O-O Nxd4 {Swap.} Qxd4 a6 {Get ready for ...b5.}', 'Kings on opposite sides. Run with your b-pawn.']],
+  'philidor.qxd4': [[8, 'Qd3 {The queen steps back.} Nf6 {You won a move. Attack e4.} Nc3 Be7 {Develop.} Be3 Ne5 {Chase her again.} Nxe5 dxe5 {Take back. Your pawn holds the middle.}', 'Fully level.']],
+  'philidor.bc4': [[14, 'Bxf7+ {White grabs a pawn first.} Rxf7 {Take it.} Nxe4 d5 {Chase the knight.} Nc3 c5 {Chase the other one.} Nf3 d4 {And again!}', 'You have the bishops and the whole centre.']],
+  'philidor.g3': [[14, 'f4 {White wants everything.} d5 {Hit back in the middle at once.} e5 Bc5 {Attack the knight on d4.} Be3 Bb6 {Keep the pressure.} Qe2 Nc6 {Pile up on d4.}', 'White\'s king is still in the middle.']],
+  'philidor.slow': [[8, 'Ng5 {White goes for f7. Beginners love this.} O-O {Guard it with the rook.} Nxf7 Rxf7 {Let them take.} Bxf7+ Kxf7 {You got two pieces for a rook and a pawn.} d3 Nc6 {Develop.}', 'Two pieces beat a rook here. You are better.']],
+  'pirc.classical': [[14, 'd5 {White pushes.} Bxf3 {Swap first.} Bxf3 Ne5 {Hit the bishop.} Be2 c6 {Chip at the pawn.} f4 Ned7 {Step back. White\'s centre has holes now.}', '...Qa5 or ...Rc8 come next.']],
+  'pirc.austrian': [[10, 'd5 {White pushes past.} O-O {King safe.} Bd3 e6 {Open the centre.} dxe6 Bxe6 {Take with the bishop.} O-O Nc6 {Develop.}', 'All your pieces are out, and f4 is a weakness.']],
+  'pirc.be3': [[8, 'f3 {White wants g4 and h4.} b5 {Go fast on the other side.} Qd2 Nbd7 {Support ...e5.} g4 Nb6 {Look at c4.} Nge2 Nc4 {Jump in! Queen and bishop are both hit.}', 'You win the bishop pair, and White\'s attack hasn\'t started.']],
+  'pirc.bg5': [[8, 'e5 {White attacks at once.} Nfd7 {Step back and hit e5.} exd6 cxd6 {Take towards the centre.} Qd2 Nc6 {Hit d4.} Nf3 h6 {Ask the bishop to decide.}', 'Your bishop on g7 is very strong here.']],
+  'pirc.bc4': [[10, 'e5 {White falls for it.} Nxd4 {Take, and hit the queen!} exf6 Nxe2 {Take her.} fxg7 Rg8 {The pawn can\'t promote.} Ngxe2 Rxg7 {Pick it up.}', 'A queen and two pawns for three pieces. About level, but much more fun for you.']],
+  'pirc.bd3': [[6, 'd5 {White closes the centre.} Nbd7 {Heading for c5.} c4 Nc5 {Hit the bishop.} Nc3 Nxd3+ {Take it. You have the two bishops.} Qxd3 Be7 {Castle next.}', '...c6 comes next to open things for your bishops.']],
+  'pirc.f3': [[6, 'dxe5 {White swaps.} dxe5 {Take back.} Qxd8+ Kxd8 {No queens, so your king is fine here.} Bc4 Ke8 {Guard f7.} Be3 Nbd7 {Develop.}', 'A quiet, level endgame.']],
   'dragon.yugoslav': [[18, 'Kb1 {White sidesteps first.} Nxd4 {Swap a knight.} e5 {A tricky move in between.} Nf5 {Step to a great square.} exf6 exf6 {Open the e-file.} Bc5 d4 {Your rook is attacked, so attack the knight back.}', 'Both sides have something hanging, and it ends up balanced.']],
   'dragon.bc4': [[20, 'h4 {White starts the attack.} b5 {Answer with your own. Hit the bishop and don\'t look back.} Bb3 Na5 {Chase the bishop and head for c4.} h5 Nc4 {A great square, close to the king.} Bxc4 bxc4 {Now your rook has an open file.}', 'It is a race, and you are in it.']],
   'dragon.be2': [[16, 'f4 {White plays for the attack too soon.} Qb6 {Pile up on d4 and look at b2.} Qd3 Ng4 {Go after the bishop that guards d4.} Bxg4 Bxd4 {Take in the middle.} Bxd4 Qxd4+ {Swap with check, and it calms down.}', 'The swaps leave you a level game. White had to be careful on this line.']],
@@ -2655,15 +3017,15 @@ const WHAT9 = {
 };
 // ---- The Learn tab. Openings are learned line by line: first your coach walks you through, then you play it from memory, and later it comes back for review.
 Object.assign(GLY, { N: [26, 'M0 96V34L26 92V30'], C: [23, 'M22 46C19 24.300 0 24.300 0 63C0 101.700 20 101.700 23 79'] });
-const SHOW9 = { italian: ['Quick and natural', 'r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R'], vienna: ['A quiet start, a loud attack', 'rnbqkb1r/pppp1ppp/5n2/4p3/4PP2/2N5/PPPP2PP/R1BQKBNR'], scotch: ['Open the centre at once', 'r1bqkbnr/pppp1ppp/2n5/8/3NP3/8/PPP2PPP/RNBQKB1R'], ruy: ['The classic, for life', 'r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R'], kingg: ['Wild and romantic', 'rnbqkbnr/pppp1ppp/8/8/4Pp2/5N2/PPPP2PP/RNBQKB1R'], vsicilian: ['Skip the theory, get a big centre', 'rnbqkbnr/pp1ppppp/8/2p5/4P3/2P5/PP1P1PPP/RNBQKBNR'], vfrench: ['More space, and a stuck bishop', 'rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/2P5/PP3PPP/RNBQKBNR'], vcaro: ['Knights first, full of tricks', 'rnbqkbnr/pp2pppp/2p5/3p4/4P3/2N2N2/PPPP1PPP/R1BQKB1R'], vscandi: ['Chase the queen', 'rnb1kbnr/ppp1pppp/8/3q4/8/2N5/PPPP1PPP/R1BQKBNR'], vpirc: ['Take the centre, then the king', 'rnbqk2r/ppp1ppbp/3p1np1/8/3PP3/2N1B3/PPPQ1PPP/R3KBNR'], vpetrov: ['Punish the copycat', 'rnbqkb1r/pppp1ppp/5n2/4N3/4P3/8/PPPP1PPP/RNBQKB1R'], vphilidor: ['Squeeze it, like Morphy did', 'rnbqkbnr/ppp2ppp/3p4/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R'], kia: ['One setup for everything', 'rnbq1rk1/ppp1bppp/4pn2/3p4/4P3/3P1NP1/PPPN1PBP/R1BQ1RK1'], london: ['Easy and solid', 'rnbqkb1r/ppp2ppp/4pn2/3p4/3P1B2/4PN2/PPP2PPP/RN1QKB1R'], queens: ['Win the centre', 'rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR'], scandi: ['Right in the middle, move one', 'rnb1kbnr/ppp1pppp/8/q7/8/2N5/PPPP1PPP/R1BQKBNR'], caro: ['Rock solid', 'rnbqkbnr/pp2pppp/2p5/3p4/3PP3/8/PPP2PPP/RNBQKBNR'], french: ['Stubborn, then it bites', 'rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/8/PPP2PPP/RNBQKBNR'], dragon: ['Both sides attack', 'rnbqk2r/pp2ppbp/3p1np1/8/3NP3/2N1B3/PPP2PPP/R2QKB1R'], kid: ['Go for the king', 'rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R'], qgd: ['Calm and classical', 'rnbqk2r/ppp1bppp/4pn2/3p2B1/2PP4/2N5/PP2PPPP/R2QKBNR'], dutch: ['Grab e4, play to win', 'rnbqkb1r/ppp3pp/4pn2/3p1p2/3P4/5NP1/PPP1PPBP/RNBQK2R'] };
-const SHELF9 = [['White', [['Start with e4', ['italian', 'vienna', 'scotch', 'ruy', 'kingg', 'kia']], ['When Black plays something else', ['vsicilian', 'vfrench', 'vcaro', 'vscandi', 'vpetrov', 'vphilidor', 'vpirc']], ['Start with d4', ['london', 'queens']]]], ['Black', [['Against e4', ['scandi', 'caro', 'french', 'dragon']], ['Against d4', ['kid', 'qgd', 'dutch']]]], ['Tricks', [['Traps and gambits', ['traps']]]]], ORDER9 = SHELF9.flatMap(t => t[1]).flatMap(g => g[1]);
+const SHOW9 = { italian: ['Quick and natural', 'r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R'], vienna: ['A quiet start, a loud attack', 'rnbqkb1r/pppp1ppp/5n2/4p3/4PP2/2N5/PPPP2PP/R1BQKBNR'], scotch: ['Open the centre at once', 'r1bqkbnr/pppp1ppp/2n5/8/3NP3/8/PPP2PPP/RNBQKB1R'], ruy: ['The classic, for life', 'r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R'], kingg: ['Wild and romantic', 'rnbqkbnr/pppp1ppp/8/8/4Pp2/5N2/PPPP2PP/RNBQKB1R'], vsicilian: ['Skip the theory, get a big centre', 'rnbqkbnr/pp1ppppp/8/2p5/4P3/2P5/PP1P1PPP/RNBQKBNR'], vfrench: ['More space, and a stuck bishop', 'rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/2P5/PP3PPP/RNBQKBNR'], vcaro: ['Knights first, full of tricks', 'rnbqkbnr/pp2pppp/2p5/3p4/4P3/2N2N2/PPPP1PPP/R1BQKB1R'], vscandi: ['Chase the queen', 'rnb1kbnr/ppp1pppp/8/3q4/8/2N5/PPPP1PPP/R1BQKBNR'], vpirc: ['Take the centre, then the king', 'rnbqk2r/ppp1ppbp/3p1np1/8/3PP3/2N1B3/PPPQ1PPP/R3KBNR'], vpetrov: ['Punish the copycat', 'rnbqkb1r/pppp1ppp/5n2/4N3/4P3/8/PPPP1PPP/RNBQKB1R'], vphilidor: ['Squeeze it, like Morphy did', 'rnbqkbnr/ppp2ppp/3p4/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R'], kia: ['One setup for everything', 'rnbq1rk1/ppp1bppp/4pn2/3p4/4P3/3P1NP1/PPPN1PBP/R1BQ1RK1'], london: ['Easy and solid', 'rnbqkb1r/ppp2ppp/4pn2/3p4/3P1B2/4PN2/PPP2PPP/RN1QKB1R'], queens: ['Win the centre', 'rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR'], scandi: ['Right in the middle, move one', 'rnb1kbnr/ppp1pppp/8/q7/8/2N5/PPPP1PPP/R1BQKBNR'], caro: ['Rock solid', 'rnbqkbnr/pp2pppp/2p5/3p4/3PP3/8/PPP2PPP/RNBQKBNR'], french: ['Stubborn, then it bites', 'rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/8/PPP2PPP/RNBQKBNR'], dragon: ['Both sides attack', 'rnbqk2r/pp2ppbp/3p1np1/8/3NP3/2N1B3/PPP2PPP/R2QKB1R'], kid: ['Go for the king', 'rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R'], qgd: ['Calm and classical', 'rnbqk2r/ppp1bppp/4pn2/3p2B1/2PP4/2N5/PP2PPPP/R2QKBNR'], dutch: ['Grab e4, play to win', 'rnbqkb1r/ppp3pp/4pn2/3p1p2/3P4/5NP1/PPP1PPBP/RNBQK2R'], najdorf: ['Fight for the win', 'rnbqkb1r/1p2pppp/p2p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R'], petrov: ['Hit back, stay solid', 'rnbqkb1r/pppp1ppp/5n2/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R'], philidor: ['Small, tough, easy to learn', 'rnbqkbnr/ppp2ppp/3p4/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R'], pirc: ['Let them come, then strike', 'rnbqkb1r/ppp1pp1p/3p1np1/8/3PP3/2N5/PPP2PPP/R1BQKBNR'] };
+const SHELF9 = [['White', [['Start with e4', ['italian', 'vienna', 'scotch', 'ruy', 'kingg', 'kia']], ['When Black plays something else', ['vsicilian', 'vfrench', 'vcaro', 'vscandi', 'vpetrov', 'vphilidor', 'vpirc']], ['Start with d4', ['london', 'queens']]]], ['Black', [['Against e4', ['scandi', 'caro', 'french', 'petrov', 'philidor', 'pirc', 'najdorf', 'dragon']], ['Against d4', ['kid', 'qgd', 'dutch']]]], ['Tricks', [['Traps and gambits', ['traps']]]]], ORDER9 = SHELF9.flatMap(t => t[1]).flatMap(g => g[1]);
 // each opening in learning order: learn first / you will meet these often / less common. Traps: safe / risky.
 const SORT9 = { italian: 'slow centre|two-knights h6 be7|nxe4', vienna: 'takes gambit|nc6|monster', scotch: 'nf6 bc5|qh4|gambit', ruy: 'closed berlin|tarrasch|exchange', kingg: 'g5|d5 declined|falkbeer', vsicilian: 'nf6 d5|e6 d6|g6', vfrench: 'qb6 bd7|nh6 f6|bb5', vcaro: 'bg4 bf5|nf6 nd7|early', vscandi: 'qa5 qd8|qd6 nf6|', vpirc: 'main modern|c6|czech', vpetrov: 'main nxe4|bd6 nc6|quiet', vphilidor: 'exd4 bg4|nf6 nd7|f5', kia: 'french bg4|sicilian caro|mirror', london: 'main bd6|qb6 kid-setup mirror|b2', queens: 'exchange accepted|slav greedy|',
-  scandi: 'main push|d4 nf3 nc3|castle', caro: 'advance exchange|classical two-knights|panov fantasy', french: 'advance exchange|classical|tarrasch', dragon: 'yugoslav be2|alapin morra|bc4', kid: 'classical london|samisch exchange|fianchetto four-pawns', qgd: 'main london|exchange|catalan', dutch: 'stonewall leningrad|nc3|staunton', traps: 'fried-liver legal damiano englund beat-stafford caro-mate evans scholar noahs-ark elephant|halosar budapest siberian lasker stafford shilling fishing-pole|' };
+  scandi: 'main push|d4 nf3 nc3|castle', caro: 'advance exchange|classical two-knights|panov fantasy', french: 'advance exchange|classical|tarrasch', najdorf: 'be2 be3|alapin bb5 bg5|bc4 h3 closed', petrov: 'main nc3|knights d4|bc4 qe2 nxf7', philidor: 'main bc4|qxd4 bf4|slow g3', pirc: 'classical be3|austrian bg5|bc4 f3 bd3', dragon: 'yugoslav be2|alapin morra|bc4', kid: 'classical london|samisch exchange|fianchetto four-pawns', qgd: 'main london|exchange|catalan', dutch: 'stonewall leningrad|nc3|staunton', traps: 'fried-liver legal damiano englund beat-stafford caro-mate evans scholar noahs-ark elephant|halosar budapest siberian lasker stafford shilling fishing-pole|' };
 // the same lines, grouped by variation: what they share comes first, then where each one splits off
 const TREE9 = { italian: 'Black plays ...Bc5=slow centre|Black plays ...Nf6=two-knights be7 nxe4|Black waits=h6', vienna: 'Black plays ...Nf6=takes gambit monster|Black plays ...Nc6=nc6', scotch: 'You take back on d4=nf6 bc5 qh4|You play a gambit=gambit', ruy: 'Black plays ...a6=closed exchange|Black skips ...a6=berlin tarrasch', kingg: 'Black takes the pawn=g5 d5|Black says no=declined falkbeer',
   vsicilian: 'Black hits your centre at once=nf6 d5|Black builds up slowly=e6 d6 g6', vfrench: 'Black plays ...Nc6=qb6 bd7 nh6 f6|Black skips ...Nc6=bb5', vcaro: 'Black keeps the tension=bg4 early|Black takes on e4=nf6 bf5 nd7', vscandi: 'Black takes with the queen=qa5 qd6 qd8|Black takes with the knight=nf6', vpirc: 'Black starts with ...d6=main c6 czech|Black starts with ...g6=modern', vpetrov: 'Black plays ...d6 first=main bd6 quiet|Black tries a trick=nxe4 nc6', vphilidor: 'Black gives up the centre=exd4|Black holds on to e5=nf6 nd7|Black gets wild=bg4 f5', kia: 'Black plays ...d5=french bg4 caro|Other setups=sicilian mirror', london: 'Black plays ...d5=main bd6 qb6 mirror|Black plays ...Nf6=kid-setup b2', queens: 'Black holds d5=exchange slav|Black takes on c4=accepted greedy', scandi: 'White takes and plays Nc3=main castle|White takes, but no Nc3=d4 nf3|White does not take=push nc3',
-  caro: 'White takes on d5=exchange panov|White pushes e5=advance|White protects e4=classical two-knights fantasy', french: 'White closes or clears the centre=advance exchange|White protects e4=classical tarrasch', dragon: 'White opens with d4=yugoslav bc4 be2|White avoids it=alapin morra', kid: 'White builds a big centre=classical exchange samisch four-pawns|White plays it quietly=fianchetto london', qgd: 'White plays c4=main exchange catalan|White skips c4=london', dutch: 'White plays g3=stonewall leningrad|White attacks early=nc3 staunton' };
+  caro: 'White takes on d5=exchange panov|White pushes e5=advance|White protects e4=classical two-knights fantasy', french: 'White closes or clears the centre=advance exchange|White protects e4=classical tarrasch', najdorf: 'White opens with d4=be3 be2 bg5 bc4 h3|White avoids it=alapin bb5 closed', petrov: 'White takes on e5=main nc3 qe2 nxf7|White does something else=d4 knights bc4', philidor: 'White takes with the knight=main bc4 bf4 g3|White takes with the queen=qxd4|White keeps the centre closed=slow', pirc: 'White plays Nc3=classical austrian be3 bg5 bc4|White guards e4 another way=f3 bd3', dragon: 'White opens with d4=yugoslav bc4 be2|White avoids it=alapin morra', kid: 'White builds a big centre=classical exchange samisch four-pawns|White plays it quietly=fianchetto london', qgd: 'White plays c4=main exchange catalan|White skips c4=london', dutch: 'White plays g3=stonewall leningrad|White attacks early=nc3 staunton' };
 const sans9 = x => x.l.m.replace(/\{[^}]*\}/g, '').trim().split(/\s+/), numbered9 = (L, from = 0) => L.map((m, i) => { const p = i + from; return p % 2 ? (i ? m : `${(p >> 1) + 1}... ${m}`) : `${(p >> 1) + 1}. ${m}`; }).join(' ');
 function groups9(L) { // [title, the shared moves, the lines with the move where each one leaves the others]
   return TREE9[L[0].o.id].split('|').map(t => { const [name, ids] = t.split('='), G = ids.split(' ').map(i => L.find(x => x.l.id === i)), M = G.map(sans9); let k = 0; while (G.length > 1 && M[0][k] && M.every(m => m[k] === M[0][k])) k++; return [name, numbered9(M[0].slice(0, k)), G.map((x, i) => { let d = k; while (d < M[i].length - 1 && M.some((m, j) => j !== i && m.slice(0, d + 1).join() === M[i].slice(0, d + 1).join())) d++; return [x, k ? numbered9([M[i][d]], d) : '']; })]; }); // the move that sets it apart from every other line in the group
