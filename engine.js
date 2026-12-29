@@ -436,24 +436,39 @@ function Engine() {
   }
 
   // ---- The strong brain. It gets the start position and the moves, and answers in the same shape as think().
-  let brain = null, rootFen = '', tell = null;
+  let brain = null, rootFen = '', tell = null, crew = null, room = null; // room: the memory a team shares
+  const bytes = t => Uint8Array.from(atob(t), c => c.charCodeAt(0));
   function wake(text) { // text: the WebAssembly code and the network, both in base64, with a space between
     try {
-      const raw = text.trim().split(' ').map(t => Uint8Array.from(atob(t), c => c.charCodeAt(0))), x = new WebAssembly.Instance(new WebAssembly.Module(raw[0]), { env: { now: () => performance.now(), info: (d, s, n, l) => tell && tell(d, s, n, l) } }).exports;
+      const raw = text.trim().split(' ').slice(0, 2).map(bytes), x = new WebAssembly.Instance(new WebAssembly.Module(raw[0]), { env: { now: () => performance.now(), info: (d, s, n, l) => tell && tell(d, s, n, l) } }).exports;
       if (raw[1].length !== x.netsize()) return false;
       new Uint8Array(x.memory.buffer).set(raw[1], x.netptr()); x.setup(1); brain = x; return true;
     } catch { return false; }
   }
+  // More cores: helpers search the same position beside us and share one memory. Only where the page is allowed to share memory (the website, once it is installed).
+  function team(text, n) {
+    try {
+      const p = text.trim().split(' '); if (n < 2 || p.length < 6 || !self.crossOriginIsolated || typeof SharedArrayBuffer === 'undefined' || typeof Worker === 'undefined') return 1;
+      const a = bytes(p[2]), z = +p[3], b = bytes(p[4]), code = new Uint8Array(a.length + z + b.length); code.set(a); code.set(b, a.length + z);
+      const mod = new WebAssembly.Module(code), pages = +p[5], mem = new WebAssembly.Memory({ initial: pages + n * 60, maximum: 4096, shared: true });
+      const x = new WebAssembly.Instance(mod, { env: { memory: mem, now: () => performance.now(), info: (d, s, n, l) => tell && tell(d, s, n, l) } }).exports, net = bytes(p[1]); if (net.length !== x.netsize()) return 1;
+      new Uint8Array(mem.buffer).set(net, x.netptr()); x.setup(1); const own = x.__tls_size.value, stack = 1 << 20, list = [];
+      const src = 'let x,id;onmessage=({data:d})=>{if(d.mod){id=d.id;x=new WebAssembly.Instance(d.mod,{env:{memory:d.mem,now:()=>performance.now(),info(){}}}).exports;x.__stack_pointer.value=d.at+d.stack;x.__wasm_init_tls(d.at+d.stack);return}x.help(id,d.turn,d.split,d.fresh)}', url = URL.createObjectURL(new Blob([src], { type: 'text/javascript' }));
+      for (let i = 1; i < n; i++) { const at = (x.__heap_base.value + 63 & ~63) + (i - 1) * (stack + own + 127 & ~63); if (at + stack + own > mem.buffer.byteLength) break; const w = new Worker(url); w.postMessage({ mod, mem, id: i, at, stack }); list.push(w); }
+      brain = x; crew = list; room = mem; return 1 + list.length;
+    } catch { return 1; }
+  }
   function deep(o, t0, onInfo) {
     const x = brain, mv = []; for (let i = 0; i < sp; i++) mv.push(uci(st[i].m));
-    const text = rootFen + '\0' + mv.join(' ') + '\0', at = x.buffer(), mem = new Uint8Array(x.memory.buffer); if (text.length > 60000) throw 0;
+    const text = rootFen + '\0' + mv.join(' ') + '\0', at = x.buffer(), mem = new Uint8Array((room || x.memory).buffer); if (text.length > 60000) throw 0;
     for (let i = 0; i < text.length; i++) mem[at + i] = text.charCodeAt(i);
     if (!x.position(rootFen.length + 1)) throw 0;
     const word = m => { const f = m & 63, t = m >> 6 & 63, k = m >> 12; return 'abcdefgh'[f & 7] + (1 + (f >> 3)) + 'abcdefgh'[t & 7] + (1 + (t >> 3)) + (k & 8 ? 'nbrq'[k & 3] : ''); };
     const fix = s => s > 30500 ? s - 31000 + MATE : s < -30500 ? s + 31000 - MATE : s;
     const pack = (d, s, n, l, first) => { const ln = []; let k = 0, move = 0; for (let i = 0; i < Math.min(l, 6); i++) { const m = parse(i || !first ? word(x.pvmove(i)) : word(first)); if (!m) break; if (!i) move = m; ln.push(san(m)); make(m); k++; if (first && word(first) !== word(x.pvmove(0))) break; } while (k--) unmake(); const v = fix(s); return { move, score: (side ? -v : v) || 0, depth: d, nodes: n, ms: performance.now() - t0, line: ln }; };
     let last = null; tell = (d, s, n, l) => { last = [d, s, n, l]; if (onInfo) onInfo(pack(d, s, n, l)); };
-    const m = x.go(o.ms || 0, o.ms ? 0 : o.depth || 0, o.nodes || 0); tell = null; if (!m || !last) throw 0;
+    const all = crew && o.cores; if (all) { const turn = x.start(); for (const w of crew) w.postMessage({ turn, split: rootFen.length + 1, fresh: 0 }); }
+    const m = x.go(o.ms || 0, o.ms ? 0 : o.depth || 0, o.nodes || 0); tell = null; if (all) x.halt(); if (!m || !last) throw 0;
     const r = pack(last[0], last[1], x.nodes(), last[3], m); if (!r.move) throw 0; return r;
   }
 
@@ -550,6 +565,6 @@ g1f3 d7d5 g2g3 g8f6 f1g2 e7e6 e1g1 f8e7 d2d4`;
   // Set up a start position and play a list of moves such as "e2e4".
   function setup(f, moves) { load(f || START); for (const u of moves || []) { const m = parse(u); if (!m) throw new Error('Illegal move ' + u); make(m); } }
   load(START);
-  return { START, MATE, load, fen, setup, legal, make, unmake, parse, uci, san, sq, un, from, to, promo, flag, inCheck, result, perft, think, wake, evaluate, board, king, key: () => [lo, hi, mg, eg, phase], get side() { return side; } };
+  return { START, MATE, load, fen, setup, legal, make, unmake, parse, uci, san, sq, un, from, to, promo, flag, inCheck, result, perft, think, wake, team, evaluate, board, king, key: () => [lo, hi, mg, eg, phase], get side() { return side; } };
 }
 if (typeof module !== 'undefined') module.exports = Engine;

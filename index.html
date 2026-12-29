@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="En Pawssant">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/180.png">
-<meta name="zv" content="121">
+<meta name="zv" content="124">
 <style id="updS">#upd{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top,0px));transform:translateX(-50%);width:min(calc(100% - 20px),400px);background:#e8b04a;color:#23140a;border-radius:18px;padding:8px 8px 8px 16px;display:flex;gap:10px;align-items:center;justify-content:space-between;z-index:9;line-height:1.2;box-shadow:0 10px 30px #0008}#upd[hidden]{display:none}#upd button{flex:none;min-height:44px;padding:0 18px;border-radius:13px;font-weight:700;background:#23140a;color:#fff3df}body:has(#puzzle:not([hidden])) #upd{display:none}</style>
 <link rel="icon" href="icons/192.png">
 <style>
@@ -954,7 +954,8 @@ $('restore').onclick = () => { try { const o = JSON.parse(atob($('code').value.t
 // ---- A worker judges wrong moves, so the page stays smooth
 let W, asks = new Map(), askId = 0, brainT;
 const brainText = () => brainT ||= fetch('brain.txt').then(a => a.ok ? a.text() : '').catch(() => { brainT = null; return ''; });
-function thinker(code) { const w = new Worker(URL.createObjectURL(new Blob([`const E=(${Engine})();let up;const ready=new Promise(r=>up=r);onmessage=async({data:d})=>{if('brain' in d){if(d.brain)E.wake(d.brain);return up()}await ready;${code}}`], { type: 'text/javascript' }))); brainText().then(t => w.postMessage({ brain: t })); return w; }
+function thinker(code, cores = 0) { const w = new Worker(URL.createObjectURL(new Blob([`const E=(${Engine})();let up;const ready=new Promise(r=>up=r);onmessage=async({data:d})=>{if('brain' in d){if(d.brain&&E.wake(d.brain)&&d.cores>1)E.team(d.brain,d.cores);return up()}await ready;${code}}`], { type: 'text/javascript' }))); brainText().then(t => w.postMessage({ brain: t, cores })); return w; }
+const CORES9 = () => { const n = navigator.hardwareConcurrency || 1; return !self.crossOriginIsolated ? 1 : n > 2 ? Math.min(4, n - 1) : n; }; // the strongest bot may use up to four, and leaves one for the app
 function ask(start, moves) {
   if (!W) { W = thinker('E.setup(d.start,d.moves);const r=E.think({ms:300});postMessage({id:d.id,r:r&&{score:r.score,line:r.line,u:E.uci(r.move)}})'); W.onmessage = ({ data: d }) => { asks.get(d.id)?.(d.r); asks.delete(d.id); }; }
   return new Promise(ok => { asks.set(++askId, ok); W.postMessage({ id: askId, start, moves }); });
@@ -2584,9 +2585,9 @@ function gameClick(a) { const d = D; if (!d) return; if (a === 'gdraw' && !d.ove
 function askResign() { $('vs').innerHTML = '<h2 id="vsH">Resign this game?</h2><p>It counts as a loss.</p><div class="two"><button class="alt" data-vs="resign">Resign</button><button class="go" data-vs="shut">Keep playing</button></div>'; if (!$('vs').open) $('vs').showModal(); }
 
 // ---- The bot. Same game screen, but the moves come from Oxblood, set to a rating that was measured in hundreds of games.
-const BOTS = { 400: [1, 900], 500: [1, 720], 600: [1, 550], 700: [1, 440], 800: [1, 340], 900: [1, 265], 1000: [1, 200], 1100: [2, 290], 1200: [2, 225], 1300: [2, 180], 1400: [2, 140], 1500: [2, 110], 1600: [3, 80], 1700: [3, 40], 1800: [4, 55], 1900: [4, 33], 2000: [5, 60], 2100: [5, 42], 2200: [5, 0], 2300: [5.5, 0], 2400: [6, 0], 2500: [0, 0, 3900], 2600: [0, 0, 10000], 2700: [0, 0, 22000], 2800: [0, 0, 45000], 2900: [0, 0] }; // from 2500 up it is the strong brain: the third number is how many positions it may look at
+const BOTS = { 400: [1, 900], 500: [1, 720], 600: [1, 550], 700: [1, 440], 800: [1, 340], 900: [1, 265], 1000: [1, 200], 1100: [2, 290], 1200: [2, 225], 1300: [2, 180], 1400: [2, 140], 1500: [2, 110], 1600: [3, 80], 1700: [3, 40], 1800: [4, 55], 1900: [4, 33], 2000: [5, 60], 2100: [5, 42], 2200: [5, 0], 2300: [5.5, 0], 2400: [6, 0], 2500: [0, 0, 3400], 2600: [0, 0, 8800], 2700: [0, 0, 19500], 2800: [0, 0, 40000], 2900: [0, 0] }; // from 2500 up it is the strong brain: the third number is how many positions it may look at
 const botWord = e => e > 2800 ? 'Everything it has' : e >= 2700 ? 'World class' : e >= 2500 ? 'Grandmaster strength' : e >= 2200 ? 'Master strength' : e >= 1900 ? 'Very strong' : e >= 1600 ? 'Strong club player' : e >= 1300 ? 'Good player' : e >= 1000 ? 'Getting better' : e >= 700 ? 'Still learning' : 'Just learned the rules', botName = e => e > 2800 ? 'Full power bot' : `Bot ${e}`, botCat = e => CATS[rankOf(Math.min(2100, e))]();
-const botThink = e => { let [d, n, k] = BOTS[e]; if (k) return { nodes: k, book: true }; if (d === 5.5) d = Math.random() < .5 ? 5 : 6; return d ? n ? { depth: d, noise: n, book: e >= 1000 } : { depth: d, ms: 6000, book: true } : { ms: 1600, book: true }; };
+const botThink = e => { let [d, n, k] = BOTS[e]; if (k) return { nodes: k, book: true }; if (d === 5.5) d = Math.random() < .5 ? 5 : 6; return d ? n ? { depth: d, noise: n, book: e >= 1000 } : { depth: d, ms: 6000, book: true } : { ms: 1600, book: true, cores: 1 }; };
 let BW = null, botAsk = 0, botPick = null;
 function botSetup() {
   botPick ||= { e: BOTS[Z.x.be] ? Z.x.be : Math.min(2000, Math.max(400, Math.round(Z.r / 100) * 100)), c: 'r', tc: Object.keys(TIMES)[Z.x.bt ?? 7] || 'off' };
@@ -2603,7 +2604,7 @@ function startBot(e, tc, white) {
   const d = D; startGame(d); d.timer = setInterval(() => D === d && beat(), 250); if (!d.white) botGo(d);
 }
 function botWorker() { // its own thread, so the board never freezes while it thinks
-  if (BW) return BW; BW = thinker("E.setup(null,d.moves);const r=E.think(d.o);postMessage({id:d.id,u:r?E.uci(r.move):'',s:r?r.score:0,line:r?r.line:[],d:r?r.depth:0})"); BW.wait = new Map(); BW.onmessage = ({ data: m }) => { BW.wait.get(m.id)?.(m); BW.wait.delete(m.id); }; return BW;
+  if (BW) return BW; BW = thinker("E.setup(null,d.moves);const r=E.think(d.o);postMessage({id:d.id,u:r?E.uci(r.move):'',s:r?r.score:0,line:r?r.line:[],d:r?r.depth:0,n:r?r.nodes:0})", CORES9()); BW.wait = new Map(); BW.onmessage = ({ data: m }) => { BW.wait.get(m.id)?.(m); BW.wait.delete(m.id); }; return BW;
 }
 const askBot = (moves, o) => new Promise(ok => { const w = botWorker(), id = ++botAsk; w.wait.set(id, ok); w.postMessage({ id, moves: [...moves], o }); });
 async function botGo(d) {
