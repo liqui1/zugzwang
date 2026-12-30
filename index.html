@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="En Pawssant">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/180.png">
-<meta name="zv" content="158">
+<meta name="zv" content="159">
 <style id="updS">#upd{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top,0px));transform:translateX(-50%);width:min(calc(100% - 20px),400px);background:#e8b04a;color:#23140a;border-radius:18px;padding:8px 8px 8px 16px;display:flex;gap:10px;align-items:center;justify-content:space-between;z-index:9;line-height:1.2;box-shadow:0 10px 30px #0008}#upd[hidden]{display:none}#upd button{flex:none;min-height:44px;padding:0 18px;border-radius:13px;font-weight:700;background:#23140a;color:#fff3df}body:has(#puzzle:not([hidden])) #upd{display:none}</style>
 <link rel="icon" href="icons/192.png">
 <style>
@@ -167,6 +167,41 @@ html body :is(#openD,#ladder,#worldsD){padding-top:0}html body :is(#openD,#ladde
 .xm9{display:grid;gap:10px;margin-top:14px}.xm9 .alt{margin:0}#oxT{display:block;width:100%;margin-top:12px;border:0;border-radius:14px;background:var(--pan);color:var(--ink);padding:12px 14px;font:17px/1.4 Body,sans-serif;resize:vertical}.oops9{min-height:1.4em;margin:8px 0;color:#ffb4a0}[data-look=day] .oops9{color:#a5301c}
 @media(max-width:350px){#battle .seg2 button,#friends .seg2 button,#ox .seg2 button{font-size:16.5px}}
 @media(min-width:760px){.hero9 .oxm9{width:150px}#ox .red9,#ox .two8,#ox .gl,.hero9{max-width:560px;margin-inline:auto}#ox .h9{text-align:center}}
+.void .vf,.void .vn,.void .vsky{transform-origin:100px 106px}.void .vf{animation:vturn 90s linear infinite}.void .vn{animation:vturn 48s linear infinite}@keyframes vturn{to{transform:rotate(360deg)}}
+.void .vshoot{stroke-dasharray:0 200;opacity:0;animation:vshoot 11s linear infinite}@keyframes vshoot{0%,90%{stroke-dasharray:0 200;stroke-dashoffset:0;opacity:0}92%{opacity:1;stroke-dasharray:45 200;stroke-dashoffset:0}96%{opacity:1;stroke-dasharray:45 200;stroke-dashoffset:-70}98%,100%{opacity:0;stroke-dasharray:0 200;stroke-dashoffset:-100}}
+.void .vbody{transform-origin:0 120px;animation:vbreath 4.600s ease-in-out infinite}@keyframes vbreath{50%{transform:scale(1.025,1.03)}}
+.void .vhead{transform-origin:0 50px;animation:vnod 4.600s ease-in-out infinite}@keyframes vnod{50%{transform:translateY(-1.800px)}}
+.void .vl{animation:vblink 6.400s ease-in-out infinite}@keyframes vblink{0%,86%,100%{transform:none}91%,94%{transform:translateY(.95px)}}
+.void .vb{animation:vblink2 5s ease-in-out infinite}@keyframes vblink2{0%,90%,100%{transform:none}94%{transform:translateY(2.100px)}}
+.void .vp{animation:vlook 12s ease-in-out infinite}@keyframes vlook{0%,22%,100%{transform:none}28%,44%{transform:translateX(-.4px)}52%,70%{transform:translateX(.42px)}78%{transform:none}}
+.void .vtw{animation:vtw 3.200s ease-in-out infinite}.void .vtw:nth-of-type(3){animation-delay:-1.100s}.void .vtw:nth-of-type(4){animation-delay:-2.200s}@keyframes vtw{50%{opacity:.25}}
+.void .vel{transform-origin:-34px -40px;animation:vearl 9s ease-in-out infinite}@keyframes vearl{0%,60%,68%,100%{transform:none}62%,66%{transform:rotate(-9deg)}64%{transform:rotate(3deg)}}
+.void .ver{transform-origin:34px -40px;animation:vearr 7s ease-in-out infinite}@keyframes vearr{0%,38%,46%,100%{transform:none}40%,44%{transform:rotate(9deg)}42%{transform:rotate(-3deg)}}
+.void .vw{transform-origin:0 33px;animation:vwh 5.300s ease-in-out infinite}@keyframes vwh{0%,80%,100%{transform:none}84%,92%{transform:rotate(1.500deg)}88%{transform:rotate(-1.500deg)}}
+.void .vz{animation:vz 2.400s ease-in-out infinite}@keyframes vz{0%,100%{transform:none;opacity:.45}50%{transform:translate(3px,-7px);opacity:1}}
+.v-happy .vsky{animation:vs1 1.400s cubic-bezier(.2,.7,.2,1)}@keyframes vs1{from{transform:rotate(-110deg)}}.v-happy .vhead{animation:vhop .55s ease-out,vnod 4.600s ease-in-out .6s infinite}@keyframes vhop{40%{transform:translateY(-9px)}75%{transform:translateY(1.500px)}}
+.v-sad .vsky{animation:vs2 1.800s cubic-bezier(.3,0,.3,1)}@keyframes vs2{from{transform:rotate(55deg)}}.v-sad .vp{animation:vroll 1.700s ease-in-out,vsulk 7s ease-in-out 3s infinite}@keyframes vroll{0%{transform:translate(0,.62px)}22%{transform:translate(-.5px,.35px)}45%{transform:translate(-.38px,-.02px)}70%{transform:translate(.38px,-.02px)}100%{transform:none}}@keyframes vsulk{0%,60%,100%{transform:none}70%,90%{transform:translate(.5px,.5px)}}.v-sad .vhead{animation:vsigh 1.700s ease-in-out,vnod 4.600s ease-in-out 1.700s infinite}@keyframes vsigh{40%{transform:translateY(-3px) rotate(-3deg)}75%{transform:translateY(3px) rotate(2deg)}}
+.v-think .vhead{animation:vtilt 5s ease-in-out infinite}@keyframes vtilt{0%,100%{transform:rotate(0)}15%,80%{transform:rotate(4.500deg)}}.v-think .vp{animation:none}.v-think .vbr{animation:vbrow 2.500s ease-in-out infinite}@keyframes vbrow{0%,60%,100%{transform:none}70%,85%{transform:translateY(-4px)}}
+.v-wow .vsky{animation:vs3 2.400s cubic-bezier(.1,.7,.1,1)}@keyframes vs3{from{transform:rotate(-720deg)}}.v-wow .vhead{animation:vpop .5s cubic-bezier(.2,1.600,.4,1),vnod 2.600s ease-in-out .5s infinite}@keyframes vpop{from{transform:translateY(8px) scale(.9)}}.v-wow .vp{animation:none}
+.v-grumpy .vhead{animation:vshake .5s ease-in-out,vnod 4.600s ease-in-out .5s infinite}@keyframes vshake{20%,60%{transform:translateX(-4px)}40%,80%{transform:translateX(4px)}}.v-grumpy .vp,.v-smug .vp,.v-blep .vp{animation:none}
+.v-sleep .vbody{animation-duration:6s}.v-sleep .vhead{animation:vdoze 6s ease-in-out infinite}@keyframes vdoze{50%{transform:translateY(4px) rotate(2deg)}}.v-sleep .vf{animation-duration:180s}
+.void .vst{animation:vst 1.600s ease-in-out infinite}@keyframes vst{50%{transform:scale(.72) rotate(20deg)}}.v-star .vp,.v-pawn .vp,.v-dizzy .vp{animation:none}.void .vbeat{animation:vbeat 1.100s ease-in-out infinite}@keyframes vbeat{0%,40%,100%{transform:none}15%{transform:scale(1.22)}28%{transform:scale(1.05)}}
+.void .vspin{animation:vturn 2.600s linear infinite reverse}.v-dizzy .vhead{animation:vsway 2.600s ease-in-out infinite}@keyframes vsway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.void .vgl{animation:vgl .7s cubic-bezier(.3,1.500,.5,1)}@keyframes vgl{from{transform:translateY(-46px) rotate(-8deg);opacity:0}}.v-smug .vhead,.v-wink .vhead{animation:vnodge .7s ease-in-out,vnod 4.600s ease-in-out .7s infinite}@keyframes vnodge{45%{transform:rotate(-5deg) translateY(-2px)}}
+.v-blep .vmo{animation:vblep .4s cubic-bezier(.2,1.700,.4,1)}@keyframes vblep{from{transform:translateY(-5px)}}
+.fr .void *,.lb .void *,.gp .void *,#ladL li:not(.on) .void *,#whoRow .void *,#hatRow .void *,#faceRow .void *{animation-play-state:paused!important}
+.calm .void *{animation:none!important}@media (prefers-reduced-motion:reduce){.void *{animation:none!important}}
+#ladL li span:not(.pt) b{font-size:21px;line-height:1.12}
+.pc[class*=orbit-]{position:relative;isolation:isolate}.pc[class*=orbit-]::before{content:"";position:absolute;inset:0;z-index:1;background-position:center;background-size:contain;background-repeat:no-repeat}
+.pc[class*=orbit-]::after{content:"";position:absolute;z-index:2;left:42%;top:calc(var(--y) - 8%);width:16%;height:16%;border-radius:50%;background:radial-gradient(circle at 38% 34%,#fff 0 24%,#ffe9a8 40%,#ffb14a 62%,#c14bff00 72%);animation:moonrun var(--t,7s) linear infinite,moonside var(--t,7s) step-end infinite;animation-play-state:paused;animation-delay:var(--at,0s)}
+.pc[class*=orbit-w]::after{background:radial-gradient(circle at 38% 34%,#fff 0 20%,#e3b6ff 42%,#8a2be2 64%,#8a2be200 73%)}
+.orbit-wP,.orbit-bP{--t:6s}.orbit-wN,.orbit-bN{--t:5s}.orbit-wB,.orbit-bB{--t:7s}.orbit-wR,.orbit-bR{--t:9s}.orbit-wQ,.orbit-bQ{--t:4s}.orbit-wK,.orbit-bK{--t:11s}
+@keyframes moonrun{0.00%{transform:translate(248.6%,-62.0%) scale(0.88)}4.17%{transform:translate(244.5%,-42.6%) scale(0.95)}8.33%{transform:translate(223.6%,-20.3%) scale(1.01)}12.50%{transform:translate(187.6%,3.3%) scale(1.07)}16.67%{transform:translate(138.7%,26.8%) scale(1.11)}20.83%{transform:translate(80.4%,48.4%) scale(1.14)}25.00%{transform:translate(16.6%,66.7%) scale(1.15)}29.17%{transform:translate(-48.3%,80.5%) scale(1.14)}33.33%{transform:translate(-109.9%,88.8%) scale(1.11)}37.50%{transform:translate(-164.1%,91.0%) scale(1.07)}41.67%{transform:translate(-207.0%,87.0%) scale(1.01)}45.83%{transform:translate(-235.9%,77.1%) scale(0.95)}50.00%{transform:translate(-248.6%,62.0%) scale(0.88)}54.17%{transform:translate(-244.5%,42.6%) scale(0.81)}58.33%{transform:translate(-223.6%,20.3%) scale(0.74)}62.50%{transform:translate(-187.6%,-3.3%) scale(0.69)}66.67%{transform:translate(-138.7%,-26.8%) scale(0.65)}70.83%{transform:translate(-80.4%,-48.4%) scale(0.62)}75.00%{transform:translate(-16.6%,-66.7%) scale(0.61)}79.17%{transform:translate(48.3%,-80.5%) scale(0.62)}83.33%{transform:translate(109.9%,-88.8%) scale(0.65)}87.50%{transform:translate(164.1%,-91.0%) scale(0.69)}91.67%{transform:translate(207.0%,-87.0%) scale(0.74)}95.83%{transform:translate(235.9%,-77.1%) scale(0.81)}100.00%{transform:translate(248.6%,-62.0%) scale(0.88)}}@keyframes moonside{0%{z-index:2}50%{z-index:0}}
+#board button:nth-child(3n+1){--at:-1.300s}#board button:nth-child(5n+2){--at:-3.700s}#board button:nth-child(7n+3){--at:-2.600s}#board button:nth-child(4n+2){--at:-4.900s}#board button:nth-child(6n+5){--at:-.6s}#board button:nth-child(11n+4){--at:-6.200s}
+#board .pc[class*=orbit-]::after,[data-set=orbit] .pc::after{animation-play-state:running}#board .sel .pc[class*=orbit-]{animation:lift9 1.400s ease-in-out infinite}@keyframes lift9{0%,100%{transform:translateY(-4%) rotate(-2deg)}50%{transform:translateY(-9%) rotate(2deg)}}
+.pc.adrift{animation:adrift 7s ease-in-out infinite;transform-origin:50% 60%}@keyframes adrift{0%,100%{transform:translate(0,-6%) rotate(24deg)}30%{transform:translate(5%,-13%) rotate(52deg)}65%{transform:translate(-5%,-3%) rotate(78deg)}}
+.hole9{position:absolute;left:-14%;top:12%;width:128%;height:88%;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,#05020a 0 44%,#2a1147 58%,#8a2be2 72%,#ff3fd0 80%,#ffb14a 86%,#ffb14a00 100%)}.dust9{position:absolute;pointer-events:none;border-radius:50%;z-index:4}
+.calm .pc[class*=orbit-],.calm .pc[class*=orbit-]::after{animation:none!important}@media (prefers-reduced-motion:reduce){.pc[class*=orbit-],.pc[class*=orbit-]::after{animation:none!important}}
 /* course cats */
 .one9{position:relative}.open9 .gap9{width:86px;height:86px}.course9{position:absolute;z-index:1;left:9px;top:50%;width:86px;height:86px;min-height:0;margin-top:-43px;perspective:500px;border-radius:14px}.flips9,.cat9,.course9 .mini9{position:absolute;inset:0}.flips9{transform-style:preserve-3d;transition:transform .42s cubic-bezier(.3,1.35,.5,1)}.course9[aria-pressed=true] .flips9{transform:rotateY(180deg)}.cat9,.course9 .mini9{-webkit-backface-visibility:hidden;backface-visibility:hidden}.course9 .mini9{transform:rotateY(180deg)}.cat9 img{display:block;width:100%;height:100%;object-fit:contain}.hint9m{position:absolute;right:0;bottom:0;width:23px;height:23px;border-radius:8px;box-shadow:0 0 0 3px var(--pan)}
 .tip9{margin:14px 0 -8px;text-align:center}.head9{display:grid;grid-template-columns:86px minmax(0,1fr);gap:14px;align-items:center;margin-top:18px}.head9 img{display:block;width:86px;height:auto}.head9 p{margin:0;color:var(--soft);font-size:16px;line-height:1.3}.head9 b{display:block;color:var(--ink);font:400 21px/1.15 Title,"Century Gothic",Futura,sans-serif;margin-bottom:2px}
@@ -272,7 +307,7 @@ const ready = {};
 // Each set is one small file of drawings. Loading it adds a CSS class per piece.
 function loadSet(k) {
   return ready[k] ||= fetch(`pieces/${k}.json`).then(a => { if (!a.ok) throw 0; return a.json(); }).then(o => {
-    const c = document.createElement('style'); c.textContent = Object.entries(o).map(([p, d]) => `.pc.${k}-${p}{background-image:url("${d.startsWith('data:') ? d : 'data:image/svg+xml,' + encodeURIComponent(d)}")}`).join(''); document.head.append(c);
+    const c = document.createElement('style'); c.textContent = k === 'orbit' ? orbCss(o) : Object.entries(o).map(([p, d]) => `.pc.${k}-${p}{background-image:url("${d.startsWith('data:') ? d : 'data:image/svg+xml,' + encodeURIComponent(d)}")}`).join(''); document.head.append(c);
   }).catch(() => { delete ready[k]; });
 }
 
@@ -291,7 +326,7 @@ function clean(o) {
   for (const [k0, v] of Object.entries(o.op || {})) for (const k of [moved[k0] || k0]) if (/^[a-z]{2,10}\.[a-z0-9-]{2,16}$/.test(k) && !(k0 !== k && o.op[k] && num(o.op[k].t) >= num(v?.t))) z.op[k] = { s: Math.min(6, Math.max(0, num(v?.s))), d: num(v?.d), n: num(v?.n), ...(num(v?.w) ? { w: Math.min(15, num(v.w)) } : {}), ...(num(v?.b) ? { b: 1 } : {}), ...(num(v?.t) ? { t: num(v.t) } : {}) };
   for (const [k, v] of Object.entries(o.miss || {})) if (/^\w{5}$/.test(k)) z.miss[k] = { s: num(v?.s), due: num(v?.due), n: num(v?.n) };
   if (typeof o.nick === 'string') z.nick = o.nick.trim().slice(0, 14); if (Array.isArray(o.duel)) z.duel = [0, 1, 2].map(i => num(o.duel[i])); for (const [k, v] of Object.entries(o.vs || {})) if (/^[\w-]{1,80}$/.test(k)) z.vs[k] = [num(v?.[0]), num(v?.[1])];
-  if (/^[0-5]$/.test(o.who)) z.who = String(o.who); z.tie = o.tie ? 1 : 0; if (Object.hasOwn(HATNAME, o.hat)) z.hat = o.hat; if (Object.hasOwn(DYES, o.dye)) z.dye = o.dye; for (const k of ['x', 'won']) for (const [a, v] of Object.entries(o[k] || {})) if (/^\w{1,8}$/.test(a)) z[k][a] = num(v);
+  if (/^[0-6]$/.test(o.who)) z.who = String(o.who); z.tie = o.tie ? 1 : 0; if (Object.hasOwn(HATNAME, o.hat)) z.hat = o.hat; if (Object.hasOwn(DYES, o.dye)) z.dye = o.dye; for (const k of ['x', 'won']) for (const [a, v] of Object.entries(o[k] || {})) if (/^\w{1,8}$/.test(a)) z[k][a] = a === 'lo' && /^[a-z]{2,10}$/.test(v) ? v : num(v);
   for (const [k, v] of Object.entries(o.th || {})) if (/^\w$/.test(k)) z.th[k] = [num(v?.[0]), num(v?.[1])];
   for (const [k, v] of Object.entries(o.got || {})) if (/^\w+$/.test(k)) z.got[k] = Math.min(9, num(v));
   return z;
@@ -356,7 +391,7 @@ var tellAt = 0, tellT = 0;
 let up = true; const unsplash = async () => { if (!up) return; up = false; await intro; fill(1, .3, waits('d')); setTimeout(() => { $('splash').classList.add('off'); $('big').classList.add('off'); $('load').classList.add('off'); opened(); setTimeout(() => $('splash').hidden = $('big').hidden = $('load').hidden = true, 500); }, 380); };
 
 // ---- Ranks, themes and trophies
-const RANKS = [['Cornered', 0], ['Squeezed', 900], ['Holding', 1150], ['Pressing', 1400], ['Squeezer', 1700], ['Immovable', 2000]];
+const RANKS = [['Blundercat', 0], ['Paw Pusher', 900], ['Tacticat', 1150], ['Candidate Meowster', 1400], ['Feline Meowster', 1700], ['International Meowster', 2000], ['Grandmeowster', 2300]];
 const rankOf = r => RANKS.findLastIndex ? RANKS.findLastIndex(x => r >= x[1]) : RANKS.filter(x => r >= x[1]).length - 1;
 const THEMES = {
   f: ['Fork', 'One piece attacks two things at once, and only one can be saved.'], p: ['Pin', 'A piece can\'t move because something more valuable stands behind it.'],
@@ -508,7 +543,7 @@ const FACE = {
   blep: { tongue: 1, mo: 5, pup: .72 }
 };
 const FACES = [['love', 'Smitten'], ['grumpy', 'Enough!'], ['sleep', 'Fast asleep'], ['wink', 'Wink'], ['smug', 'Too easy'], ['cool', 'Cool cat'], ['star', 'Starstruck'], ['pawn', 'Chess on the brain'], ['blep', 'Blep'], ['dizzy', 'Dizzy']];
-const COACHCAT = (k, m) => { const o = PALS[k], hat = hatNow(), F = FACE[m] || {}, line = k === 3 ? '#eab751' : '#22100f'; const art = catArt(k, { ...o, look: { think: [.2, -.2], sad: [0, .1] }[m] || [0, 0], shut: m === 'happy', shutc: k === 3 ? '#eab751' : 0, pup: m === 'wow' ? .48 : 0, gasp: m === 'wow', mo: { happy: 7, sad: -5, think: 0 }[m] ?? (k === 4 ? 5 : 1.5), lidV: m === 'wow' ? 0 : m === 'think' ? Math.max(.2, [0, 0, 0, .2, .14, .3][k]) : undefined, lid: o.lid || (k === 2 ? '#8a5644' : k === 1 ? '#dcc6a2' : o.fur), mouth: k === 3 ? '#d0716a' : o.mouth, acc: k === 5 && hat ? '' : o.acc, box: k === 1 || k === 2 ? dye(1) : 0, ...F, eye: F.eye && ((K, x, y, s) => F.eye(K, x, y, s, line)),
+const COACHCAT = (k, m) => { if (k === 6) return voidCoach(m); const o = PALS[k], hat = hatNow(), F = FACE[m] || {}, line = k === 3 ? '#eab751' : '#22100f'; const art = catArt(k, { ...o, look: { think: [.2, -.2], sad: [0, .1] }[m] || [0, 0], shut: m === 'happy', shutc: k === 3 ? '#eab751' : 0, pup: m === 'wow' ? .48 : 0, gasp: m === 'wow', mo: { happy: 7, sad: -5, think: 0 }[m] ?? (k === 4 ? 5 : 1.5), lidV: m === 'wow' ? 0 : m === 'think' ? Math.max(.2, [0, 0, 0, .2, .14, .3][k]) : undefined, lid: o.lid || (k === 2 ? '#8a5644' : k === 1 ? '#dcc6a2' : o.fur), mouth: k === 3 ? '#d0716a' : o.mouth, acc: k === 5 && hat ? '' : o.acc, box: k === 1 || k === 2 ? dye(1) : 0, ...F, eye: F.eye && ((K, x, y, s) => F.eye(K, x, y, s, line)),
   cloth: K => { if (k === 1 || k === 2) return; const w = [36, 0, 0, 40, 44, 56][k], y = K.cy + 38; K.p(`M${100 - w} ${y}Q100 ${y + 26} ${100 + w} ${y}L${100 + w} ${y + 13}Q100 ${y + 39} ${100 - w} ${y + 13}Z`, dye(1)); if (Z.tie && owns('t', 'bow')) return; if (k !== 4) K.el(100, y + 26, 6, 6, '#f8d684'); },
   sharp: 1, neck: K => { if (Z.tie && owns('t', 'bow')) { const y = K.cy + [54, 50, 53, 54, 45, 55][k]; K.p('M0 0C-8 -11 -18 -14 -24 -12C-28 -4 -28 4 -24 12C-18 14 -8 11 0 0C8 -11 18 -14 24 -12C28 -4 28 4 24 12C18 14 8 11 0 0Z', '#f0bb5c', `transform="translate(100 ${y}) scale(${k === 4 ? .6 : k === 1 || k === 2 ? .72 : .8})"`); K.el(100, y, 5, 6, '#b06a20'); } },
   over: K => { F.over?.(K, k === 3 ? '#8a6460' : '#22100f'); if (m === 'sad') K.both(s => K.p(`M${100 + s * 16} ${K.cy - 21}L${100 + s * 40} ${K.cy - 13}`, 'none', `stroke="${k === 3 ? '#8a6460' : '#22100f'}" stroke-width="4.5" stroke-linecap="round"`)); hatOn(K, k === 5 ? -2 : 0); } }); return m === 'sleep' || m === 'drowsy' ? art.replace('class="cat"', 'class="cat nap"') : art; };
@@ -674,8 +709,58 @@ function catArt(k, o) {
   L.push('</g>');
   return `<svg class="cat" viewBox="0 0 200 204" aria-hidden="true">${L.join('')}</svg>`;
 }
-const BREED = ['Ginger kitten', 'Calico', 'Siamese', 'Black cat', 'Maine Coon', 'British Shorthair'], PALS = (() => { const bg = '#5e1a20', g = '#e0a548', c = '#f6e6cb', i = '#22100f', r = '#8e2c31', b = { ink: i, bg, ear: '#b5514c', iris: g, nose: '#b5514c', mouth: i, whisk: c }; return [
+const BREED = ['Ginger kitten', 'Calico', 'Siamese', 'Black cat', 'Maine Coon', 'British Shorthair', 'Void cat'], PALS = (() => { const bg = '#5e1a20', g = '#e0a548', c = '#f6e6cb', i = '#22100f', r = '#8e2c31', b = { ink: i, bg, ear: '#b5514c', iris: g, nose: '#b5514c', mouth: i, whisk: c }; return [
     { ...b, fur: g, mark: '#a8682a', pale: c, patch: '#f0cf96', iris: r }, { ...b, fur: c, mark: g, m2: i, earC: g, earR: i, body: '#dcc6a2', box: r, box2: g, line: '#b89c72', whisk: '#c9ad84', iris: '#b07a2c' }, { ...b, fur: c, mark: '#6e3a2c', earC: '#4d221c', body: '#dcc6a2', box: r, line: i }, { ...b, bg: g, fur: '#2b1716', mark: '#4d2f2c', body: i, lid: '#432725', nose: '#d0716a', iris: '#eab751' }, { ...b, bg: r, fur: '#b8743a', mark: '#4d221c', pale: c, patch: '#e2b27a', iris: '#7d2229', acc: '#f0bb5c' }, { ...b, bg: '#c48a34', ray: '#d49c48', fur: '#8f6f68', mark: '#6b4c47', body: '#775852', lid: '#775852', muz: '#c9aaa0', nose: '#4d221c', acc: '#f8d684', acc2: '#fff3cf', gem: '#a31f2a', iris: '#eab751' }]; })(), CATS = PALS.map((o, k) => () => catArt(k, o));
+// The void cat: same drawing as in the design chat, plus every coach face. voidCat(mood) gives one svg.
+const voidCat = (() => {
+  let ID = 0; const p = (d, f, x = '') => `<path d="${d}" fill="${f}" ${x}/>`, l = (d, c, w = 3, x = '') => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${x}/>`, el = (x, y, a, b, f, x2 = '') => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" ${x2}/>`, c1 = (x, y, r, f, z = '') => el(x, y, r, r, f, z);
+  const EAR = 'M-60 10C-62 -14 -64 -54 -61 -75C-60 -85 -52 -86 -46 -79C-32 -63 -21 -52 -2 -49L0 0Z', EARR = 'M0 0L2 -49C21 -52 32 -63 46 -79C52 -86 60 -85 61 -75C64 -54 62 -14 60 10Z', H = 'M-61 2C-61 -34 -35 -51 0 -51S61 -34 61 2C61 32 32 49 0 49S-61 32 -61 2Z', IN = 'M-50 -10C-52 -28 -57 -46 -55 -65C-54.500 -72 -50 -72 -46 -67C-37 -56 -27 -49 -18 -42L-30 0Z', BODY = 'M-46 120C-46 62 -36 36 0 36S46 62 46 120Z';
+  const EYE = 'M-1.03 .36C-.98 -.12 -.8 -.52 -.54 -.8Q-.45 -.9 -.28 -.9C0 -.92 .36 -.86 .58 -.77C.86 -.6 1.04 -.3 1.03 .02C1 .56 .54 .92 .04 .91C-.42 .9 -.68 .6 -1.03 .36Z', NOSE = 'M-7.500 -7Q0 -9.500 7.500 -7Q8.500 -5.500 1.500 1Q0 2 -1.500 1Q-8.500 -5.500 -7.500 -7Z';
+  const DARK = '#0d0718', EARC = '#7a4aa8', SKY = '#1d1038', WH = '#fff6e6', GOLD = '#ffe6b0', PINK = '#d9a0d8', MOUTH = '#a88ad0';
+  let seed = 11; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const [near, far] = (() => { const S = ['', '']; for (let i = 0; i < 54; i++) { const r = 22 + (i % 27) * 2.6, a = (i < 27 ? 0 : 3.14) + i * 2.4 + rnd(), w = .5 + rnd() * 1.1, x = t => (100 + Math.cos(t) * r).toFixed(1) + ' ' + (106 + Math.sin(t) * r).toFixed(1); S[+(i % 27 > 12)] += l(`M${x(a)}A${r.toFixed(1)} ${r.toFixed(1)} 0 0 1 ${x(a + w)}`, ['#fff6e6', '#b58ad8', '#8a6ab8', '#f0bb5c'][i % 4], i % 3 ? 1.6 : 2.4, `opacity="${(.55 + rnd() * .45).toFixed(2)}"`); } return S; })();
+  const st4 = (x, y, r, f, c = '') => p(`M${x} ${y - r}Q${x + r * .12} ${y - r * .12} ${x + r * .8} ${y}Q${x + r * .12} ${y + r * .12} ${x} ${y + r}Q${x - r * .12} ${y + r * .12} ${x - r * .8} ${y}Q${x - r * .12} ${y - r * .12} ${x} ${y - r}Z`, f, c);
+  const pu = (x = 0, y = .2, a = .25, b = .6, hl = 1) => el(x, y, a, b, DARK) + (hl ? c1(x + .1, y + .18, .075, '#fff') : '');
+  const lidStars = [[-.5, -.35, .17], [.12, -.5, .22], [.6, -.22, .14]].map(([x, y, r]) => st4(x, y, r, GOLD, 'class="vtw"')).join('') + c1(-.15, -.2, .05, '#fff') + c1(.4, -.62, .045, '#fff'), moreStars = st4(.05, .3, .2, GOLD) + st4(-.45, .2, .12, GOLD) + c1(.5, .3, .05, '#fff');
+  // lid: [height, tilt, colour, stars]. A tilt above 0 droops outwards, below 0 frowns. null leaves the eye wide open; 'shut' closes it
+  const eyes = (draw, lid, o = {}) => { const c = 've' + (++ID); return `<clipPath id="${c}"><path d="${EYE}"/></clipPath>` + [-1, 1].map(q => { const L = typeof lid === 'function' ? lid(q) : lid, shut = L === 'shut', [h, t, col = EARC, stars = 1] = shut ? [2, 0] : L || [-3, 0]; return `<g transform="translate(${q * 29.5} 7) scale(${q * 17.5} 17.5)"><g clip-path="url(#${c})"><rect x="-2" y="-2" width="4" height="4" fill="${o.white || WH}"/><g transform="scale(${q} 1)"><g class="vp">${draw(q)}</g></g>${L ? `<g class="${shut ? 'vs' : 'vl'}"><path d="M-2 -3H2V${h + t}L-2 ${h - t}Z" fill="${col}"/>${stars ? lidStars + (shut ? moreStars : '') : ''}${shut ? '' : `<path d="M-2 ${h - t}L2 ${h + t}" stroke="${DARK}" stroke-width=".17"/>`}</g>` : `<path class="vb" d="M-2 -3H2V-1L-2 -1Z" fill="${EARC}"/>`}</g>${shut ? `<path d="M-1.03 .36C-.68 .6 -.42 .9 .04 .91C.54 .92 1 .56 1.03 .02" fill="none" stroke="#cfa9ee" stroke-width=".15" stroke-linecap="round"/>` : ''}</g>`; }).join(''); };
+  const brow = (a, b) => `<g class="vbr">${l(a, '#7a4aa8', 4) + l(b, '#7a4aa8', 4)}</g>`, MO = { flat: 'M-7 36H7', frown: 'M-8 38.500Q0 32 8 38.500', smirk: 'M-7 36.500Q2 39.500 10 32.500', side: 'M-3 37Q4 34.500 10 36.500', tiny: 'M-3.500 36.500H3.500', smile: 'M-9 34.500Q0 41.500 9 34.500' };
+  const B = [.02, .12], heart = 'M0 .95C-1.35 .05 -1.1 -.9 -.5 -.9C-.22 -.9 -.05 -.72 0 -.5C.05 -.72 .22 -.9 .5 -.9C1.1 -.9 1.35 .05 0 .95Z', big = (f, z = 17) => [-1, 1].map(q => `<g transform="translate(${q * 29.5} 7) scale(${z})"><g class="vbeat">${f(q)}</g></g>`).join('');
+  const spin = (() => { let d = 'M0 0'; for (let t = .3; t < 11; t += .3) d += `L${(Math.cos(t) * t * .08).toFixed(2)} ${(Math.sin(t) * t * .078).toFixed(2)}`; return d; })();
+  const F = {
+    idle: () => [eyes(() => pu(), B), 'flat'],
+    happy: () => [[-1, 1].map(q => l(`M${q * 29.5 - 15} 14Q${q * 29.5} -10 ${q * 29.5 + 15} 14`, '#e6d4ff', 5.5)).join('') + [-1, 1].map(q => st4(q * 49, -9, 6, GOLD)).join(''), 'smile'],
+    sad: () => [eyes(() => pu(0, -.4, .25, .48, 0), [-.42, .08]), 'frown'], // rolls his eyes at you
+    think: () => [eyes(() => pu(.5, .12), q => q > 0 ? [-.5, -.02] : [.04, .1]), 'side', brow('M17 -18Q30 -26 45 -18', 'M-45 -10Q-31 -14 -18 -9')],
+    wow: () => [eyes(() => pu(0, .02, .17, .36), null), 'oh', brow('M16 -19Q30 -28 45 -20', 'M-16 -19Q-30 -28 -45 -20')],
+    smug: () => [eyes(() => pu(-.42, .24), [.02, .06]), 'smirk'],
+    grumpy: () => [eyes(() => pu(-.1, .22), [-.02, -.5]), 'frown', brow('M15 -6L43 -20', 'M-15 -6L-43 -20')],
+    sleep: () => [eyes(() => '', 'shut'), 'tiny', '', [[152, 62, 1], [167, 42, .75], [178, 27, .5]].map(([x, y, z]) => l('M-8 -9H8L-8 9H8', '#fff3df', 5, `transform="translate(${x} ${y}) scale(${z})"`)).map((z, i) => `<g class="vz" style="animation-delay:${i * .5}s">${z}</g>`).join('')],
+    star: () => [eyes(() => c1(.1, .55, .75, '#b06ab8') + st4(0, .02, .74, '#ffd257', 'class="vst"') + c1(-.6, .35, .07, '#fff') + c1(.62, .3, .07, '#fff'), null, { white: '#5a3690' }), 'smile'],
+    love: () => [big(q => p(heart, '#e0457e') + el(-.45, -.45, .2, .16, '#fff')), 'smile'],
+    wink: () => [eyes(() => pu(), q => q < 0 ? 'shut' : [-.2, .1]), 'smirk'],
+    cool: () => ['<g class="vgl">' + p('M-56 -6Q0 -12 56 -6L54 2Q51 26 30 26Q10 26 6 4Q0 0 -6 4Q-10 26 -30 26Q-51 26 -54 2Z', '#2c1a4a', `stroke="#f0bb5c" stroke-width="3" stroke-linejoin="round"`) + st4(-32, 9, 7, GOLD) + st4(27, 8, 7, GOLD) + c1(-20, 15, 1.600, '#fff') + c1(39, 15, 1.600, '#fff') + c1(-42, 3, 1.600, '#fff') + c1(17, 4, 1.600, '#fff') + '</g>', 'smirk'],
+    dizzy: () => [eyes(() => `<path class="vspin" d="${spin}" fill="none" stroke="#4a2c78" stroke-width=".16" stroke-linecap="round"/>`, null), 'wave'],
+    pawn: () => [eyes(() => `<g transform="translate(0 .06) scale(.058)">${p('M0 -14A6.500 6.500 0 0 1 4 -2.500H7V1H3.500Q4 7 9 10V13.500H-9V10Q-4 7 -3.500 1H-7V-2.500H-4A6.500 6.500 0 0 1 0 -14Z', '#36205c')}</g>`, null, { white: GOLD }), 'flat'],
+    blep: () => [eyes(() => pu(), B), 'blep'],
+    drowsy: () => [eyes(() => pu(0, .4, .28, .5, 0), [.38, .1]), 'tiny'], awake: () => [eyes(() => pu(), [-.4, .06]), 'flat'] };
+  return (m = 'idle', o = {}) => {
+    const now = (typeof performance === 'undefined' ? 0 : performance.now() / 1000), i = 'vc' + (++ID), [ey, mo, over = '', out = ''] = (F[m] || F.idle)(), whisk = [-1, 1].map(q => l('M21 3Q40 -3 60 -3M21 7Q40 7 57 14', '#cfc4ff', 1.7, `opacity=".9" transform="translate(0 29) scale(${q} 1)"`)).join('');
+    const mouth = mo === 'oh' ? el(0, 38, 4.5, 5.5, '#5a3690', `stroke="${MOUTH}" stroke-width="2"`) : mo === 'wave' ? l('M-10 37Q-6 33 -3 37T4 37T10 36', MOUTH, 2.6) : mo === 'blep' ? p('M-5 36H5V42Q5 47 0 47T-5 42Z', '#e58fc0') + l('M0 37V42', '#b8639a', 1.5) + l(MO.flat, MOUTH, 2.6) : l(MO[mo], MOUTH, 2.6);
+    return `<svg class="cat${o.live ? ` void v-${m}` : ''}" viewBox="0 0 200 204" aria-hidden="true"><defs><clipPath id="${i}"><path d="M8 106A92 92 0 0 0 192 106V-40H8Z"/></clipPath><clipPath id="${i}c"><circle cx="100" cy="106" r="92"/></clipPath></defs><circle cx="100" cy="106" r="92" fill="${SKY}"/><g clip-path="url(#${i}c)"><g class="vsky"><g class="vf" style="animation-delay:${-now % 90}s">${far}</g><g class="vn" style="animation-delay:${-now % 48}s">${near}</g></g><path class="vshoot" style="animation-delay:${-now % 11}s" d="M28 34L92 62" fill="none" stroke="#fff6e6" stroke-width="2.600" stroke-linecap="round" pathLength="100"/></g><g clip-path="url(#${i})"><g transform="translate(100 112) scale(.9)"><g class="vbody">${p(BODY, DARK)}</g>${o.cloth || ''}<g class="vhead"><g class="vel">${p(EAR, DARK)}${p(IN, EARC)}</g><g class="ver">${p(EARR, DARK)}${p(IN, EARC, 'transform="scale(-1 1)"')}</g>${p(H, DARK)}${l('M-36 40Q0 57 36 40', '#2c1a4a', 2.5)}${ey}${over}${p(NOSE, PINK, 'transform="translate(0 29)"')}${mo === 'oh' ? '' : l('M0 30V34', '#8a6ab8', 2.4)}<g class="vmo">${mouth}</g><g class="vw">${whisk}</g>${o.hat || ''}</g></g></g>${out}</svg>`;
+  };
+})();
+// ---- The seventh rank: the void cat. Nobody sees him before 2300.
+const isVoid = k => k === 6, met6 = () => reached(6), VOIDHUE = ['Void', '#36176b', 0];
+CATS.push(() => voidCat('idle', { live: 1 }));
+function voidCoach(m) { // the same hats, bow and colours as the others. He only wears a collar once you pick a colour
+  const h = hatNow(), bow = Z.tie && owns('t', 'bow'), L = [], K = { L, cy: 0, p: (d, f, x = '') => L.push(`<path d="${d}" fill="${f}" ${x}/>`), el: (x, y, a, b, f, z = '') => L.push(`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" ${z}/>`), both: f => [-1, 1].forEach(f) };
+  if (h) { L.push('<g transform="translate(0 -44) scale(1.080)">'); HATS[h](K); L.push('</g>'); } const hat = L.join(''); L.length = 0;
+  if (Z.dye !== 'red' && !bow) { K.p('M-35 43Q0 68 35 43L38 56Q0 82 -38 56Z', dye(1)); K.el(0, 70, 6, 6, '#f8d684'); }
+  if (bow) { K.p('M0 0C-8 -11 -18 -14 -24 -12C-28 -4 -28 4 -24 12C-18 14 -8 11 0 0C8 -11 18 -14 24 -12C28 -4 28 4 24 12C18 14 8 11 0 0Z', '#f0bb5c', 'transform="translate(0 60) scale(.85)"'); K.el(0, 60, 5, 6, '#b06a20'); }
+  return voidCat(m, { live: 1, hat, cloth: L.join('') });
+}
+const dark6 = '<svg class="cat" viewBox="0 0 200 204" aria-hidden="true"><circle cx="100" cy="106" r="92" fill="#1d1038"/><g transform="translate(100 112) scale(.9)" fill="#0a0514"><path d="M-46 120C-46 62 -36 36 0 36S46 62 46 104Z"/><path d="M-60 10C-62 -14 -64 -54 -61 -75C-60 -85 -52 -86 -46 -79C-32 -63 -21 -52 -2 -49L2 -49C21 -52 32 -63 46 -79C52 -86 60 -85 61 -75C64 -54 62 -14 60 10C60 32 32 49 0 49S-60 32 -60 10Z"/></g><text x="100" y="138" text-anchor="middle" font-family="Title" font-size="62" fill="#b58ad8">?</text></svg>';
 // ---- The name: soft raised letters, with the app's own cats looking over them
 const LET = [[6,"M0 96V34H8C27 34 27 67 8 67H0"],[45,"M0 92L22 34L44 92"],[106,"M0 34L7.8 92L15.5 48.5L23.3 92L31 34"],[154,"M21 45C17 28 1 30 1 47C1 63 21.5 62 21.5 79C21.5 97 3 98 0 81"],[193,"M21 45C17 28 1 30 1 47C1 63 21.5 62 21.5 79C21.5 97 3 98 0 81"],[232,"M0 92L11.5 34L23 92M4.6 72.3H18.4"],[272,"M0 96V34L24 92V30"],[313,"M-1 34H25M12 34V96"]], LEN = [[6,"M20 34H0V92H20M0 62H16"],[41,"M0 96V34L24 92V30"]], LGW = 343, LGH = 90, ENW = 71, ENH = 82;
 const lgs = (a, n, st) => { const p = a.map(([x, d]) => `<path transform="translate(${x} -22)" d="${d}"/>`).join(''); return `<g fill="none" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"><g stroke="var(--ls,#a8691f)">${Array.from({ length: n }, (_, i) => `<g transform="translate(0 ${(n - i) * st})">${p}</g>`).join('')}</g><g stroke="var(--lf,#fbeed6)">${p}</g></g>`; };
@@ -750,9 +835,9 @@ $('worldD').onclick = e => { const D = $('worldD'); if (e.target.closest('[data-
 // ---- The pond: ranks and trophies bring swimmers, and now and then a rare koi visits
 const best = () => Z.n ? Z.peak : 0, tier = (k, t = 1) => (Z.got[k] || 0) >= t;
 const POND = [ // id, name, how to earn it, earned yet?
-  ['lily', 'Lily pad pawn', 'Solve your first puzzle', () => Z.ok > 0], ['knight', 'Swimming knight', 'Solve 10 puzzles', () => Z.ok >= 10], ['raft', 'Rafting rook', 'Bronze in Rush hour', () => tier('rush')], ['boat', 'Paper boat bishop', 'Reach Holding', () => best() >= 1150],
+  ['lily', 'Lily pad pawn', 'Solve your first puzzle', () => Z.ok > 0], ['knight', 'Swimming knight', 'Solve 10 puzzles', () => Z.ok >= 10], ['raft', 'Rafting rook', 'Bronze in Rush hour', () => tier('rush')], ['boat', 'Paper boat bishop', 'Reach Tacticat', () => best() >= 1150],
   ['diver', 'Snorkelling bishop', 'Bronze in Second chance', () => tier('rev')], ['log', 'Log crew', 'Bronze in Winning streak', () => tier('streak')], ['light', 'Lighthouse rook', 'Bronze in Survivor', () => tier('surv')], ['frog', 'Frog rider', 'Bronze in Executioner', () => tier('mate')],
-  ['turtle', 'Turtle rider', 'Silver in Regular', () => tier('solve', 2)], ['queen', 'Sunbathing queen', 'Reach Pressing', () => best() >= 1400], ['row', 'Rowing king', 'Reach Squeezer', () => best() >= 1700], ['swan', 'Swan king', 'Reach Immovable', () => best() >= 2000]];
+  ['turtle', 'Turtle rider', 'Silver in Regular', () => tier('solve', 2)], ['queen', 'Sunbathing queen', 'Reach Candidate Meowster', () => best() >= 1400], ['row', 'Rowing king', 'Reach Feline Meowster', () => best() >= 1700], ['swan', 'Swan king', 'Reach International Meowster', () => best() >= 2000]];
 const RARE = [['gold', 'Golden koi', .08], ['moon', 'Moon koi', .03], ['ink', 'Ink koi', .03]], face = i => `<i class="face" style="background-position:${i % 5 * 25}% ${Math.floor(i / 5) * 50}%"></i>`;
 let guest = '', rolled = -1;
 function meet() { // who has just earned a place, and is anyone rare passing by?
@@ -763,7 +848,7 @@ function meet() { // who has just earned a place, and is anyone rare passing by?
   if (!says.length) return; keep(); opening.then(() => says.forEach((s, i) => setTimeout(() => { if (view === 'home') { toast(s); sound.cup(); } }, 700 + i * 4100)));
 }
 function ladder() { // every rank, highest first
-  const k = rankOf(Z.r); $('ladL').innerHTML = RANKS.map(([n, r], i) => `<li class="${i === k ? 'on' : i > k ? 'off' : ''}">${CATS[i]()}<span><b>${n}</b><small>${BREED[i]}</small></span><span class="pt"><b>${r ? r : 'Start'}</b><small>${i === k ? 'You are here' : i < k ? 'Passed' : `${r - Z.r} to go`}</small></span></li>`).reverse().join(''); $('ladder').showModal();
+  const k = rankOf(Z.r); $('ladL').innerHTML = RANKS.map(([n, r], i) => `<li class="${i === k ? 'on' : i > k ? 'off' : ''}">${i > 5 && !met6() ? dark6 : CATS[i]()}<span><b>${i > 5 && !met6() ? '???' : n}</b><small>${i > 5 && !met6() ? 'Nobody knows' : BREED[i]}</small></span><span class="pt"><b>${r ? r : 'Start'}</b><small>${i === k ? 'You are here' : i < k ? 'Passed' : `${r - Z.r} to go`}</small></span></li>`).reverse().join(''); $('ladder').showModal();
 }
 $('rank').onclick = e => { if (e.target.closest('#rankB')) ladder(); };
 $('ladder').onclick = e => { if (e.target === $('ladder') || e.target.closest('[data-shut]')) $('ladder').close(); };
@@ -776,10 +861,10 @@ $('swim').onclick = e => { const b = e.target.closest('[data-swim]'); if (!b) re
 function fitRiver() { // the river takes whatever room is really left above the bottom bar
   const p = $('path'); if (innerWidth >= 800 || p.classList.contains('wide') || scrollY > 4 || !$('wear').hidden) return; const spare = $('nav').getBoundingClientRect().top - 10 - $('modes').getBoundingClientRect().bottom; if ($('nav').hidden || !$('modes').offsetHeight) return; p.style.height = `${Math.round(Math.min(444, Math.max(innerHeight < 720 ? 128 : 176, p.offsetHeight + spare)))}px`;
 }
-const meNow = () => Z.me || rankOf(Z.r) + 1; // 0 means your piece follows your rank
+const meNow = () => Z.me || Math.min(6, rankOf(Z.r) + 1), voidMe = () => !Z.me && rankOf(Z.r) > 5; // 0 means your piece follows your rank
 function wear() { // the picker under the river
   $('wear').querySelectorAll('[data-me]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.me === Z.me)); $('wear').querySelectorAll('[data-hue]').forEach(b => b.setAttribute('aria-pressed', b.dataset.hue === Z.hue)); $('wear').style.setProperty('--me', HUES[Z.hue][1]); $('wear').style.setProperty('--tile', ['ivory', 'gold', 'silver', 'rose'].includes(Z.hue) ? '#5f3a25' : '#ecd2a6');
-  $('meNote').textContent = Z.me ? `Always a ${NAMES[Z.me]}, whatever your rank.` : `Follows your rank. ${RANKS[rankOf(Z.r)][0]} is a ${NAMES[meNow()]}.`; 
+  $('meNote').textContent = Z.me ? `Always a ${NAMES[Z.me]}, whatever your rank.` : `Follows your rank. ${RANKS[rankOf(Z.r)][0]} is a ${voidMe() ? 'king from the void' : NAMES[meNow()]}.`; 
 }
 function wearing(on) { $('wear').hidden = !on; $('wearB').setAttribute('aria-expanded', on); mine9(); if (on) { wear(); const low = $('wear').getBoundingClientRect().bottom - $('nav').getBoundingClientRect().top + 14; if (low > 0) scrollBy({ top: low, behavior: still() ? 'instant' : 'smooth' }); } }
 function mine9() { const n = NAMES[meNow()]; $('wearB').innerHTML = `<b>${$('wear').hidden ? 'Your piece' : 'Done'}</b><span>${n[0].toUpperCase() + n.slice(1)}</span>`; }
@@ -797,7 +882,7 @@ function path(rank) {
   // boats and lilies float in the bends
   for (let t = Math.floor(n / 4) - 3; t <= n / 4 + 5; t++) { const right = t % 2 === 0, s = t * 4 - 1.1, l = right ? 5.35 : -1.5; out.push([s + 1.2, SCENE[((t % 3) + 3) % 3 ? 1 : 0]((s + l) / 2, (s - l) / 2)]); }
   out.sort((a, b) => b[0] - a[0]);
-  $('count').innerHTML = chip9(); mine9(); deep(n, meNow() - 1, day, HUES[Z.hue], { ...whereNow(), who: Z.pond.filter(k => POND.some(p => p[0] === k)), koi: ['orange', 'spot', ...(guest ? [guest] : [])] });
+  $('count').innerHTML = chip9(); mine9(); deep(n, voidMe() ? 6 : meNow() - 1, day, voidMe() ? VOIDHUE : HUES[Z.hue], { ...whereNow(), who: Z.pond.filter(k => POND.some(p => p[0] === k)), koi: ['orange', 'spot', ...(guest ? [guest] : [])] });
   if (P3) { walked = n; return; }
   $('flat').innerHTML = `<svg viewBox="${-w / 2 + 68} ${-cy - h * .66} ${w} ${h}" aria-hidden="true"><defs><pattern id="fl" width="160" height="60" patternUnits="userSpaceOnUse"><path d="M0 0H160V60H0Z" fill="${C[0]}"/><path d="M10 16q18 -7 36 0t36 0M90 46q16 -6 32 0t32 0" fill="none" stroke="${C[1]}" stroke-width="5" stroke-linecap="round"/></pattern></defs><path d="M${-w} ${-cy - h * 2}h${w * 2.5}v${h * 4}h${-w * 2.5}Z" fill="url(#fl)"/>${out.map(o => o[1]).join('')}</svg>${Z.hue === 'ivory' || Z.hue === 'ebony' ? art(meNow() + (Z.hue === 'ebony' ? 8 : 0)) : `<i class="pc"><b style="color:${HUES[Z.hue][1]}">${pic(meNow())}</b></i>`}`;
   const el = $('path').querySelector('.pc'), H = $('path').clientHeight, sc = H / h, x = ((cu - cv) * X - 68) * sc, y = (h * .66 - Y - 13) * sc, z = 58 * Math.max(1, sc); el.style.cssText = `width:${z}px;left:calc(50% + ${x - z / 2}px);top:${y - z * .88}px`;
@@ -884,7 +969,7 @@ $('shelf').addEventListener('click', e => { const a = e.target.closest('[data-cu
 // ---- Dressing the coach, in Set-up
 function closet() {
   const b = (k, id, on, ok, pic, name, how) => `<button data-wear="${k}:${id}" aria-pressed="${on}"${ok ? '' : ' disabled'}>${pic}<b>${name}</b>${ok ? '' : `<small>${how}</small>`}</button>`, from = g => { const t = THINGS.find(t => t[4] === g); return t ? `Win ${t[1]}` : g === 'h:cap' ? 'Bronze in Pond keeper' : 'Gold in Winning streak'; }, me = coachNow();
-  $('whoRow').innerHTML = BREED.map((name, k) => b('c', k, me === k, reached(k), plain(k).replace('class="cat"', `class="cat${reached(k) ? '' : ' hid'}"`), name, `Reach ${RANKS[k][1]}`)).join('');
+  $('whoRow').innerHTML = BREED.map((name, k) => b('c', k, me === k, reached(k), k > 5 && !reached(k) ? dark6 : plain(k).replace('class="cat"', `class="cat${reached(k) ? '' : ' hid'}"`), k > 5 && !reached(k) ? '???' : name, `Reach ${RANKS[k][1]}`)).join('');
   $('hatRow').innerHTML = b('h', '', !hatNow(), true, trying({ hat: '' }), 'No hat', '') + Object.entries(HATNAME).map(([id, name]) => b('h', id, hatNow() === id, owns('h', id), owns('h', id) ? trying({ hat: id }) : '<i class="lk">?</i>', name, from(`h:${id}`))).join('') + b('t', 'bow', Z.tie && owns('t', 'bow'), owns('t', 'bow'), owns('t', 'bow') ? trying({ tie: 1 }) : '<i class="lk">?</i>', 'Gold bow tie', 'Bronze in The climb');
   $('dyeRow').innerHTML = Object.entries(DYES).map(([id, [name, c]]) => b('d', id, Z.dye === id, owns('d', id), `<i class="sw" style="background:${c}"></i>`, name, from(`d:${id}`))).join('');
   $('faceN').textContent = `${FACES.filter(f => hasFace(f[0])).length} of ${FACES.length} found`; $('faceRow').innerHTML = FACES.map(([id, name]) => hasFace(id) ? `<span>${COACH(id)}<b>${name}</b></span>` : '<span><i class="lk">?</i></span>').join('');
@@ -914,11 +999,12 @@ function secret(q, face) { // decided once per puzzle, so the face does not flic
 document.addEventListener('pointerdown', e => { if (view !== 'puzzle') return; if (napping && !e.target.closest('.coach')) { napping = false; reface(); } if (Q && !Q.run && Q.mode !== 'ana' && Q.state === 'go') { clearTimeout(napT); const q = Q; napT = setTimeout(() => { if (Q === q && q.state === 'go' && view === 'puzzle' && !document.hidden) { napping = true; found('sleep'); reface(); } }, 60000); } });
 const VOICE = {
   king: { start: ['I saw the answer already. Your turn.', 'Every piece is a promise. Which one is a lie?', 'They think they are safe. Adorable.', 'Look at every check. I certainly did.', 'One of their pieces is badly overworked. Find it.', 'Do not rush. Winning is a slow pleasure.', 'What would they hate the most? Play that.', 'Capture, check, threat. In whatever order hurts.'], back: ['A small setback. Part of the plan, naturally.', 'Even I lost once. We do not speak of it.', 'Forget it. This one is ours.'], mid: ['Just as I planned. Continue.', 'They had no choice. Now, finish it.', 'Delightful. And next?'], won: ['Just as I planned.', 'Predictable. For us.', 'Magnificent.', 'All according to plan.', 'I expected nothing less.'], mate: ['Checkmate, of course.', 'The king is out of ideas.', 'And the curtain falls.'], end: ['Eventually, yes.', 'The long way round. Still a win.'], run: ['Faster. They are sweating.', 'Next victim!', 'Elegant.', 'Do not slow down now.'] },
+  void: { start: ['I have seen this one. I have seen all of them.', 'Oh. A puzzle. How thrilling.', 'Checks first. I will wait. I have forever.', 'One of their pieces has no friends. Relatable.', 'Take your time. Time is not real out here.', 'The answer is quiet. So am I.', 'Their king thinks it is safe. Cute.', 'Look again. Slower.'], back: ['I saw that coming nine moves ago.', 'It happens. It has always happened.', 'Forgotten already. The void is good at that.'], mid: ['Mm. Go on.', 'Yes, yes. And then?', 'Correct. Do not get excited.'], won: ['Fine. That was the move.', 'I am almost impressed.', 'Even I looked up.', 'Acceptable.', 'The stars noticed.'], mate: ['Checkmate. Into the void with him.', 'The king has left gravity.', 'And then there was nothing.'], end: ['Eventually. Like everything.', 'You got there. The universe is patient.'], run: ['Faster than light. Nearly.', 'Next.', 'Mm-hm.', 'Do not blink. I never do. Well. Rarely.'] },
   capt: { start: ['Eyes on the horizon, sailor. What do you see?', 'Check the wind first: checks, captures, threats.', 'Somebody left a crate unguarded. Find it.', 'Their king is a long way from harbour.', 'Steady. A good move comes to those who look.', 'Which of their crew is doing two jobs?', 'Mind what that last move left open.', 'Count your sailors before you board.'], back: ['Just a wave. Back on deck.', 'Every sailor falls in once. Up you come.', 'New waters, fresh start.'], mid: ['Aye, that is it. Hold the course.', 'Good wind. Bring her in.', 'Steady as she goes. What next?'], won: ['Aye, well done!', 'Smooth sailing!', 'Land ahoy!', 'That is my sailor!', 'Right on course!'], mate: ['Checkmate, sailor!', 'Their king is sunk!', 'Anchors down, that is mate!'], end: ['We made it to shore!', 'Rough seas, but we got there.'], run: ['Full speed!', 'Next wave!', 'Row, row!', 'Keep her moving!'] } };
 // The head bop. Every swing gets its own size and length, with a small rest now and then, so it never looks like a loop.
 const BOP = '.coach .cat,.botC .cat,#warmD .cat,#dayD .cat,.duo .cat,.champ .cat,#call .cat,#rankB>.cat:first-child,.gift .cat', about = (v, by) => v * (1 + (Math.random() + Math.random() - 1) * by);
 function bop(svg) {
-  const box = svg.parentNode, heads = [...svg.querySelectorAll('.hd')], pose = (a, y) => `translate(${(a * .14).toFixed(2)}px,${y.toFixed(2)}px) rotate(${a.toFixed(2)}deg)`, nap = svg.classList.contains('nap'); let a = box._ang || 0, side = box._side || (Math.random() < .5 ? 1 : -1), lean = 0; svg._bop = true;
+  const box = svg.parentNode, heads = [...svg.querySelectorAll('.hd')], pose = (a, y) => `translate(${(a * .14).toFixed(2)}px,${y.toFixed(2)}px) rotate(${a.toFixed(2)}deg)`, nap = svg.classList.contains('nap'); let a = box._ang || 0, side = box._side || (Math.random() < .5 ? 1 : -1), lean = 0; svg._bop = true; if (!heads.length) return; // the void cat moves in his own way
   const set = v => heads.forEach(h => { h.style.transform = v; }); set(pose(a, 0));
   const swing = () => {
     if (!svg.isConnected) return; if (still() || !svg.getClientRects().length) { svg._bop = false; if (still()) set(''); return; }
@@ -1069,7 +1155,7 @@ function solved() {
 }
 function cheer(mate) { // brass dust, and the beaten king falls over
   if (still()) return; const q = Q, u = q.moves.at(-1), b = $('board'), c = cellOf(E.un(u.slice(2))), w = b.clientWidth / 8;
-  if (mate) cellOf(E.king[q.me ^ 1]).querySelector('.pc')?.animate([{ transform: 'none' }, { transform: 'rotate(84deg)' }], { duration: 700, delay: 200, easing: 'ease-in-out', fill: 'forwards' });
+  if (mate) cellOf(E.king[q.me ^ 1]).querySelector('.pc')?.animate(...(Z.pcs === 'orbit' ? [[{ transform: 'none' }, { transform: 'translate(0,-6%) rotate(24deg)', offset: .1 }, { transform: 'translate(5%,-13%) rotate(52deg)', offset: .4 }, { transform: 'translate(-5%,-3%) rotate(78deg)', offset: .7 }, { transform: 'translate(0,-6%) rotate(24deg)' }], { duration: 8000, delay: 500, easing: 'ease-in-out', iterations: 40 }] : [[{ transform: 'none' }, { transform: 'rotate(84deg)' }], { duration: 700, delay: 200, easing: 'ease-in-out', fill: 'forwards' }]));
   if (!q.auto) for (let i = 0; i < 8; i++) { const d = document.createElement('i'), a = i / 8 * 6.28, r = w * (.55 + Math.random() * .35); d.className = 'dust'; d.style.left = c.offsetLeft + w / 2 + 'px'; d.style.top = c.offsetTop + w / 2 + 'px'; b.append(d); d.animate([{ transform: 'translate(-50%,-50%) scale(1)' }, { transform: `translate(${Math.cos(a) * r}px,${Math.sin(a) * r + 14}px) scale(0)` }], { duration: 650 + Math.random() * 300, easing: 'cubic-bezier(.1,.7,.4,1)' }).onfinish = () => d.remove(); }
 }
 function finish(missed) {
@@ -1078,6 +1164,27 @@ function finish(missed) {
 }
 function tick() { const t = Q?.run; if (!t || t.over || Q.mode !== 'rush') return; const s = Math.max(0, Math.ceil((t.end - Date.now()) / 1000)); $('info').textContent = `${s / 60 | 0}:${String(s % 60).padStart(2, '0')}`; const b = document.querySelector('#time i'); if (b) b.style.width = s / 1.8 + '%'; }
 
+// ---- Orbit, alive: stardust behind a moving piece, a small black hole under a captured one
+const ORBCOL = ['#fff', '#e3b6ff', '#c14bff', '#ff3fd0', '#ffb14a'];
+function dust9(B, a, z, ms) { // B: the board, a and z: the two squares
+  const w = a.offsetWidth, x0 = a.offsetLeft + w / 2, y0 = a.offsetTop + w * .62, dx = z.offsetLeft - a.offsetLeft, dy = z.offsetTop - a.offsetTop, n = Math.min(16, 6 + Math.round(Math.hypot(dx, dy) / w * 2.500));
+  for (let i = 0; i < n; i++) { const t = i / n, s = w * (.05 + Math.random() * .06), d = document.createElement('i'); d.className = 'dust9'; d.style.cssText = `width:${s}px;height:${s}px;left:${x0 + dx * t + (Math.random() - .5) * w * .4 - s / 2}px;top:${y0 + dy * t + (Math.random() - .5) * w * .34 - s / 2}px;background:${ORBCOL[i % 5]};box-shadow:0 0 ${s}px ${ORBCOL[(i + 2) % 5]};opacity:0`; B.append(d); d.animate([{ opacity: 0, transform: 'scale(.3)' }, { opacity: 1, transform: 'scale(1)', offset: .2 }, { opacity: 0, transform: `translate(${(Math.random() - .5) * w * .3}px,${w * (.05 + Math.random() * .25)}px) scale(.2)` }], { duration: 650 + Math.random() * 450, delay: t * ms * .9, easing: 'ease-out' }).onfinish = () => d.remove(); }
+}
+function hole9(cell, cls, quick) { // cls: the class of the piece that was taken
+  const h = document.createElement('i'), g = document.createElement('i'); h.className = 'hole9'; g.className = cls; g.style.cssText = 'position:absolute;inset:2.5%;width:95%;z-index:0;pointer-events:none'; h.style.zIndex = 0; cell.append(h, g);
+  h.animate([{ transform: 'scale(0) rotate(0)', opacity: 0 }, { transform: 'scale(1) rotate(120deg)', opacity: 1, offset: .3 }, { transform: 'scale(1.05) rotate(260deg)', opacity: 1, offset: .7 }, { transform: 'scale(0) rotate(400deg)', opacity: 0 }], { duration: quick ? 420 : 820, easing: 'ease-in-out' }).onfinish = () => h.remove();
+  g.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateY(-6%) rotate(-14deg)', opacity: 1, offset: .25 }, { transform: 'translateY(16%) rotate(260deg) scale(0)', opacity: .7 }], { duration: quick ? 260 : 560, easing: 'cubic-bezier(.5,0,.9,.6)' }).onfinish = () => g.remove();
+}
+const shake9 = pc => pc.animate([0, -5, 5, -4, 4, -2, 0].map(x => ({ transform: `translateX(${x}%) rotate(${x * .8}deg)` })), { duration: 560 });
+// The set is still one small file. Each piece is cut in two, so the moon can pass between them: the back of the ring, and the piece with the front of the ring.
+const orbCss = o => { const u = x => `url("data:image/svg+xml,${encodeURIComponent(x)}")`; return Object.entries(o).map(([p, d]) => { const i = d.indexOf('</defs>') + 7, head = d.slice(0, i), G = d.slice(i, -6).match(/<g .*?<\/g>|<path .*?\/>/g); return `.pc.orbit-${p}{--y:${d.match(/rotate\(-14 50 ([\d.]+)\)/)[1]}%;background-image:${u(head + G[0] + G[1] + '</svg>')}}.pc.orbit-${p}::before{background-image:${u(head + G.slice(2).join('') + '</svg>')}}`; }).join(''); };
+let drawn9 = { q: null, n: 0 };
+// after the board is drawn: what was taken, and did somebody just give check? was: the picture on the square before the move
+function orbMove(was, lt, slid) {
+  const q = Q, n = q.moves.length, step1 = drawn9.q === q && n === drawn9.n + 1; drawn9 = { q, n }; if (!step1 || Z.pcs !== 'orbit' || still() || lt < 0) return; const c = cellOf(lt), pc = c.querySelector('.pc'), a = /orbit-(\w)\w/.exec(was || ''), b = /orbit-(\w)/.exec(pc?.className || ''), quick = !!q.run || q.mode === 'game';
+  if (a && b && a[1] !== b[1]) hole9(c, 'pc ' + a[0], quick); if (slid) dust9($('board'), slid, c, quick ? 190 : 300);
+  if (E.inCheck()) { const k = cellOf(E.king[E.side]).querySelector('.pc'); if (k) setTimeout(() => k.isConnected && shake9(k), quick ? 150 : 420); }
+}
 // ---- The board
 let sel = -1, hint = 0, drag = null; const cells = [];
 for (let i = 0; i < 64; i++) { const b = document.createElement('button'); b.type = 'button'; $('board').append(b); cells.push(b); }
@@ -1086,15 +1193,16 @@ const mine = s => Q.mode === 'ana' ? E.board[s] && E.board[s] >> 3 === E.side : 
 function draw() {
   dayTick(Q);
   const u = Q.moves.at(-1), lf = u ? E.un(u) : -1, lt = u ? E.un(u.slice(2)) : -1, can = sel < 0 ? [] : E.legal().filter(m => E.from(m) === sel), chk = E.inCheck() ? E.king[E.side] : -1, pt = sel >= 0 && canPre() ? preTo(sel) : null, pre = Q.mode === 'game' && D?.pre || [];
+  let was9 = '', slid9 = null; const calm9 = Z.pcs !== 'orbit' || !!Q.run || Q.mode === 'game', took9 = () => { const a = /orbit-(\w)/.exec(was9), b = lt >= 0 && E.board[lt] && (E.board[lt] > 8 ? 'b' : 'w'); return !!a && !!b && a[1] !== b; };
   cells.forEach((b, i) => {
     const s = at(i), p = E.board[s], hit = can.some(m => E.to(m) === s) || !!pt?.has(s);
     b.className = [(s >> 4) + (s & 7) & 1 && 'd', (s === lf || s === lt) && 'last', s === chk && 'check', s === sel && 'sel', hit && 'can', hit && p && 'hit', pre.includes(s) && 'pre', hint && E.from(hint) === s && 'hint'].filter(Boolean).join(' ');
     const inner = (i % 8 ? '' : `<small class="r">${8 - (s >> 4)}</small>`) + (i < 56 ? '' : `<small class="f">${'abcdefgh'[s & 7]}</small>`) + (p ? art(p) : '');
-    if (b._k !== inner) { b.innerHTML = inner; b._k = inner; } // redraw only what changed
+    if (s === lt) was9 = b._k || ''; if (b._k !== inner) { b.innerHTML = inner; b._k = inner; } // redraw only what changed
     b.ariaLabel = E.sq(s) + (p ? `, ${p > 8 ? 'black' : 'white'} ${NAMES[p & 7]}` : '') + (hit ? ', can move here' : '');
   });
-  if (sliding && !still()) { const a = cellOf(E.un(sliding)), z = cellOf(E.un(sliding.slice(2))), g = z.querySelector('.pc'); z.style.zIndex = 3; if (g) g.animate([{ transform: `translate(${a.offsetLeft - z.offsetLeft}px,${a.offsetTop - z.offsetTop}px)` }, { transform: 'none' }], { duration: 190, easing: 'cubic-bezier(.3,.1,.3,1)' }).onfinish = () => { z.style.zIndex = ''; }; }
-  sliding = ''; $('arrows')?.remove(); Q.mate = null; if (Q.state === 'done' && !Q.run && E.result()?.win === Q.me) { Q.mate = mateWhy(); arrows(Q.mate); } card();
+  if (sliding && !still()) { const a = cellOf(E.un(sliding)), z = cellOf(E.un(sliding.slice(2))), g = z.querySelector('.pc'); slid9 = a; z.style.zIndex = 3; if (g) g.animate([{ transform: `translate(${a.offsetLeft - z.offsetLeft}px,${a.offsetTop - z.offsetTop}px)` }, { transform: 'none' }], { duration: calm9 ? 190 : took9() ? 520 : 260, easing: !calm9 && took9() ? 'cubic-bezier(.7,0,.3,1)' : 'cubic-bezier(.3,.1,.3,1)' }).onfinish = () => { z.style.zIndex = ''; }; }
+  orbMove(was9, lt, slid9); sliding = ''; $('arrows')?.remove(); Q.mate = null; if (Q.state === 'done' && !Q.run && E.result()?.win === Q.me) { Q.mate = mateWhy(); arrows(Q.mate); } card();
 }
 function tryMove(a, b, dropped) {
   if (!mine(a)) return false; if (canPre()) return setPre(a, b); const ms = E.legal().filter(m => E.from(m) === a && E.to(m) === b); if (!ms.length) return false; if (ms.length === 1) { guess(ms[0], dropped); return true; }
@@ -1157,7 +1265,7 @@ const LINES = {
   mid: ['That is it. What comes next?', 'Good. Now finish the job.', 'Exactly. Keep going.', 'Yes. They had to answer. Your turn.'],
   won: ['Nice one!', 'Exactly right!', 'Sharp!', 'Lovely!', 'You saw it!', 'Clean!', 'Purr-fect!'], mate: ['Checkmate!', 'Checkmate. Beautiful!', 'And that is mate!'], end: ['You got there!', 'Found it in the end!', 'There it is!'],
   run: ['Quick eyes!', 'Next!', 'Yes!', 'Keep rolling!', 'Smooth!', 'On fire!'] };
-const said = {}, line = k => { const L = VOICE[hatNow() === 'cap' ? 'capt' : coachNow() === 5 ? 'king' : '']?.[k] || LINES[k]; let i; do i = Math.floor(Math.random() * L.length); while (i === said[k] && L.length > 1); said[k] = i; return L[i]; };
+const said = {}, line = k => { const L = VOICE[hatNow() === 'cap' ? 'capt' : coachNow() === 6 ? 'void' : coachNow() === 5 ? 'king' : '']?.[k] || LINES[k]; let i; do i = Math.floor(Math.random() * L.length); while (i === said[k] && L.length > 1); said[k] = i; return L[i]; };
 let mood = '', nextT = 0;
 function card() {
   const q = Q, p = q.p, c = $('card'), col = q.me ? 'Black' : 'White', foe = q.me ? 'White' : 'Black', tip = THEMES[[...p.t].find(k => q.th.includes(k)) || p.t[0]], once = (k, f) => (q.talk ||= {})[k] ??= f(); let face = 'idle', title = '', body = '', meta = `Puzzle ${p.r}`, btn = '';
