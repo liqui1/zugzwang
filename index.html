@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="En Pawssant">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/180.png">
-<meta name="zv" content="159">
+<meta name="zv" content="160">
 <style id="updS">#upd{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top,0px));transform:translateX(-50%);width:min(calc(100% - 20px),400px);background:#e8b04a;color:#23140a;border-radius:18px;padding:8px 8px 8px 16px;display:flex;gap:10px;align-items:center;justify-content:space-between;z-index:9;line-height:1.2;box-shadow:0 10px 30px #0008}#upd[hidden]{display:none}#upd button{flex:none;min-height:44px;padding:0 18px;border-radius:13px;font-weight:700;background:#23140a;color:#fff3df}body:has(#puzzle:not([hidden])) #upd{display:none}</style>
 <link rel="icon" href="icons/192.png">
 <style>
@@ -202,6 +202,7 @@ html body :is(#openD,#ladder,#worldsD){padding-top:0}html body :is(#openD,#ladde
 .pc.adrift{animation:adrift 7s ease-in-out infinite;transform-origin:50% 60%}@keyframes adrift{0%,100%{transform:translate(0,-6%) rotate(24deg)}30%{transform:translate(5%,-13%) rotate(52deg)}65%{transform:translate(-5%,-3%) rotate(78deg)}}
 .hole9{position:absolute;left:-14%;top:12%;width:128%;height:88%;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,#05020a 0 44%,#2a1147 58%,#8a2be2 72%,#ff3fd0 80%,#ffb14a 86%,#ffb14a00 100%)}.dust9{position:absolute;pointer-events:none;border-radius:50%;z-index:4}
 .calm .pc[class*=orbit-],.calm .pc[class*=orbit-]::after{animation:none!important}@media (prefers-reduced-motion:reduce){.pc[class*=orbit-],.pc[class*=orbit-]::after{animation:none!important}}
+#board[data-deck=nebula] .d.can::after{background:#fff3e0cc}#board[data-deck=nebula] .d.can.hit::after{background:none;border-color:#fff3e0cc}
 /* course cats */
 .one9{position:relative}.open9 .gap9{width:86px;height:86px}.course9{position:absolute;z-index:1;left:9px;top:50%;width:86px;height:86px;min-height:0;margin-top:-43px;perspective:500px;border-radius:14px}.flips9,.cat9,.course9 .mini9{position:absolute;inset:0}.flips9{transform-style:preserve-3d;transition:transform .42s cubic-bezier(.3,1.35,.5,1)}.course9[aria-pressed=true] .flips9{transform:rotateY(180deg)}.cat9,.course9 .mini9{-webkit-backface-visibility:hidden;backface-visibility:hidden}.course9 .mini9{transform:rotateY(180deg)}.cat9 img{display:block;width:100%;height:100%;object-fit:contain}.hint9m{position:absolute;right:0;bottom:0;width:23px;height:23px;border-radius:8px;box-shadow:0 0 0 3px var(--pan)}
 .tip9{margin:14px 0 -8px;text-align:center}.head9{display:grid;grid-template-columns:86px minmax(0,1fr);gap:14px;align-items:center;margin-top:18px}.head9 img{display:block;width:86px;height:auto}.head9 p{margin:0;color:var(--soft);font-size:16px;line-height:1.3}.head9 b{display:block;color:var(--ink);font:400 21px/1.15 Title,"Century Gothic",Futura,sans-serif;margin-bottom:2px}
@@ -828,10 +829,10 @@ function mapRow() { const r = farW(); $('mapB').innerHTML = `<i style="${shot9(w
 function newWorld() { // shown once for each world, as soon as nothing else is on the screen
   const k = farW(), first = !Z.x.wm; if (Z.x.wm > k) return; if (first && !Z.ok) { Z.x.wm = 1; return keep(); }
   opening.then(() => { let calm = 0; clearInterval(newWorld.id); newWorld.id = setInterval(() => { if (Z.x.wm > farW()) return clearInterval(newWorld.id); if (view !== 'home' || document.hidden || news.length || document.querySelector('dialog[open],#gate[open]')) { calm = 0; return; } if (++calm < 5) return; clearInterval(newWorld.id); const k = farW(), [, name, like, look] = WORLDS[k], D = $('worldD'); Z.x.wm = k + 1; keep(); sound.cup();
-    D.innerHTML = `<i class="big9" style="${shot9(k)}"></i><div class="in9"><small>${first ? 'The river has changed' : 'New world'}</small><h2 id="worldH">${name}</h2><p>${like} Look out for ${look}.</p>${first ? `<p class="note">Your ${Z.ok} solved puzzles took you to world ${k + 1} of ${WORLDS.length}. Tap the river to see more of it.</p>` : k === 1 ? '<p class="note">Tap the river to see more of it.</p>' : ''}${WORLDS[k][0] === 'void' ? `<p class="note orb9">${pic9('p:orbit')}<span>The Orbit pieces are yours now.</span></p>` : ''}<button class="go" data-ok9>${first ? 'Take a look' : 'Let\'s go'}</button>${WORLDS[k][0] === 'void' ? '<button class="link" data-orb9>Play with the Orbit pieces</button>' : ''}<button class="link" data-map9>See the map</button></div>`; D.showModal(); document.activeElement?.blur(); if (!still()) D.animate([{ transform: 'translateY(16px) scale(.96)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 340, easing: 'cubic-bezier(.2,.8,.3,1)' }); }, 400); });
+    D.innerHTML = `<i class="big9" style="${shot9(k)}"></i><div class="in9"><small>${first ? 'The river has changed' : 'New world'}</small><h2 id="worldH">${name}</h2><p>${like} Look out for ${look}.</p>${first ? `<p class="note">Your ${Z.ok} solved puzzles took you to world ${k + 1} of ${WORLDS.length}. Tap the river to see more of it.</p>` : k === 1 ? '<p class="note">Tap the river to see more of it.</p>' : ''}${WORLDS[k][0] === 'void' ? `<p class="note orb9">${pic9('p:orbit')}${pic9('b:nebula')}<span>The Orbit pieces and the Nebula board are yours now.</span></p>` : ''}<button class="go" data-ok9>${first ? 'Take a look' : 'Let\'s go'}</button>${WORLDS[k][0] === 'void' ? '<button class="link" data-orb9>Play with them now</button>' : ''}<button class="link" data-map9>See the map</button></div>`; D.showModal(); document.activeElement?.blur(); if (!still()) D.animate([{ transform: 'translateY(16px) scale(.96)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 340, easing: 'cubic-bezier(.2,.8,.3,1)' }); }, 400); });
 }
 function tell9() { const k = farW(); if (k > farW(Z.ok - 1) && !(Z.x.wm > k)) { sound.cup(); toast(`<span><b>New world!</b><br>${WORLDS[k][1]} is waiting on your river.</span>`); } if (k === WORLDS.length - 1 && shade9() !== shade9(Z.ok - 1)) { sound.cup(); toast('<span><b>The void shifts</b><br>It has new colours now.</span>'); } }
-$('worldD').onclick = e => { const D = $('worldD'); if (e.target.closest('[data-orb9]')) { wearIt('p', 'orbit'); keep(); D.close(); return toast('<span><b>Orbit pieces</b><br>You are playing with them now.</span>'); } if (e.target.closest('[data-map9]')) { D.close(); return mapOpen(); } if (e.target === D || e.target.closest('[data-ok9]')) D.close(); };
+$('worldD').onclick = e => { const D = $('worldD'); if (e.target.closest('[data-orb9]')) { wearIt('p', 'orbit'); wearIt('b', 'nebula'); keep(); D.close(); return toast('<span><b>Orbit and Nebula</b><br>You are playing with them now.</span>'); } if (e.target.closest('[data-map9]')) { D.close(); return mapOpen(); } if (e.target === D || e.target.closest('[data-ok9]')) D.close(); };
 // ---- The pond: ranks and trophies bring swimmers, and now and then a rare koi visits
 const best = () => Z.n ? Z.peak : 0, tier = (k, t = 1) => (Z.got[k] || 0) >= t;
 const POND = [ // id, name, how to earn it, earned yet?
@@ -891,7 +892,7 @@ function path(rank) {
 }
 // ---- Boards and pieces as prizes: b = board, p = pieces. Won with a trophy level, or with days in a row on the daily puzzle.
 const PRZ = { 'b:honey': ['solve', 1], 'b:sky': ['streak', 1], 'b:teal': ['surv', 1], 'b:brick': ['rush', 1], 'p:cbfine': ['mate', 1], 'b:rose': ['rev', 1], 'b:denim': ['pin', 1], 'b:moss': ['end', 1], 'b:lavender': ['tact', 1], 'b:peach': ['way', 1],
-  'p:cbfeet': ['solve', 2], 'b:candy': ['streak', 2], 'b:berry': ['surv', 2], 'b:leather': ['rush', 2], 'p:cbhats': ['mate', 2], 'b:paper': ['climb', 2], 'b:plum': ['end', 2], 'b:marble': ['solve', 3], 'b:gold': ['day', 3], 'p:cbdress': ['day', 7], 'b:night': ['day', 14], 'p:cbshade': ['day', 30], 'p:orbit': ['void', 1] }; // the void pieces wait in the void, for everyone
+  'p:cbfeet': ['solve', 2], 'b:candy': ['streak', 2], 'b:berry': ['surv', 2], 'b:leather': ['rush', 2], 'p:cbhats': ['mate', 2], 'b:paper': ['climb', 2], 'b:plum': ['end', 2], 'b:marble': ['solve', 3], 'b:gold': ['day', 3], 'p:cbdress': ['day', 7], 'b:night': ['day', 14], 'p:cbshade': ['day', 30], 'p:orbit': ['void', 1], 'b:nebula': ['void', 1] }; // the void pieces wait in the void, for everyone
 // Whoever played before prizes existed keeps everything. Z.x.pz: 2 = keeps everything, 1 = wins them.
 const oldHand = z => +(z.x.pz || (z.n || z.ok ? 2 : 0)), hasAll = () => oldHand(Z) === 2;
 const has9 = k => { const r = PRZ[k]; if (r?.[0] === 'void') return farW() === WORLDS.length - 1; return !r || hasAll() || (r[0] === 'day' ? dayRun().best >= r[1] : tier(r[0], r[1])); };
@@ -1038,6 +1039,15 @@ function setup() {
 }
 const dark = matchMedia('(prefers-color-scheme:dark)'), lookNow = () => { const t = document.documentElement.dataset.theme; return Z.look !== 'auto' ? Z.look : t === 'dark' || t === 'light' ? (t === 'dark' ? 'night' : 'day') : dark.matches ? 'night' : 'day'; };
 // ---- Boards. Each one is a single picture, 8 by 8 squares of 100, drawn from code; the squares on top are see-through.
+// The board from the void: blue clouds under frosted glass. Stars only on the dark squares.
+const nebula9 = () => {
+  let a = 21; const R = () => (a = a * 16807 % 2147483647) / 2147483647, f = n => +n.toFixed(1), base = '#16205c', sq = o => { let d = ''; for (let i = 0; i < 64; i++) if (((i >> 3) + i) % 2 === o) d += `M${i % 8 * 100} ${(i >> 3) * 100}h100v100h-100Z`; return d; };
+  const C = [[90, 130, 380, 190, -28, '#3a48c0'], [700, 110, 360, 170, 24, '#2a6cb8'], [430, 400, 420, 230, -35, '#5a3cc0'], [130, 690, 380, 200, 30, '#2f56c0'], [700, 660, 390, 210, -22, '#4438b0'], [420, 770, 300, 130, 8, '#9a4aa8'], [380, 70, 300, 120, -10, '#2f7ab4'], [40, 420, 240, 140, 60, '#3a3cb0'], [770, 390, 240, 130, -65, '#2a5cb4']], all = 'M0 0H800V800H0Z';
+  const defs = C.map(([x, y, w, h, r, c], i) => `<radialGradient id="n${i}" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(${x} ${y}) rotate(${r}) scale(${w} ${h})"><stop offset="0" stop-color="${c}" stop-opacity=".9"/><stop offset=".45" stop-color="${c}" stop-opacity=".5"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`).join('');
+  let s = ''; for (let i = 0; i < 230; i++) { const x = R() * 800, y = R() * 800, z = .6 + R() * R() * 2.4, c = R() < .33 ? '#ffe0a0' : '#fff'; s += `<circle cx="${f(x)}" cy="${f(y)}" r="${f(z)}" fill="${c}" opacity="${f(.35 + R() * .6)}"/>`; }
+  for (let i = 0; i < 14; i++) { const x = R() * 800, y = R() * 800; s += `<path transform="translate(${f(x)} ${f(y)}) scale(${f(5 + R() * 5)})" d="M0 -1Q.1 -.1 .8 0Q.1 .1 0 1Q-.1 .1 -.8 0Q-.1 -.1 0 -1Z" fill="#fff3d0" opacity=".85"/>`; }
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800"><defs><clipPath id="k"><path d="${sq(1)}"/></clipPath>${defs}</defs><path fill="${base}" d="${all}"/>${C.map((_, i) => `<path fill="url(#n${i})" d="${all}"/>`).join('')}<g clip-path="url(#k)"><path fill="${base}" opacity=".18" d="${all}"/>${s}</g><path fill="#eaf0ff" opacity=".72" d="${sq(0)}"/></svg>`;
+};
 const DECKS = (() => {
   const dice2 = a => () => (a = a * 16807 % 2147483647) / 2147483647, f1 = n => +n.toFixed(1);
   const make = (seed, back, sq, over = () => '') => { const R = dice2(seed); let s = back ? `<path fill="${back}" d="M0 0H800V800H0Z"/>` : ''; for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) s += `<g transform="translate(${x * 100} ${y * 100})">${sq((x + y) % 2, R, x, y)}</g>`; return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">${s}${over(R)}</svg>`; };
@@ -1052,16 +1062,17 @@ const DECKS = (() => {
     leather: ['Leather', 'Two leathers, sewn together', '#7c4526', '#f0d3a6', () => make(19, '#5a3018', (d, R) => { let s = ''; for (let i = 0; i < 26; i++) s += `<circle cx="${f1(R() * 96 + 2)}" cy="${f1(R() * 96 + 2)}" r="${f1(.8 + R() * 1.6)}"/>`; return box(d ? '#9c5e3a' : '#dbb07c', .8, 7) + `<g fill="${d ? '#74401f' : '#b98852'}" opacity=".45">${s}</g><rect x="7" y="7" width="86" height="86" rx="5" fill="none" stroke="${d ? '#e6bd85' : '#9a6334'}" stroke-width="2.200" stroke-dasharray="8 5.500" stroke-opacity=".8"/>`; })],
     candy: ['Candy', 'Soft rounded tiles in pink and cream', '#b5566e', '#fff3ee', () => make(4, '#fbe3dc', d => box(d ? '#e79aa9' : '#fff6ef', 2.5, 16) + (d ? `<path d="M18 13H60" stroke="#fff" stroke-opacity=".5" stroke-width="5" stroke-linecap="round"/>` : ''))]
   };
+  B.nebula = ['Nebula', 'Blue clouds from the void', '#33449a', '#dfe7ff', nebula9];
   const TINT = { cherry: ['Cherry', '#f2d9cb', '#a8555a'], forest: ['Forest', '#e3e3c4', '#6d8a5c'], ocean: ['Ocean', '#d6e3ea', '#5c87a3'], plum: ['Plum', '#e8dcea', '#88689a'], honey: ['Honey', '#f8e7b8', '#cf9a3e'], rose: ['Rose', '#fae4e2', '#d18a95'], slate: ['Slate', '#dcdcd8', '#7f858c'], teal: ['Teal', '#dcebe2', '#4f9089'], coffee: ['Coffee', '#ddc3a0', '#7a5038'], mint: ['Mint', '#e6f3e4', '#8dbb9b'], sky: ['Sky', '#e8f3fa', '#8ab4d2'], lavender: ['Lavender', '#f0ebf8', '#a698ce'], peach: ['Peach', '#fdebdc', '#e2a07c'], berry: ['Berry', '#f3dbe3', '#a34d74'], brick: ['Brick', '#efd6c2', '#b5694b'], moss: ['Moss', '#e8e4c0', '#8e8c4e'], denim: ['Denim', '#d8dce8', '#626f98'], graphite: ['Graphite', '#d6d4d0', '#85827e'] };
   for (const k in TINT) { const [n, l, d] = TINT[k]; B[k] = [n, 'Plain', d, l, () => make(1, '', e => box(e ? d : l))]; }
   // colours for the last move, the picked square and the check mark, tuned to each board
-  const H = { oxblood: '#f2b53fb8', marble: '#f0c24cc0', paper: '#f0bd4eb8', night: '#f3c95cc0', gold: '#f2c14ab8', leather: '#f7cf5abc', candy: '#f7cd5cc4', honey: '#93b456d0' };
-  const cache = {}, order = ['oxblood', 'marble', 'gold', 'leather', 'night', 'paper', 'candy', ...Object.keys(TINT)];
+  const H = { oxblood: '#f2b53fb8', marble: '#f0c24cc0', paper: '#f0bd4eb8', night: '#f3c95cc0', gold: '#f2c14ab8', leather: '#f7cf5abc', candy: '#f7cd5cc4', nebula: '#f3c95cc4', honey: '#93b456d0' };
+  const cache = {}, order = ['oxblood', 'marble', 'gold', 'leather', 'night', 'paper', 'candy', 'nebula', ...Object.keys(TINT)];
   return Object.fromEntries(order.map(id => { const [name, , onLight, onDark, svg] = B[id]; return [id, { name, onLight, onDark, last: H[id] || '#f3c34dc8', url: () => cache[id] ||= `url("data:image/svg+xml,${encodeURIComponent(svg())}")` }]; }));
 })();
 const deckNow = () => Object.hasOwn(DECKS, Z.deck) ? DECKS[Z.deck] : null;
 function lay() { // put the chosen board under the pieces
-  const d = deckNow(), e = $('board'); e.classList.toggle('deck', !!d); if (!d) return; const s = e.style; s.setProperty('--im', d.url()); s.setProperty('--ol', d.onLight); s.setProperty('--od', d.onDark); s.setProperty('--la', d.last);
+  const d = deckNow(), e = $('board'); e.classList.toggle('deck', !!d); e.dataset.deck = d ? Z.deck : ''; if (!d) return; const s = e.style; s.setProperty('--im', d.url()); s.setProperty('--ol', d.onLight); s.setProperty('--od', d.onDark); s.setProperty('--la', d.last);
 }
 function decks() {
   const men = [[6, 0], [2, 1], [13, 2], [9, 7]], show = [0, 1, 2, 3, 4, 5, 6, 7].map(i => { const m = men.find(x => x[1] === i); return `<span>${m ? art(m[0]) : ''}</span>`; }).join('');
@@ -4668,7 +4679,7 @@ opening.then(() => { let calm = 0, t0 = Date.now(); const id = setInterval(() =>
 window.claude?.hot?.snapshot?.(() => ({ v: view === 'puzzle' ? 'home' : view, q: Q && !Q.run ? { id: Q.p.id, mode: Q.mode, th: Q.th, scored: Q.scored } : null }));
 addEventListener('resize', () => { if (view === 'home') { fitRiver(); path(rankOf(Z.r)); } });
 document.body.insertAdjacentHTML('beforeend', `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${PRIZE.defs}</defs></svg>`);
-wake(); document.documentElement.classList.toggle('calm', !Z.mov); if (Z.pcs === 'orbit' && !has9('p:orbit')) Z.pcs = FRESH.pcs; dress(); loadSet(Z.pcs);
+wake(); document.documentElement.classList.toggle('calm', !Z.mov); if (Z.pcs === 'orbit' && !has9('p:orbit')) Z.pcs = FRESH.pcs; if (Z.deck === 'nebula' && !has9('b:nebula')) Z.deck = ''; dress(); loadSet(Z.pcs);
 const kept = window.claude?.hot?.data; // only skip the opening when going straight back to a puzzle or another tab
 if (kept?.q || kept?.v && kept.v !== 'home') { $('splash').hidden = $('big').hidden = $('load').hidden = true; up = false; introOver(); opened(); } else { $('load').hidden = false; requestAnimationFrame(() => fill(.35, 2.5, waits('a'))); hero(true); if (still() || !$('splash').clientWidth) introOver(); addEventListener('resize', () => { if (up) { hero(false); introOver(); } }); setTimeout(introOver, 3400); setTimeout(unsplash, 45000); }
 function boot(d) { if (d?.v && d.v !== 'home') unsplash(); go(['friends', 'trophies', 'stats', 'setup'].includes(d?.v) ? d.v : 'home'); load().then(() => { const p = d?.q && PZ?.find(x => x.id === d.q.id); if (p) begin(p, d.q); }); }
