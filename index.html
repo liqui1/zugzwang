@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="En Pawssant">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/180.png">
-<meta name="zv" content="155">
+<meta name="zv" content="156">
 <style id="updS">#upd{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top,0px));transform:translateX(-50%);width:min(calc(100% - 20px),400px);background:#e8b04a;color:#23140a;border-radius:18px;padding:8px 8px 8px 16px;display:flex;gap:10px;align-items:center;justify-content:space-between;z-index:9;line-height:1.2;box-shadow:0 10px 30px #0008}#upd[hidden]{display:none}#upd button{flex:none;min-height:44px;padding:0 18px;border-radius:13px;font-weight:700;background:#23140a;color:#fff3df}body:has(#puzzle:not([hidden])) #upd{display:none}</style>
 <link rel="icon" href="icons/192.png">
 <style>
@@ -4326,7 +4326,7 @@ $('vs').addEventListener('click', async e => {
 });
 
 // ---- The bot. Same game screen, but the moves come from Oxblood, set to a rating that was measured in hundreds of games.
-const BOTS = { 400: [1, 900], 500: [1, 720], 600: [1, 550], 700: [1, 440], 800: [1, 340], 900: [1, 265], 1000: [1, 200], 1100: [2, 290], 1200: [2, 225], 1300: [2, 180], 1400: [2, 140], 1500: [2, 110], 1600: [3, 80], 1700: [3, 40], 1800: [4, 55], 1900: [4, 33], 2000: [5, 60], 2100: [5, 42], 2200: [5, 0], 2300: [5.5, 0], 2400: [6, 0], 2500: [0, 0, 3200], 2600: [0, 0, 8200], 2700: [0, 0, 18000], 2800: [0, 0, 37000], 2900: [0, 0] }; // from 2500 up it is the strong brain: the third number is how many positions it may look at
+const BOTS = { 400: [1, 900], 500: [1, 720], 600: [1, 550], 700: [1, 440], 800: [1, 340], 900: [1, 265], 1000: [1, 200], 1100: [2, 290], 1200: [2, 225], 1300: [2, 180], 1400: [2, 140], 1500: [2, 110], 1600: [3, 80], 1700: [3, 40], 1800: [4, 55], 1900: [4, 33], 2000: [5, 60], 2100: [5, 42], 2200: [5, 0], 2300: [5.5, 0], 2400: [6, 0], 2500: [0, 0, 2350], 2600: [0, 0, 5900], 2700: [0, 0, 12700], 2800: [0, 0, 26000], 2900: [0, 0] }; // from 2500 up it is the strong brain: the third number is how many positions it may look at
 const botWord = e => e > 2800 ? 'Everything it has' : e >= 2700 ? 'World class' : e >= 2500 ? 'Grandmaster strength' : e >= 2200 ? 'Master strength' : e >= 1900 ? 'Very strong' : e >= 1600 ? 'Strong club player' : e >= 1300 ? 'Good player' : e >= 1000 ? 'Getting better' : e >= 700 ? 'Still learning' : 'Just learned the rules', botName = e => e > 2800 ? 'Full power Oxblood' : `Oxblood ${e}`, botCat = e => CATS[rankOf(Math.min(2100, e))]();
 const botThink = e => { let [d, n, k] = BOTS[e]; if (k) return { nodes: k, book: true }; if (d === 5.5) d = Math.random() < .5 ? 5 : 6; return d ? n ? { depth: d, noise: n, book: e >= 1000 } : { depth: d, ms: 6000, book: true } : { ms: 1600, book: true, cores: 1 }; };
 let BW = null, botAsk = 0, botPick = null;
