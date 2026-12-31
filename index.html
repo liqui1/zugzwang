@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="En Pawssant">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/180.png">
-<meta name="zv" content="163">
+<meta name="zv" content="164">
 <style id="updS">#upd{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top,0px));transform:translateX(-50%);width:min(calc(100% - 20px),400px);background:#e8b04a;color:#23140a;border-radius:18px;padding:8px 8px 8px 16px;display:flex;gap:10px;align-items:center;justify-content:space-between;z-index:9;line-height:1.2;box-shadow:0 10px 30px #0008}#upd[hidden]{display:none}#upd button{flex:none;min-height:44px;padding:0 18px;border-radius:13px;font-weight:700;background:#23140a;color:#fff3df}body:has(#puzzle:not([hidden])) #upd{display:none}</style>
 <link rel="icon" href="icons/192.png">
 <style>
@@ -304,14 +304,18 @@ const BSD = ['BSD', 'https://opensource.org/license/bsd-3-clause'], CB = ['Colin
 const SETS = { cbwarm: ['Warm ink', ...CB], cbfine: ['Fine line', ...CB], cbhats: ['New hats', ...CB], cbfeet: ['Flat feet', ...CB], cbdress: ['Full dress', ...CB], cbshade: ['Half shadow', ...CB],
   cburnett: ['Cburnett', 'Colin M.L. Burnett', ...BSD], celtic: ['Celtic', 'Maurizio Monge', 'MIT', 'https://github.com/maurimo/chess-art'],
   orbit: ['Orbit', 'En Pawssant', 'Our own', ''] };
+// Ten sets we may share but not sell. Only accounts picked in the admin screen get them, and the drawings come from the database, never from this website.
+const NC9 = ['CC BY-NC-SA 4.0', 'https://creativecommons.org/licenses/by-nc-sa/4.0/'], OLD9 = { staunty: ['Staunty', 'sadsnake1', ...NC9], tatiana: ['Tatiana', 'sadsnake1', ...NC9], monarchy: ['Monarchy', 'slither77', ...NC9], cooke: ['Cooke', 'fejfar', ...NC9], gioco: ['Gioco', 'sadsnake1', ...NC9], maestro: ['Maestro', 'sadsnake1', ...NC9], merida: ['Merida', 'Armando Hernandez Marroquin', 'GPL v2+', 'https://www.gnu.org/licenses/old-licenses/gpl-2.0.html'], cardinal: ['Cardinal', 'sadsnake1', ...NC9], dubrovny: ['Dubrovny', 'sadsnake1', ...NC9], caliente: ['Caliente', 'avi', ...NC9] };
+const olds9 = on => { for (const k in OLD9) if (on) SETS[k] = OLD9[k]; else delete SETS[k]; };
+try { if (localStorage.getItem('zugzwang-old')) olds9(true); } catch {}
 // Colours for your piece on the path: [name, colour, metal]
 const HUES = { ivory: ['White', '#f4ead8', 0], ebony: ['Black', '#141110', 0] };
 const ready = {};
 // Each set is one small file of drawings. Loading it adds a CSS class per piece.
 function loadSet(k) {
-  return ready[k] ||= fetch(`pieces/${k}.json`).then(a => { if (!a.ok) throw 0; return a.json(); }).then(o => {
+  return ready[k] ||= (k in OLD9 ? window.ZUG_NET.old(k) : fetch(`pieces/${k}.json`).then(a => { if (!a.ok) throw 0; return a.json(); })).then(o => {
     const c = document.createElement('style'); c.textContent = k === 'orbit' ? orbCss(o) : Object.entries(o).map(([p, d]) => `.pc.${k}-${p}{background-image:url("${d.startsWith('data:') ? d : 'data:image/svg+xml,' + encodeURIComponent(d)}")}`).join(''); document.head.append(c);
-  }).catch(() => { delete ready[k]; });
+  }).catch(() => { delete ready[k]; if (k in OLD9 && !ready['~' + k]) ready['~' + k] = fetch('pieces/cbwarm.json').then(a => a.json()).then(o => { const c = document.createElement('style'); c.textContent = Object.entries(o).map(([p, d]) => `.pc.${k}-${p}{background-image:url("${d.startsWith('data:') ? d : 'data:image/svg+xml,' + encodeURIComponent(d)}")}`).join(''); document.head.prepend(c); }, () => { delete ready['~' + k]; }); });
 }
 
 // ---- Saved progress
@@ -4234,7 +4238,7 @@ var NET = { state: 'wait', db: null, room: null, me: '', uid: null, all: {}, her
 const week = (d = today()) => Math.floor((d + 3) / 7); // weeks start on Monday
 function myCard() { const x = Z.x, w = week(); return { n: Z.nick, r: Z.r, d: x.day || 0, t: x.now || 0, w: x.wk || 0, wn: x.wn || 0, pw: x.pw || 0, pn: x.pn || 0, s: x.days || 0, dy: Z.dy.filter(e => e[3]).slice(-2).map(String), ds: dayRun().s, win: Z.duel[0], lose: Z.duel[1], tro: Object.keys(Z.won), cup: CUPS.map(c => Z.got[c[0]] || 0) }; }
 const SITE = window.ZUG_NET; // set on the website version, where accounts work without Claude
-if (SITE) SITE.app = { connect, toast, intro, logo: LOGO, cat: () => COACH('happy'), home: () => { if (view === 'home') home(); }, rude: t => rude9(String(t)), nick: t => { if (t === undefined) return Z.nick; Z.nick = nickOf(t); NET.sent = ''; naming = false; keep(); }, refresh: () => friendsNow(), save: async () => { while (NET.busy) await new Promise(r => setTimeout(r, 80)); await sync(); } };
+if (SITE) SITE.app = { connect, toast, intro, logo: LOGO, cat: () => COACH('happy'), home: () => { if (view === 'home') home(); }, rude: t => rude9(String(t)), old: on => { olds9(on); if (on) setTimeout(() => toast('<span><b>You got the old pieces!</b><br>Find them in Set-up, under Pieces.</span>'), 2500); else if (!(Z.pcs in SETS)) { Z.pcs = FRESH.pcs; keep(); loadSet(Z.pcs); cells.forEach(b => b._k = null); if (Q) draw(); } if (view === 'setup') setup(); }, nick: t => { if (t === undefined) return Z.nick; Z.nick = nickOf(t); NET.sent = ''; naming = false; keep(); }, refresh: () => friendsNow(), save: async () => { while (NET.busy) await new Promise(r => setTimeout(r, 80)); await sync(); } };
 const use = k => Promise.resolve((SITE || window.claude)?.use?.(k)).then(v => v || null, () => null);
 async function connect() {
   if (!(SITE || window.claude)?.use) { NET.state = 'off'; return; } if (NET.db) return; NET.state = 'wait';
